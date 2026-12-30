@@ -5,7 +5,6 @@ import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Menu, X, Settings } from "lucide-react"
-import { ThemeToggle } from "./theme-toggle"
 
 export function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false)
@@ -50,6 +49,12 @@ export function Navigation() {
               Home
             </button>
             <button
+              onClick={() => scrollToSection("experience")}
+              className="text-foreground hover:text-primary transition-colors"
+            >
+              Experience
+            </button>
+            <button
               onClick={() => scrollToSection("about")}
               className="text-foreground hover:text-primary transition-colors"
             >
@@ -88,12 +93,10 @@ export function Navigation() {
             <Button onClick={() => scrollToSection("contact")} className="bg-primary hover:bg-primary/90">
               Contact
             </Button>
-            <ThemeToggle />
           </div>
 
           {/* Mobile Menu Button */}
           <div className="flex md:hidden items-center gap-2">
-            <ThemeToggle />
             <Button
               variant="ghost"
               size="icon"
@@ -113,6 +116,12 @@ export function Navigation() {
                 className="text-left text-foreground hover:text-primary transition-colors"
               >
                 Home
+              </button>
+              <button
+                onClick={() => scrollToSection("experience")}
+                className="text-left text-foreground hover:text-primary transition-colors"
+              >
+                Experience
               </button>
               <button
                 onClick={() => scrollToSection("about")}

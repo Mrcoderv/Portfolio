@@ -229,3 +229,84 @@
     @apply transition-colors duration-200 ease-in-out;
   }
 }
+
+/* Black and grey glass theme */
+:root, .dark {
+  --background: oklch(0.08 0 0);
+  --foreground: oklch(0.93 0 0);
+  --card: oklch(0.2 0 0);
+  --card-foreground: oklch(0.93 0 0);
+  --popover: oklch(0.14 0 0);
+  --popover-foreground: oklch(0.93 0 0);
+  --primary: oklch(0.82 0 0);
+  --primary-foreground: oklch(0.12 0 0);
+  --secondary: oklch(0.68 0 0);
+  --secondary-foreground: oklch(0.12 0 0);
+  --muted: oklch(0.22 0 0);
+  --muted-foreground: oklch(0.7 0 0);
+  --accent: oklch(0.55 0 0);
+  --accent-foreground: oklch(0.97 0 0);
+  --border: oklch(0.3 0 0);
+  --input: oklch(0.24 0 0);
+  --ring: oklch(0.6 0 0);
+  --chart-1: oklch(0.85 0 0);
+  --chart-2: oklch(0.7 0 0);
+  --chart-3: oklch(0.55 0 0);
+}
+body {
+  background-image:
+    radial-gradient(40rem 40rem at 10% 20%, oklch(0.55 0 0 / 0.22), transparent 70%),
+    radial-gradient(36rem 36rem at 90% 70%, oklch(0.45 0 0 / 0.2), transparent 70%);
+  background-attachment: fixed;
+}
+main, main section:not(#home) { background: transparent !important; }
+.glass, main section:not(#home) .bg-card, nav.backdrop-blur-sm {
+  background: color-mix(in oklab, var(--card) 45%, transparent) !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid oklch(1 0 0 / 0.14);
+  box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.1);
+}
+
+/* Split-face hero: photo one on the left, then photo two on the right */
+.face-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.face {
+  position: absolute; bottom: 0; height: calc(100svh - 4rem); width: auto; max-width: none;
+  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.6s;
+}
+.face-l { left: 0; mask-image: linear-gradient(to right, #000 65%, transparent); }
+.face-r { right: 0; mask-image: linear-gradient(to left, #000 65%, transparent); opacity: 0; transform: translateX(30%); }
+[data-stage="1"] .face-l { opacity: 0; transform: translateX(-30%); }
+[data-stage="1"] .face-r { opacity: 1; transform: none; }
+.face-panel {
+  position: absolute; bottom: 1rem; left: 1rem; right: 1rem; padding: 1.25rem; border-radius: 1.5rem;
+  text-align: center; opacity: 0; visibility: hidden; transition: opacity 0.5s, visibility 0.5s;
+}
+.face-panel[data-on="true"] { opacity: 1; visibility: visible; }
+@media (min-width: 900px) {
+  .face-panel { bottom: auto; top: 30%; width: 44vw; padding: 2rem; }
+  .face-panel-0 { left: auto; right: 5vw; }
+  .face-panel-1 { left: 5vw; right: auto; }
+}
+@media (max-width: 899px) { .face { top: 4rem; bottom: auto; height: 62svh; } }
+@media (prefers-reduced-motion: reduce) { .face, .face-panel { transition: none; } }
+
+/* Photo switch follows the scroll position: --p is 0 to 1, --t covers the switch */
+.face-stage { --t: clamp(0, calc((var(--p, 0) - 0.2) / 0.6), 1); }
+.face-stage .face { transition: transform 0.15s linear, opacity 0.15s linear, filter 0.15s linear; }
+.face-stage .face-l {
+  opacity: calc(1 - var(--t) * 1.5);
+  transform: translateX(calc(var(--t) * -60%)) scale(calc(1 + var(--t) * 0.15));
+  filter: blur(calc(var(--t) * 12px));
+}
+.face-stage .face-r {
+  opacity: calc(var(--t) * 1.5 - 0.5);
+  transform: translateX(calc((1 - var(--t)) * 60%)) scale(calc(1.15 - var(--t) * 0.15));
+  filter: blur(calc((1 - var(--t)) * 12px));
+}
+.face-stage .face-panel { transition: opacity 0.15s linear, transform 0.15s linear, visibility 0.15s; }
+.face-stage .face-panel-0 { opacity: calc(1 - var(--t) * 2.5); transform: translateY(calc(var(--t) * -80px)); }
+.face-stage .face-panel-1 { opacity: calc(var(--t) * 2.5 - 1.5); transform: translateY(calc((1 - var(--t)) * 80px)); }
+@media (prefers-reduced-motion: reduce) {
+  .face-stage .face, .face-stage .face-panel { transform: none; filter: none; }
+}
