@@ -23,7 +23,6 @@ export function CertificatesSection() {
 
       <div className="relative mx-auto w-full max-w-6xl px-5 md:px-8 lg:pl-24 xl:pl-36">
         <SectionHeading
-          index="08"
           label="Proof of work"
           title={
             <>
@@ -45,7 +44,7 @@ export function CertificatesSection() {
                 </span>
 
                 <div className="relative">
-                  <p className="flex items-center gap-2 text-[12px] uppercase tracking-[0.2em] text-muted-foreground">
+                  <p className="flex items-center gap-2 text-[13px] uppercase tracking-[0.2em] text-muted-foreground">
                     <Award aria-hidden="true" className="h-4 w-4 text-foreground" />
                     {cert.organization}
                     <span aria-hidden="true">·</span>

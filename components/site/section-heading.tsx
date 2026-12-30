@@ -2,7 +2,6 @@ import type { ReactNode } from "react"
 import { Reveal } from "@/components/site/reveal"
 
 type SectionHeadingProps = {
-  index: string
   label: string
   title: ReactNode
   description?: ReactNode
@@ -11,7 +10,6 @@ type SectionHeadingProps = {
 }
 
 export function SectionHeading({
-  index,
   label,
   title,
   description,
@@ -24,7 +22,6 @@ export function SectionHeading({
     <div className={`relative ${centered ? "text-center" : ""} ${className}`}>
       <Reveal variant="fade">
         <p className={`flex items-center gap-3 ${centered ? "justify-center" : ""}`}>
-          <span className="font-mono text-[12px] tracking-[0.3em] text-muted-foreground">{index}</span>
           <span aria-hidden="true" className="accent-rule h-0.5 w-8" />
           <span className="eyebrow">{label}</span>
         </p>

@@ -6,13 +6,13 @@ import { Button } from "@/components/ui/button"
 
 const panels = [
   {
-    kicker: "01 / Hello, I'm",
+    kicker: "Hello, I'm",
     title: "Raghav Vian Panthi",
     sub: "Developer & BCA student at Pokhara University",
     note: "Scroll to see where I work now.",
   },
   {
-    kicker: "02 / Currently",
+    kicker: "Currently",
     title: "Full Stack Developer",
     sub: "AsterGaze Technologies — since Sep 2026",
     note: "Hybrid role in Kathmandu, working with Go.",
@@ -181,7 +181,7 @@ export function HeroSection() {
         <div className="hero-vignette" aria-hidden="true" />
 
         <div className="pointer-events-none absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2.5 md:flex">
-          <span className="eyebrow text-[12px]">Scroll</span>
+          <span className="eyebrow text-[13px]">Scroll</span>
           <span className="flex h-9 w-5 items-start justify-center rounded-full border border-foreground/30 pt-1.5">
             <span className="scroll-dot h-1.5 w-1.5 rounded-full bg-foreground" />
           </span>
@@ -189,7 +189,7 @@ export function HeroSection() {
 
         {panels.map((panel, index) => (
           <div key={panel.title} className={`face-panel face-panel-${index} glass`} data-on={stage === index}>
-            <p className="eyebrow text-[12px] md:text-[12px]">{panel.kicker}</p>
+            <p className="eyebrow text-[13px] md:text-[13px]">{panel.kicker}</p>
             {index === 0 ? (
               <h1 className="display mt-2.5 text-balance text-[clamp(1.95rem,10.2vw,4.6rem)] md:mt-4 md:text-[clamp(2.4rem,5.2vw,4.6rem)]">
                 {panel.title}
@@ -199,8 +199,8 @@ export function HeroSection() {
                 {panel.title}
               </h2>
             )}
-            <p className="mt-2 text-pretty text-sm text-foreground/85 md:mt-3 md:text-lg">{panel.sub}</p>
-            <p className="face-panel-note mt-1.5 text-pretty text-xs leading-relaxed text-muted-foreground md:mt-2 md:text-sm">
+            <p className="mt-2 text-pretty text-base text-foreground md:mt-3 md:text-lg">{panel.sub}</p>
+            <p className="face-panel-note mt-1.5 text-pretty text-sm leading-relaxed text-muted-foreground md:mt-2 md:text-sm">
               {panel.note}
             </p>
 
@@ -253,7 +253,7 @@ export function HeroSection() {
 
             {index === 0 && links.length > 0 ? (
               <div className="face-panel-socials mt-3 md:mt-5">
-                <ul className="flex flex-wrap items-center justify-center gap-x-4 gap-y-0 text-[12px] uppercase tracking-[0.16em] text-muted-foreground md:gap-x-5 md:gap-y-2 md:text-[12px] md:tracking-[0.2em]">
+                <ul className="flex flex-wrap items-center justify-center gap-x-4 gap-y-0 text-sm text-muted-foreground md:gap-x-5 md:gap-y-2">
                   {links.map((link) => (
                     <li key={link.url}>
                       <a

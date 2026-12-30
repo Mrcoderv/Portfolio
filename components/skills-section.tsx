@@ -12,7 +12,6 @@ export function SkillsSection() {
 
       <div className="relative mx-auto w-full max-w-6xl px-5 md:px-8 lg:pl-24 xl:pl-36">
         <SectionHeading
-          index="04"
           label="Toolkit"
           title={
             <>

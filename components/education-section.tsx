@@ -12,7 +12,6 @@ export function EducationSection() {
 
       <div className="relative mx-auto w-full max-w-6xl px-5 md:px-8 lg:pr-24 xl:pr-36">
         <SectionHeading
-          index="05"
           label="Academics"
           title={
             <>

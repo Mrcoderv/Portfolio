@@ -86,7 +86,7 @@ export function SkillsBoard({ categories }: { categories: SkillCategory[] }) {
             </span>
             {category.title}
           </h3>
-          <span className="font-mono text-[12px] tracking-[0.24em] text-muted-foreground">
+          <span className="font-mono text-[13px] tracking-[0.24em] text-muted-foreground">
             {String(cardIndex + 1).padStart(2, "0")}
           </span>
         </div>
@@ -96,7 +96,7 @@ export function SkillsBoard({ categories }: { categories: SkillCategory[] }) {
             <li key={skill.name}>
               <div className="flex items-baseline justify-between gap-3">
                 <span className="text-sm font-medium">{skill.name}</span>
-                <span className="font-mono text-[12px] text-muted-foreground">{skill.level}%</span>
+                <span className="font-mono text-[13px] text-muted-foreground">{skill.level}%</span>
               </div>
               <div
                 role="progressbar"
@@ -129,7 +129,7 @@ export function SkillsBoard({ categories }: { categories: SkillCategory[] }) {
   return (
     <div className="mt-8 md:mt-14">
       <div className="flex flex-col gap-3 md:flex-row md:flex-wrap md:items-center md:justify-between md:gap-4">
-        <p className="eyebrow text-[12px] md:text-[12px]">
+        <p className="eyebrow text-[13px] md:text-[13px]">
           {categories.reduce((total, category) => total + category.skills.length, 0)} tracked skills
         </p>
         <div
@@ -143,7 +143,7 @@ export function SkillsBoard({ categories }: { categories: SkillCategory[] }) {
               type="button"
               aria-pressed={sortBy === option}
               onClick={() => setSortBy(option)}
-              className={`min-h-10 rounded-full px-3 py-2 text-center text-[12px] font-medium uppercase tracking-[0.12em] transition-colors duration-300 md:px-4 md:tracking-[0.16em] ${
+              className={`min-h-10 rounded-full px-3 py-2 text-center text-[13px] font-medium uppercase tracking-[0.12em] transition-colors duration-300 md:px-4 md:tracking-[0.16em] ${
                 sortBy === option
                   ? "bg-foreground text-background"
                   : "text-muted-foreground hover:text-foreground"
@@ -180,7 +180,7 @@ export function SkillsBoard({ categories }: { categories: SkillCategory[] }) {
                 <Icon aria-hidden="true" className="h-4 w-4" />
                 {category.title}
                 <span
-                  className={`font-mono text-[12px] ${isActive ? "text-background/70" : "text-muted-foreground"}`}
+                  className={`font-mono text-[13px] ${isActive ? "text-background/70" : "text-muted-foreground"}`}
                 >
                   {category.skills.length}
                 </span>

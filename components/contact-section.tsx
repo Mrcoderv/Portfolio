@@ -180,7 +180,6 @@ export function ContactSection() {
 
       <div className="relative mx-auto w-full max-w-6xl px-5 md:px-8 lg:pl-24 xl:pl-36">
         <SectionHeading
-          index="09"
           label="Say hello"
           align="center"
           title={
@@ -211,7 +210,7 @@ export function ContactSection() {
                         <Icon aria-hidden="true" className="h-5 w-5 text-foreground" />
                       </span>
                       <span className="min-w-0">
-                        <span className="eyebrow block text-[12px]">{info.label}</span>
+                        <span className="eyebrow block text-[13px]">{info.label}</span>
                         {href ? (
                           <a
                             href={href}
@@ -230,7 +229,7 @@ export function ContactSection() {
 
               {socialLinks.length > 0 ? (
                 <div className="border-t border-border pt-6">
-                  <h4 className="eyebrow text-[12px]">Follow me</h4>
+                  <h4 className="eyebrow text-[13px]">Follow me</h4>
                   <ul className="mt-4 flex flex-wrap gap-2">
                     {socialLinks.map((link) => {
                       const IconComponent = iconMap[link.icon] || Globe
@@ -261,7 +260,7 @@ export function ContactSection() {
               <form onSubmit={handleSubmit} className="mt-5 flex flex-col gap-4 md:mt-6 md:gap-5">
                 <div className="grid gap-4 md:grid-cols-2 md:gap-5">
                   <div className="flex flex-col gap-2">
-                    <label htmlFor="name" className="eyebrow text-[12px]">
+                    <label htmlFor="name" className="eyebrow text-[13px]">
                       Name
                     </label>
                     <input
@@ -277,7 +276,7 @@ export function ContactSection() {
                     />
                   </div>
                   <div className="flex flex-col gap-2">
-                    <label htmlFor="email" className="eyebrow text-[12px]">
+                    <label htmlFor="email" className="eyebrow text-[13px]">
                       Email
                     </label>
                     <input
@@ -295,7 +294,7 @@ export function ContactSection() {
                 </div>
 
                 <div className="flex flex-col gap-2">
-                  <label htmlFor="subject" className="eyebrow text-[12px]">
+                  <label htmlFor="subject" className="eyebrow text-[13px]">
                     Subject
                   </label>
                   <input
@@ -311,7 +310,7 @@ export function ContactSection() {
                 </div>
 
                 <div className="flex flex-col gap-2">
-                  <label htmlFor="message" className="eyebrow text-[12px]">
+                  <label htmlFor="message" className="eyebrow text-[13px]">
                     Message
                   </label>
                   <textarea
@@ -347,7 +346,7 @@ export function ContactSection() {
         </div>
 
         <div className="mt-10 flex flex-wrap items-center justify-center gap-3 border-t border-border pt-6 md:mt-12 md:gap-4 md:pt-8">
-          <p className="eyebrow w-full text-center text-[12px]">A quiet corner for verse &amp; stories</p>
+          <p className="eyebrow w-full text-center text-[13px]">A quiet corner for verse &amp; stories</p>
           <Link
             href="/hidden_aagh"
             className="inline-flex min-h-11 items-center rounded-full border border-border px-5 text-sm font-medium text-foreground transition-colors duration-300 hover:border-foreground/50 hover:bg-foreground hover:text-background"

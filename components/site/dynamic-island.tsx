@@ -84,7 +84,7 @@ export function DynamicIsland({ onNavigate }: { onNavigate: (id: string) => void
           aria-controls="island-menu"
           onClick={() => setOpen((v) => !v)}
         >
-          <span className="island-ring" style={{ background: `conic-gradient(#fff ${progress}%, #333 0)` }}>
+          <span className="island-ring" style={{ background: `conic-gradient(#ffb43a ${progress}%, #24355a 0)` }}>
             <span className="display flex h-full w-full items-center justify-center rounded-full bg-black text-[13px]">RP</span>
           </span>
           <span className="display min-w-0 flex-1 truncate text-[15px] tracking-wide">{label}</span>
