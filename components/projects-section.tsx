@@ -1,10 +1,11 @@
 "use client"
 
 import { useState } from "react"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
 import { ExternalLink, Github } from "lucide-react"
+import { Button } from "@/components/ui/button"
+import { SectionHeading } from "@/components/site/section-heading"
+import { Reveal } from "@/components/site/reveal"
+import { GhostFace } from "@/components/site/ghost-face"
 
 interface Project {
   id: string
@@ -27,97 +28,124 @@ interface ProjectsSectionProps {
 export function ProjectsSection({ initialProjects }: ProjectsSectionProps) {
   const [selectedCategory, setSelectedCategory] = useState<string>("all")
 
-  const categories = ["all", ...new Set(initialProjects.map((p) => p.category))]
+  const categories = ["all", ...Array.from(new Set(initialProjects.map((project) => project.category)))]
   const filteredProjects =
-    selectedCategory === "all" ? initialProjects : initialProjects.filter((p) => p.category === selectedCategory)
+    selectedCategory === "all"
+      ? initialProjects
+      : initialProjects.filter((project) => project.category === selectedCategory)
 
   return (
-    <section id="projects" className="py-20 bg-muted/30">
-      <div className="container mx-auto px-4">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4 text-balance">
-            My <span className="text-primary">Projects</span>
-          </h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
-            A showcase of my recent work and projects that demonstrate my skills in various technologies and domains.
-          </p>
+    <section id="projects" className="relative overflow-hidden py-24 md:py-32">
+      <GhostFace side="left" className="left-[-10rem] top-[10%] hidden h-[105%] w-auto lg:block" opacity={0.2} />
+
+      <div className="relative mx-auto w-full max-w-6xl px-5 md:px-8 lg:pl-24 xl:pl-36">
+        <SectionHeading
+          index="06"
+          label="Selected work"
+          title={
+            <>
+              Projects <span className="text-outline">&amp; builds</span>
+            </>
+          }
+          description="A showcase of recent work — from AI and fintech tooling to web apps and experiments."
+        />
+
+        <Reveal variant="fade" delay={120}>
+          <div role="group" aria-label="Filter projects by category" className="mt-10 flex flex-wrap gap-2 md:mt-12">
+            {categories.map((category) => (
+              <button
+                key={category}
+                type="button"
+                aria-pressed={selectedCategory === category}
+                onClick={() => setSelectedCategory(category)}
+                className={`rounded-full border px-4 py-2 text-[11px] font-medium uppercase tracking-[0.16em] transition-all duration-300 ${
+                  selectedCategory === category
+                    ? "border-foreground bg-foreground text-background"
+                    : "border-border text-muted-foreground hover:border-foreground/40 hover:text-foreground"
+                }`}
+              >
+                {category}
+              </button>
+            ))}
+          </div>
+        </Reveal>
+
+        <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {filteredProjects.map((project, index) => {
+            const featured = selectedCategory === "all" && index === 0
+            return (
+              <Reveal
+                key={`${selectedCategory}-${project.id}`}
+                className={featured ? "md:col-span-2" : ""}
+                delay={index * 70}
+              >
+                <article className="glass lift group relative flex h-full flex-col overflow-hidden rounded-[28px]">
+                  <div className={`relative overflow-hidden ${featured ? "aspect-[16/9]" : "aspect-[16/10]"}`}>
+                    <img
+                      src={project.imageUrl || "/placeholder.svg"}
+                      alt={project.title}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover grayscale contrast-110 transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/90 via-background/15 to-transparent"
+                    />
+                    <span className="absolute left-4 top-4 rounded-full border border-border bg-background/60 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.18em] text-foreground backdrop-blur">
+                      {project.category}
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="display absolute bottom-2 right-4 select-none text-4xl leading-none text-foreground/30 md:text-5xl"
+                    >
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                  </div>
+
+                  <div className="flex flex-1 flex-col gap-4 p-5 md:p-6">
+                    <h3 className="display text-balance text-xl md:text-2xl">{project.title}</h3>
+                    <p className="text-pretty text-sm leading-relaxed text-muted-foreground">{project.description}</p>
+
+                    <ul className="flex flex-wrap gap-1.5" aria-label="Technologies">
+                      {project.technologies.map((tech) => (
+                        <li
+                          key={tech}
+                          className="rounded-full border border-border px-2.5 py-1 text-[10px] uppercase tracking-[0.14em] text-muted-foreground"
+                        >
+                          {tech}
+                        </li>
+                      ))}
+                    </ul>
+
+                    <div className="mt-auto flex flex-wrap gap-2 pt-2">
+                      {project.githubUrl ? (
+                        <Button size="sm" variant="outline" className="rounded-full bg-transparent" asChild>
+                          <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
+                            <Github aria-hidden="true" className="h-4 w-4" />
+                            Code
+                          </a>
+                        </Button>
+                      ) : null}
+                      {project.liveUrl && project.liveUrl !== "#" ? (
+                        <Button size="sm" className="rounded-full" asChild>
+                          <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+                            <ExternalLink aria-hidden="true" className="h-4 w-4" />
+                            Live demo
+                          </a>
+                        </Button>
+                      ) : null}
+                    </div>
+                  </div>
+                </article>
+              </Reveal>
+            )
+          })}
         </div>
 
-        {/* Category Filter */}
-        <div className="flex flex-wrap gap-2 justify-center mb-12">
-          {categories.map((category) => (
-            <Button
-              key={category}
-              variant={selectedCategory === category ? "default" : "outline"}
-              size="sm"
-              onClick={() => setSelectedCategory(category)}
-              className="capitalize transition-all"
-            >
-              {category}
-            </Button>
-          ))}
-        </div>
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredProjects.map((project, index) => (
-            <Card
-              key={project.id}
-              className="group hover:shadow-xl transition-all duration-300 overflow-hidden animate-fade-in-up"
-              style={{ animationDelay: `${index * 0.1}s` }}
-            >
-              <div className="relative overflow-hidden h-48">
-                <img
-                  src={project.imageUrl || "/placeholder.svg"}
-                  alt={project.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                />
-                <div className="absolute top-3 right-3">
-                  <Badge variant="secondary" className="text-xs">
-                    {project.category}
-                  </Badge>
-                </div>
-              </div>
-
-              <CardHeader>
-                <CardTitle className="text-lg group-hover:text-primary transition-colors">{project.title}</CardTitle>
-                <CardDescription className="text-sm leading-relaxed">{project.description}</CardDescription>
-              </CardHeader>
-
-              <CardContent className="space-y-4">
-                <div className="flex flex-wrap gap-2">
-                  {project.technologies.map((tech, techIndex) => (
-                    <Badge key={techIndex} variant="outline" className="text-xs">
-                      {tech}
-                    </Badge>
-                  ))}
-                </div>
-
-                <div className="flex gap-2">
-                  {project.githubUrl && (
-                    <Button size="sm" variant="outline" className="flex-1 bg-transparent" asChild>
-                      <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
-                        <Github className="mr-2 h-4 w-4" />
-                        Code
-                      </a>
-                    </Button>
-                  )}
-                  {project.liveUrl && project.liveUrl !== "#" && (
-                    <Button size="sm" className="flex-1 bg-primary hover:bg-primary/90" asChild>
-                      <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
-                        <ExternalLink className="mr-2 h-4 w-4" />
-                        Live Demo
-                      </a>
-                    </Button>
-                  )}
-                </div>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-
-        {filteredProjects.length === 0 && (
-          <p className="text-center text-muted-foreground mt-12">No projects found in this category.</p>
-        )}
+        {filteredProjects.length === 0 ? (
+          <p className="mt-12 text-center text-muted-foreground">No projects found in this category.</p>
+        ) : null}
       </div>
     </section>
   )

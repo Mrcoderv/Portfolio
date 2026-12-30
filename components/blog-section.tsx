@@ -1,53 +1,159 @@
-"use client"
+import { ArrowUpRight, PenLine } from "lucide-react"
+import { SectionHeading } from "@/components/site/section-heading"
+import { Reveal } from "@/components/site/reveal"
+import { GhostFace } from "@/components/site/ghost-face"
 
-import { useEffect, useState } from "react"
+const MEDIUM_PROFILE = "https://medium.com/@raghavp791"
+const MEDIUM_FEED = "https://medium.com/feed/@raghavp791"
 
-export function BlogSection() {
-  const [isMobile, setIsMobile] = useState(false)
+type MediumPost = {
+  title: string
+  link: string
+  date: string
+  tags: string[]
+}
 
-  useEffect(() => {
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth < 768)
+function unwrapCdata(value: string) {
+  const match = value.match(/^\s*<!\[CDATA\[([\s\S]*?)\]\]>\s*$/)
+  return (match ? match[1] : value).trim()
+}
+
+function decodeEntities(value: string) {
+  return value
+    .replace(/&#(\d+);/g, (_, code: string) => String.fromCharCode(Number(code)))
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&apos;/g, "'")
+    .replace(/&amp;/g, "&")
+}
+
+function parseMediumFeed(xml: string): MediumPost[] {
+  const items = xml.match(/<item>[\s\S]*?<\/item>/g) ?? []
+
+  return items.map((raw) => {
+    const titleBlock = raw.match(/<title>([\s\S]*?)<\/title>/)?.[1] ?? "Untitled"
+    const link = raw.match(/<link>([\s\S]*?)<\/link>/)?.[1]?.trim() ?? MEDIUM_PROFILE
+    const pubDate = raw.match(/<pubDate>([\s\S]*?)<\/pubDate>/)?.[1]?.trim() ?? ""
+    const parsedDate = pubDate ? new Date(pubDate) : null
+
+    const tags = Array.from(raw.matchAll(/<category>([\s\S]*?)<\/category>/g))
+      .map((match) => decodeEntities(unwrapCdata(match[1])))
+      .slice(0, 3)
+
+    return {
+      title: decodeEntities(unwrapCdata(titleBlock)),
+      link,
+      date:
+        parsedDate && !Number.isNaN(parsedDate.getTime())
+          ? parsedDate.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })
+          : "",
+      tags,
     }
+  })
+}
 
-    checkMobile()
-    window.addEventListener("resize", checkMobile)
-    return () => window.removeEventListener("resize", checkMobile)
-  }, [])
+async function getMediumPosts(): Promise<MediumPost[]> {
+  try {
+    const response = await fetch(MEDIUM_FEED, {
+      next: { revalidate: 3600 },
+      headers: { "User-Agent": "Mozilla/5.0 (compatible; portfolio-feed)" },
+    })
+    if (!response.ok) return []
+    return parseMediumFeed(await response.text()).slice(0, 6)
+  } catch {
+    return []
+  }
+}
+
+export async function BlogSection() {
+  const posts = await getMediumPosts()
 
   return (
-    <section id="blog" className="py-20 bg-muted/30">
-      <div className="container mx-auto px-4">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4 text-balance">
-            Latest Blog <span className="text-primary">Posts</span>
-          </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Articles and insights from Raghav Panthi on technology, data science, and web development
-          </p>
-        </div>
+    <section id="blog" className="relative overflow-hidden py-24 md:py-32">
+      <GhostFace side="right" className="right-[-9rem] top-[6%] hidden h-[105%] w-auto lg:block" opacity={0.2} />
 
-        <div className="w-full rounded-lg border border-border overflow-hidden shadow-lg animate-fade-in-up">
-          <iframe
-            src="https://medium.com/@raghavp791"
-            title="Blog Posts by Raghav Panthi"
-            className="w-full border-0"
-            style={{ height: isMobile ? "400px" : "600px" }}
-            loading="lazy"
-            sandbox="allow-same-origin allow-scripts allow-popups allow-forms"
-          />
-        </div>
+      <div className="relative mx-auto w-full max-w-6xl px-5 md:px-8 lg:pr-24 xl:pr-36">
+        <SectionHeading
+          index="07"
+          label="Writing"
+          title={
+            <>
+              Notes on <span className="text-outline">Medium</span>
+            </>
+          }
+          description="Articles and insights on Go, architecture, data science and web development — pulled straight from my Medium feed."
+        />
 
-        <p className="text-center text-muted-foreground mt-8 text-sm">
-          <a
-            href="https://medium.com/@raghavp791"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-primary hover:underline"
-          >
-            View all articles on medium →
-          </a>
-        </p>
+        {posts.length > 0 ? (
+          <ul className="mt-12 grid gap-4 md:mt-16 md:grid-cols-2 lg:grid-cols-3">
+            {posts.map((post, index) => (
+              <li key={post.link} className="h-full">
+                <Reveal className="h-full" delay={index * 70}>
+                  <a
+                    href={post.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="glass lift group flex h-full flex-col justify-between gap-8 rounded-[28px] p-6"
+                  >
+                    <div className="flex items-start justify-between gap-3">
+                      <span className="display text-3xl leading-none text-foreground/25">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <span className="rounded-full border border-border p-2 text-muted-foreground transition-colors duration-300 group-hover:border-foreground/40 group-hover:text-foreground">
+                        <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+                      </span>
+                    </div>
+
+                    <div className="flex flex-col gap-3">
+                      <h3 className="text-balance text-lg font-semibold leading-snug">{post.title}</h3>
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
+                        {post.date ? <span>{post.date}</span> : null}
+                        {post.tags.map((tag) => (
+                          <span key={tag}>#{tag}</span>
+                        ))}
+                      </div>
+                    </div>
+                  </a>
+                </Reveal>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <Reveal className="mt-12 md:mt-16" variant="fade">
+            <div className="glass flex flex-col items-start gap-4 rounded-[28px] p-8 md:p-10">
+              <PenLine aria-hidden="true" className="h-6 w-6 text-foreground" />
+              <h3 className="display text-3xl">Writing lives on Medium</h3>
+              <p className="max-w-lg text-sm leading-relaxed text-muted-foreground">
+                I write about Go, clean architecture, data science and building products. Head over to Medium to read
+                the latest posts.
+              </p>
+              <a
+                href={MEDIUM_PROFILE}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-background"
+              >
+                Read on Medium
+                <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+              </a>
+            </div>
+          </Reveal>
+        )}
+
+        <Reveal variant="fade" delay={140}>
+          <div className="mt-10">
+            <a
+              href={MEDIUM_PROFILE}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="link-underline inline-flex items-center gap-2 text-sm font-medium text-foreground"
+            >
+              View all articles on Medium
+              <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+            </a>
+          </div>
+        </Reveal>
       </div>
     </section>
   )

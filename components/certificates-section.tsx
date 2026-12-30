@@ -1,10 +1,9 @@
-"use client"
-
-import { useEffect, useState } from "react"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
+import certificatesData from "@/public/content/certificate.json"
+import { ArrowUpRight, Award } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { Award, ExternalLink } from "lucide-react"
+import { SectionHeading } from "@/components/site/section-heading"
+import { Reveal } from "@/components/site/reveal"
+import { GhostFace } from "@/components/site/ghost-face"
 
 interface Certificate {
   id: string
@@ -16,98 +15,60 @@ interface Certificate {
 }
 
 export function CertificatesSection() {
-  const [certificates, setCertificates] = useState<Certificate[]>([])
-  const [loading, setLoading] = useState(true)
-
-  useEffect(() => {
-    const loadCertificates = async () => {
-      try {
-        const response = await fetch("/content/certificate.json")
-        const data: Certificate[] = await response.json()
-        setCertificates(data)
-      } catch (error) {
-        console.error("Failed to load certificates:", error)
-        setCertificates([])
-      } finally {
-        setLoading(false)
-      }
-    }
-
-    loadCertificates()
-  }, [])
-
-  if (loading) {
-    return (
-      <section id="certificates" className="py-20 bg-muted/30">
-        <div className="container mx-auto px-4">
-          <p className="text-center text-muted-foreground">Loading certifications...</p>
-        </div>
-      </section>
-    )
-  }
+  const certificates = certificatesData as Certificate[]
 
   return (
-    <section id="certificates" className="py-20 bg-muted/30">
-      <div className="container mx-auto px-4">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4 text-balance">
-            Certifications &amp; <span className="text-primary">Achievements</span>
-          </h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
-            Professional certifications and achievements earned through continuous learning and practical application.
-          </p>
-        </div>
+    <section id="certificates" className="relative overflow-hidden py-24 md:py-32">
+      <GhostFace side="left" className="left-[-9rem] top-[14%] hidden h-[100%] w-auto lg:block" opacity={0.2} />
 
-        <div className="grid md:grid-cols-2 gap-6">
+      <div className="relative mx-auto w-full max-w-6xl px-5 md:px-8 lg:pl-24 xl:pl-36">
+        <SectionHeading
+          index="08"
+          label="Proof of work"
+          title={
+            <>
+              Certifications <span className="text-outline">&amp; awards</span>
+            </>
+          }
+          description="Professional certifications and achievements earned through continuous learning and practical application."
+        />
+
+        <div className="mt-12 grid gap-4 md:mt-16 md:grid-cols-2">
           {certificates.map((cert, index) => (
-            <Card
-              key={cert.id}
-              className="hover:shadow-lg transition-all duration-300 flex flex-col animate-fade-in-up"
-              style={{ animationDelay: `${index * 0.1}s` }}
-            >
-              <CardHeader className="pb-3">
-                <div className="flex items-start justify-between gap-3">
-                  <div className="flex-1">
-                    <CardTitle className="text-lg leading-tight mb-2">{cert.title}</CardTitle>
-                    <div className="flex items-center gap-2 mb-2">
-                      <Award className="h-4 w-4 text-primary" />
-                      <span className="text-sm font-medium text-primary">{cert.organization}</span>
-                    </div>
-                  </div>
-                </div>
-              </CardHeader>
+            <Reveal key={cert.id} delay={index * 80}>
+              <article className="glass lift group relative flex h-full flex-col justify-between gap-6 overflow-hidden rounded-[28px] p-6 md:p-7">
+                <span
+                  aria-hidden="true"
+                  className="display pointer-events-none absolute right-2 top-1 select-none text-[4.5rem] leading-none text-foreground/5 md:text-[5.5rem]"
+                >
+                  {String(index + 1).padStart(2, "0")}
+                </span>
 
-              <CardContent className="flex-1 flex flex-col justify-between">
-                <div>
-                  <div className="flex flex-col gap-2 mb-4">
-                    <div>
-                      <p className="text-xs font-semibold text-muted-foreground uppercase">Issued</p>
-                      <p className="text-sm text-foreground">{cert.issueDate}</p>
-                    </div>
-                    {cert.expirationDate && (
-                      <div>
-                        <p className="text-xs font-semibold text-muted-foreground uppercase">Expires</p>
-                        <p className="text-sm text-foreground">{cert.expirationDate}</p>
-                      </div>
-                    )}
-                  </div>
+                <div className="relative">
+                  <p className="flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
+                    <Award aria-hidden="true" className="h-4 w-4 text-foreground" />
+                    {cert.organization}
+                    <span aria-hidden="true">·</span>
+                    {cert.issueDate}
+                  </p>
+                  <h3 className="mt-4 max-w-xl text-balance text-lg font-semibold leading-snug md:text-xl">
+                    {cert.title}
+                  </h3>
+                  {cert.expirationDate ? (
+                    <p className="mt-2 text-xs text-muted-foreground">Expires {cert.expirationDate}</p>
+                  ) : null}
                 </div>
 
-                {cert.certificateUrl && (
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    className="w-full justify-between bg-transparent hover:bg-primary/5"
-                    asChild
-                  >
+                {cert.certificateUrl ? (
+                  <Button variant="outline" size="sm" className="relative w-fit rounded-full bg-transparent" asChild>
                     <a href={cert.certificateUrl} target="_blank" rel="noopener noreferrer">
-                      <span>View Certificate</span>
-                      <ExternalLink className="h-4 w-4" />
+                      View certificate
+                      <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
                     </a>
                   </Button>
-                )}
-              </CardContent>
-            </Card>
+                ) : null}
+              </article>
+            </Reveal>
           ))}
         </div>
       </div>
