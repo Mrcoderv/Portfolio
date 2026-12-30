@@ -162,11 +162,12 @@ export function ContactSection() {
 
   const displayContactInfo = contactInfo.length > 0 ? contactInfo : FALLBACK_CONTACT
 
+  // 16px on phones keeps iOS Safari from zooming the page when a field takes focus.
   const inputClass =
-    "w-full rounded-xl border border-border bg-input px-4 py-3 text-sm text-foreground transition-colors duration-200 placeholder:text-muted-foreground/70 focus:border-foreground/50 focus:outline-none focus:ring-2 focus:ring-foreground/20"
+    "min-h-12 w-full rounded-xl border border-border bg-input px-4 py-3 text-base text-foreground transition-colors duration-200 placeholder:text-muted-foreground/70 focus:border-foreground/50 focus:outline-none focus:ring-2 focus:ring-foreground/20 sm:min-h-0 sm:text-sm"
 
   return (
-    <section id="contact" className="relative overflow-hidden py-24 md:py-32">
+    <section id="contact" className="relative overflow-hidden pb-16 pt-24 md:py-32">
       <GhostFace
         side="left"
         className="bottom-0 left-[-8rem] hidden h-[72%] w-auto md:block"
@@ -190,9 +191,9 @@ export function ContactSection() {
           description="I'd love to hear from you. Let's connect and discuss opportunities, ideas, or just have a chat."
         />
 
-        <div className="mt-12 grid gap-5 md:mt-16 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
+        <div className="mt-8 grid gap-4 md:mt-16 md:gap-5 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
           <Reveal variant="left">
-            <div className="glass flex h-full flex-col gap-7 rounded-[28px] p-6 md:p-8">
+            <div className="glass flex h-full flex-col gap-6 rounded-[22px] p-5 md:gap-7 md:rounded-[28px] md:p-8">
               <div>
                 <h3 className="display text-2xl md:text-3xl">Contact information</h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
@@ -200,13 +201,13 @@ export function ContactSection() {
                 </p>
               </div>
 
-              <ul className="flex flex-col gap-4">
+              <ul className="flex flex-col gap-3.5 md:gap-4">
                 {displayContactInfo.map((info) => {
                   const Icon = iconMap[info.icon] || Mail
                   const href = contactHref(info)
                   return (
-                    <li key={info.id} className="flex items-center gap-4">
-                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-foreground/10">
+                    <li key={info.id} className="flex items-center gap-3.5 md:gap-4">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-foreground/10 md:h-11 md:w-11">
                         <Icon aria-hidden="true" className="h-5 w-5 text-foreground" />
                       </span>
                       <span className="min-w-0">
@@ -239,7 +240,7 @@ export function ContactSection() {
                             href={link.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="flex items-center gap-2 rounded-full border border-border px-3.5 py-2 text-xs font-medium text-muted-foreground transition-colors duration-300 hover:border-foreground/40 hover:text-foreground"
+                            className="flex min-h-10 items-center gap-2 rounded-full border border-border px-3.5 py-2 text-xs font-medium text-muted-foreground transition-colors duration-300 hover:border-foreground/40 hover:text-foreground active:bg-foreground/10"
                           >
                             <IconComponent aria-hidden="true" className="h-4 w-4" />
                             {link.platform}
@@ -254,11 +255,11 @@ export function ContactSection() {
           </Reveal>
 
           <Reveal variant="right" delay={90}>
-            <div className="glass h-full rounded-[28px] p-6 md:p-8">
+            <div className="glass h-full rounded-[22px] p-5 md:rounded-[28px] md:p-8">
               <h3 className="display text-2xl md:text-3xl">Send a message</h3>
 
-              <form onSubmit={handleSubmit} className="mt-6 flex flex-col gap-5">
-                <div className="grid gap-5 md:grid-cols-2">
+              <form onSubmit={handleSubmit} className="mt-5 flex flex-col gap-4 md:mt-6 md:gap-5">
+                <div className="grid gap-4 md:grid-cols-2 md:gap-5">
                   <div className="flex flex-col gap-2">
                     <label htmlFor="name" className="eyebrow text-[10px]">
                       Name
@@ -325,12 +326,17 @@ export function ContactSection() {
                   />
                 </div>
 
-                <div className="flex flex-wrap items-center gap-4">
-                  <Button type="submit" size="lg" className="rounded-full" disabled={isSubmitting}>
+                <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+                  <Button
+                    type="submit"
+                    size="lg"
+                    className="h-12 w-full rounded-full active:scale-[0.99] sm:h-10 sm:w-auto"
+                    disabled={isSubmitting}
+                  >
                     <Send aria-hidden="true" className="h-4 w-4" />
                     {isSubmitting ? "Sending..." : "Send message"}
                   </Button>
-                  <span role="status" aria-live="polite" className="text-sm text-muted-foreground">
+                  <span role="status" aria-live="polite" className="text-center text-sm text-muted-foreground sm:text-left">
                     {submitSuccess === true ? "Sent! I'll get back to you soon." : null}
                     {submitSuccess === false ? "Failed to send — try again." : null}
                   </span>
@@ -340,11 +346,11 @@ export function ContactSection() {
           </Reveal>
         </div>
 
-        <div className="mt-12 flex flex-wrap items-center justify-center gap-4 border-t border-border pt-8">
-          <p className="eyebrow text-[10px]">A quiet corner for verse &amp; stories</p>
+        <div className="mt-10 flex flex-wrap items-center justify-center gap-3 border-t border-border pt-6 md:mt-12 md:gap-4 md:pt-8">
+          <p className="eyebrow w-full text-center text-[10px]">A quiet corner for verse &amp; stories</p>
           <Link
             href="/hidden_aagh"
-            className="rounded-full border border-border px-5 py-2 text-sm font-medium text-foreground transition-colors duration-300 hover:border-foreground/50 hover:bg-foreground hover:text-background"
+            className="inline-flex min-h-11 items-center rounded-full border border-border px-5 text-sm font-medium text-foreground transition-colors duration-300 hover:border-foreground/50 hover:bg-foreground hover:text-background"
             aria-label="Hidden Raghav — articles and poems"
           >
             Hidden Raghav
@@ -353,7 +359,7 @@ export function ContactSection() {
             <a
               href={cvUrl}
               download="Raghav_Vian_Panthi_CV.pdf"
-              className="rounded-full border border-border px-5 py-2 text-sm font-medium text-foreground transition-colors duration-300 hover:border-foreground/50 hover:bg-foreground hover:text-background"
+              className="inline-flex min-h-11 items-center rounded-full border border-border px-5 text-sm font-medium text-foreground transition-colors duration-300 hover:border-foreground/50 hover:bg-foreground hover:text-background"
             >
               Download CV
             </a>

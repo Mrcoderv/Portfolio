@@ -70,7 +70,7 @@ export async function BlogSection() {
   const posts = await getMediumPosts()
 
   return (
-    <section id="blog" className="relative overflow-hidden py-24 md:py-32">
+    <section id="blog" className="relative overflow-hidden pb-16 pt-24 md:py-32">
       <GhostFace side="right" className="right-[-9rem] top-[6%] hidden h-[105%] w-auto lg:block" opacity={0.2} />
 
       <div className="relative mx-auto w-full max-w-6xl px-5 md:px-8 lg:pr-24 xl:pr-36">
@@ -86,7 +86,7 @@ export async function BlogSection() {
         />
 
         {posts.length > 0 ? (
-          <ul className="mt-12 grid gap-4 md:mt-16 md:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-8 grid gap-3.5 md:mt-16 md:grid-cols-2 md:gap-4 lg:grid-cols-3">
             {posts.map((post, index) => (
               <li key={post.link} className="h-full">
                 <Reveal className="h-full" delay={index * 70}>
@@ -94,7 +94,7 @@ export async function BlogSection() {
                     href={post.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="glass lift group flex h-full flex-col justify-between gap-8 rounded-[28px] p-6"
+                    className="glass lift group flex h-full flex-col justify-between gap-6 rounded-[22px] p-5 active:scale-[0.99] md:gap-8 md:rounded-[28px] md:p-6"
                   >
                     <div className="flex items-start justify-between gap-3">
                       <span className="display text-3xl leading-none text-foreground/25">
@@ -120,8 +120,8 @@ export async function BlogSection() {
             ))}
           </ul>
         ) : (
-          <Reveal className="mt-12 md:mt-16" variant="fade">
-            <div className="glass flex flex-col items-start gap-4 rounded-[28px] p-8 md:p-10">
+          <Reveal className="mt-8 md:mt-16" variant="fade">
+            <div className="glass flex flex-col items-start gap-4 rounded-[22px] p-6 md:rounded-[28px] md:p-10">
               <PenLine aria-hidden="true" className="h-6 w-6 text-foreground" />
               <h3 className="display text-3xl">Writing lives on Medium</h3>
               <p className="max-w-lg text-sm leading-relaxed text-muted-foreground">
@@ -132,7 +132,7 @@ export async function BlogSection() {
                 href={MEDIUM_PROFILE}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-background"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-background"
               >
                 Read on Medium
                 <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
@@ -142,12 +142,12 @@ export async function BlogSection() {
         )}
 
         <Reveal variant="fade" delay={140}>
-          <div className="mt-10">
+          <div className="mt-8 md:mt-10">
             <a
               href={MEDIUM_PROFILE}
               target="_blank"
               rel="noopener noreferrer"
-              className="link-underline inline-flex items-center gap-2 text-sm font-medium text-foreground"
+              className="link-underline inline-flex min-h-11 items-center gap-2 text-sm font-medium text-foreground"
             >
               View all articles on Medium
               <ArrowUpRight aria-hidden="true" className="h-4 w-4" />

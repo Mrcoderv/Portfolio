@@ -82,7 +82,8 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-geist-sans), var(--font-devanagari, "Noto Sans Devanagari"), ui-sans-serif, system-ui,
+    sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-display: var(--font-anton), "Arial Narrow", ui-sans-serif, sans-serif;
 
@@ -136,6 +137,7 @@
   html {
     background-color: var(--background);
     -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
     scroll-behavior: smooth;
     scrollbar-color: color-mix(in oklab, var(--foreground) 35%, var(--muted)) var(--background);
   }
@@ -143,6 +145,14 @@
   body {
     @apply font-sans antialiased bg-background text-foreground;
     overflow-x: clip;
+  }
+
+  a,
+  button,
+  [role="button"],
+  summary,
+  label {
+    touch-action: manipulation;
   }
 
   ::selection {
@@ -270,6 +280,21 @@
   .link-underline:focus-visible::after {
     transform: scaleX(1);
     transform-origin: left;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .aagh-page {
+    font-family: var(--font-geist-sans), var(--font-devanagari), ui-sans-serif, system-ui, sans-serif;
+  }
+  .aagh-page .display {
+    font-family: var(--font-anton), var(--font-devanagari), "Arial Narrow", ui-sans-serif, sans-serif;
   }
 }
 
@@ -534,13 +559,50 @@
 }
 
 @media (max-width: 899px) {
+  /* Phone hero: the portrait fills the stage behind a compact bottom sheet
+     instead of sitting in a cropped band above it. */
   .hero-shot {
-    top: 3.5rem;
+    top: -7svh;
     bottom: auto;
-    height: 66svh;
+    height: 100svh;
+  }
+  .hero-shot-0 {
+    mask-image: linear-gradient(to right, #000 56%, transparent 96%);
+    -webkit-mask-image: linear-gradient(to right, #000 56%, transparent 96%);
+  }
+  .hero-shot-1 {
+    mask-image: linear-gradient(to left, #000 56%, transparent 96%);
+    -webkit-mask-image: linear-gradient(to left, #000 56%, transparent 96%);
+  }
+  .hero-vignette {
+    background:
+      radial-gradient(130% 90% at 50% 22%, transparent 42%, color-mix(in oklab, var(--background) 90%, transparent) 108%),
+      linear-gradient(to bottom, color-mix(in oklab, var(--background) 36%, transparent), transparent 22%, transparent 52%, var(--background) 88%);
+  }
+  .hero-wordmark {
+    justify-content: flex-start;
+    padding-top: 18svh;
+    font-size: clamp(4rem, 22vw, 22rem);
+  }
+  .hero-portrait {
+    transform: translate3d(calc(var(--px, 0) * 0.4px), calc(var(--p, 0) * -26px), 0);
   }
   .face-panel {
-    bottom: 5rem;
+    bottom: calc(6rem + env(safe-area-inset-bottom));
+    left: 0.75rem;
+    right: 0.75rem;
+    padding: 1.15rem 1.1rem 1.05rem;
+    border-radius: 1.5rem;
+  }
+}
+
+@media (max-width: 899px) and (max-height: 640px) {
+  .face-panel {
+    padding: 1rem 1rem 0.9rem;
+  }
+  .face-panel-note,
+  .face-panel-socials {
+    display: none;
   }
 }
 

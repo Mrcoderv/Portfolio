@@ -31,13 +31,15 @@ export function SectionHeading({
       </Reveal>
 
       <Reveal delay={70}>
-        <h2 className="display mt-4 text-balance text-[clamp(2.6rem,7vw,6.25rem)]">{title}</h2>
+        <h2 className="display mt-3 text-balance text-[clamp(2.1rem,9.2vw,6.25rem)] md:mt-4 md:text-[clamp(2.6rem,7vw,6.25rem)]">
+          {title}
+        </h2>
       </Reveal>
 
       {description ? (
         <Reveal variant="fade" delay={150}>
           <p
-            className={`mt-5 max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground ${
+            className={`mt-4 max-w-2xl text-pretty text-[15px] leading-relaxed text-muted-foreground md:mt-5 md:text-base ${
               centered ? "mx-auto" : ""
             }`}
           >

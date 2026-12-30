@@ -102,13 +102,13 @@ function DockButton({ item, active, expanded, showLabel, mouseX, reduceMotion, o
         aria-label={item.label}
         aria-current={active ? "location" : undefined}
         style={reduceMotion ? undefined : { scale, transformOrigin: "50% 100%" }}
-        className={`relative flex h-10 w-10 items-center justify-center rounded-2xl transition-colors duration-300 sm:h-11 sm:w-11 ${
+        className={`relative flex h-11 w-11 items-center justify-center rounded-2xl transition-colors duration-300 ${
           active
             ? "bg-foreground text-background"
             : "text-muted-foreground hover:bg-foreground/10 hover:text-foreground"
         }`}
       >
-        <Icon aria-hidden="true" className="h-[18px] w-[18px] sm:h-5 sm:w-5" />
+        <Icon aria-hidden="true" className="h-5 w-5" />
         <span
           aria-hidden="true"
           className={`absolute -bottom-[7px] h-[3px] w-[3px] rounded-full bg-foreground transition-opacity duration-300 ${
@@ -281,7 +281,7 @@ export function Dock({ onNavigate }: { onNavigate: (sectionId: string) => void }
           onClick={() => setPinned((value) => !value)}
           aria-expanded={expanded}
           aria-label={expanded ? "Collapse section dock" : "Expand section dock"}
-          className="relative flex h-10 w-7 shrink-0 items-center justify-center rounded-xl text-muted-foreground transition-colors duration-200 hover:text-foreground sm:h-11"
+          className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-muted-foreground transition-colors duration-200 hover:text-foreground sm:w-8"
         >
           <motion.span
             className="flex"

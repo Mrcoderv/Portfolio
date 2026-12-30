@@ -85,10 +85,10 @@ export const metadata: Metadata = {
     siteName: "Raghav Panthi Portfolio",
     images: [
       {
-        url: "/media/professional-headshot-of-a-young-developer-with-gl.jpg",
+        url: "/media/og-thumbnail.png",
         width: 1200,
         height: 630,
-        alt: "Raghav Vian Panthi - AI Developer",
+        alt: "Raghav Vian Panthi - AI & Machine Learning Developer from Nepal",
       },
     ],
   },
@@ -98,7 +98,7 @@ export const metadata: Metadata = {
     title: "Raghav Vian Panthi | AI Developer",
     description:
       "AI, machine learning, and fintech projects from Nepal. Explore portfolio and technical work.",
-    images: ["/media/professional-headshot-of-a-young-developer-with-gl.jpg"],
+    images: ["/media/og-thumbnail.png"],
   },
 
   icons: {

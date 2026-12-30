@@ -47,24 +47,24 @@ export default function Home() {
       <main className="relative z-10">
         <HeroSection />
 
-        <div className="relative z-10 border-y border-border bg-background/70 py-4 backdrop-blur-sm">
+        <div className="relative z-10 border-y border-border bg-background/70 py-3 backdrop-blur-sm md:py-4">
           <Marquee
             items={TICKER_TOP}
             duration={40}
-            itemClassName="display text-[clamp(1.75rem,4vw,3.25rem)] text-foreground/85"
+            itemClassName="display text-[clamp(1.45rem,5vw,3.25rem)] text-foreground/85"
           />
         </div>
 
         <ExperienceSection />
         <AboutSection />
 
-        <div className="relative z-10 border-y border-border bg-background/70 py-4 backdrop-blur-sm">
+        <div className="relative z-10 border-y border-border bg-background/70 py-3 backdrop-blur-sm md:py-4">
           <Marquee
             items={TICKER_MID}
             duration={44}
             reverse
             separator="—"
-            itemClassName="display text-[clamp(1.75rem,4vw,3.25rem)] text-outline"
+            itemClassName="display text-[clamp(1.45rem,5vw,3.25rem)] text-outline"
           />
         </div>
 

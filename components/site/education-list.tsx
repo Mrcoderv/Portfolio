@@ -20,20 +20,22 @@ export function EducationList({ education }: { education: Education[] }) {
   const [expandedId, setExpandedId] = useState<string | null>(education[0]?.id ?? null)
 
   return (
-    <div className="mt-12 flex flex-col gap-4 md:mt-16">
+    <div className="mt-8 flex flex-col gap-3.5 md:mt-16 md:gap-4">
       {education.map((edu, index) => {
         const open = expandedId === edu.id
         const contentId = `education-panel-${edu.id}`
 
         return (
           <Reveal key={edu.id} delay={index * 90}>
-            <article className={`glass rounded-[30px] transition-colors duration-500 ${open ? "border-foreground/25" : ""}`}>
+            <article
+              className={`glass overflow-hidden rounded-[24px] transition-colors duration-500 md:rounded-[30px] ${open ? "border-foreground/25" : ""}`}
+            >
               <button
                 type="button"
                 onClick={() => setExpandedId(open ? null : edu.id)}
                 aria-expanded={open}
                 aria-controls={contentId}
-                className="flex w-full items-center gap-4 rounded-[30px] p-5 text-left md:gap-6 md:p-7"
+                className="flex w-full items-center gap-3.5 rounded-[24px] p-4 text-left active:bg-foreground/[0.04] md:gap-6 md:rounded-[30px] md:p-7"
               >
                 <span className="display shrink-0 text-3xl leading-none text-foreground/30 md:text-5xl">
                   {String(index + 1).padStart(2, "0")}
@@ -76,7 +78,7 @@ export function EducationList({ education }: { education: Education[] }) {
                 }`}
               >
                 <div className="overflow-hidden">
-                  <div className="border-t border-border px-5 py-5 md:px-7 md:pl-[5.75rem]">
+                  <div className="border-t border-border px-4 py-4 md:px-7 md:py-5 md:pl-[5.75rem]">
                     <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">{edu.description}</p>
                     <dl className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3">
                       <div>
