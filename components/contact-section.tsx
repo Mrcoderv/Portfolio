@@ -346,7 +346,6 @@ export function ContactSection() {
         </div>
 
         <div className="mt-10 flex flex-wrap items-center justify-center gap-3 border-t border-border pt-6 md:mt-12 md:gap-4 md:pt-8">
-          <p className="eyebrow w-full text-center text-[13px]">A quiet corner for verse &amp; stories</p>
           <Link
             href="/hidden_aagh"
             className="inline-flex min-h-11 items-center rounded-full border border-border px-5 text-sm font-medium text-foreground transition-colors duration-300 hover:border-foreground/50 hover:bg-foreground hover:text-background"
