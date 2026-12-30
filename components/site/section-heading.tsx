@@ -25,13 +25,13 @@ export function SectionHeading({
       <Reveal variant="fade">
         <p className={`flex items-center gap-3 ${centered ? "justify-center" : ""}`}>
           <span className="font-mono text-[12px] tracking-[0.3em] text-muted-foreground">{index}</span>
-          <span aria-hidden="true" className="h-px w-8 bg-foreground/25" />
+          <span aria-hidden="true" className="accent-rule h-0.5 w-8" />
           <span className="eyebrow">{label}</span>
         </p>
       </Reveal>
 
       <Reveal delay={70}>
-        <h2 className="display mt-3 text-balance text-[clamp(2.1rem,9.2vw,6.25rem)] md:mt-4 md:text-[clamp(2.6rem,7vw,6.25rem)]">
+        <h2 className="heading-underline display mt-3 text-balance text-[clamp(2.1rem,9.2vw,6.25rem)] md:mt-4 md:text-[clamp(2.6rem,7vw,6.25rem)]">
           {title}
         </h2>
       </Reveal>

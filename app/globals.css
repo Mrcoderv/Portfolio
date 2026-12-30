@@ -782,3 +782,66 @@
     display: none;
   }
 }
+
+/* ------------------------------------------------------------------ *
+ * Colour accents: lines only (borders, underlines, dividers)
+ * ------------------------------------------------------------------ */
+#home,
+#skills,
+#blog {
+  --line: #facc15;
+}
+#experience,
+#projects,
+#contact {
+  --line: #f87171;
+}
+#about,
+#certificates {
+  --line: #38bdf8;
+}
+#education,
+footer {
+  --line: #4ade80;
+}
+
+#home,
+#experience,
+#about,
+#skills,
+#education,
+#projects,
+#blog,
+#certificates,
+#contact,
+footer {
+  --border: color-mix(in oklab, var(--line) 50%, transparent);
+}
+
+:is(#home, #experience, #about, #skills, #education, #projects, #blog, #certificates, #contact)
+  :is(.glass, .glass-soft) {
+  border-color: var(--border);
+}
+
+/* short divider beside the section number */
+.accent-rule {
+  background: var(--line, currentColor);
+}
+
+/* underline below each section heading */
+.heading-underline::after {
+  content: "";
+  display: block;
+  width: 5rem;
+  height: 4px;
+  margin-top: 0.9rem;
+  border-radius: 999px;
+  background: var(--line);
+}
+.text-center .heading-underline::after {
+  margin-inline: auto;
+}
+
+.link-underline::after {
+  background: var(--line, currentColor);
+}
