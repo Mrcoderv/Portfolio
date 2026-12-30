@@ -254,19 +254,7 @@
   --chart-3: oklch(0.55 0 0);
 }
 body {
-  position: relative;
-  isolation: isolate;
-  background-color: #080808;
-}
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    linear-gradient(oklch(0 0 0 / 0.55), oklch(0 0 0 / 0.72)),
-    url("/media/site-portrait.png") center / cover no-repeat;
+  background-color: var(--background);
 }
 main, main section:not(#home) { background: transparent !important; }
 .glass, main section:not(#home) .bg-card, nav.backdrop-blur-sm {
