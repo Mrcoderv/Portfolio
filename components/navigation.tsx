@@ -1,8 +1,6 @@
 "use client"
 
-import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
-import { Settings } from "lucide-react"
 import { Dock } from "@/components/site/dock"
 
 export function Navigation() {
@@ -45,14 +43,6 @@ export function Navigation() {
               <span aria-hidden="true" className="pulse-dot h-1.5 w-1.5 rounded-full bg-foreground" />
               <span className="eyebrow text-[10px]">Open to work</span>
             </span>
-            <Link
-              href="/admin"
-              aria-label="Admin"
-              title="Admin"
-              className="flex h-9 w-9 items-center justify-center rounded-xl text-muted-foreground transition-colors duration-200 hover:bg-foreground/10 hover:text-foreground"
-            >
-              <Settings aria-hidden="true" className="h-4 w-4" />
-            </Link>
           </div>
         </nav>
       </header>
