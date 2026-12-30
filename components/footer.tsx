@@ -28,7 +28,7 @@ export function Footer() {
         />
       </div>
 
-      <div className="mx-auto w-full max-w-6xl px-5 pb-[calc(8rem+env(safe-area-inset-bottom))] pt-10 md:px-8 md:pb-32 md:pt-14">
+      <div className="mx-auto w-full max-w-6xl px-5 pb-[calc(2.5rem+env(safe-area-inset-bottom))] pt-10 md:px-8 md:pb-12 md:pt-14">
         <div className="flex flex-col gap-8 md:flex-row md:justify-between md:gap-10">
           <div className="max-w-sm">
             <p className="display text-3xl leading-none">Raghav Vian Panthi</p>

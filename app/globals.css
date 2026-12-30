@@ -203,16 +203,6 @@
     -webkit-backdrop-filter: blur(14px);
   }
 
-  .dock-glass {
-    background: color-mix(in oklab, var(--card) 94%, transparent);
-    border: 1px solid color-mix(in oklab, var(--foreground) 15%, transparent);
-    backdrop-filter: blur(26px) saturate(150%);
-    -webkit-backdrop-filter: blur(26px) saturate(150%);
-    box-shadow:
-      0 30px 70px -24px oklch(0 0 0 / 0.85),
-      inset 0 1px 0 color-mix(in oklab, var(--foreground) 14%, transparent);
-  }
-
   .noise-layer {
     position: fixed;
     inset: 0;
@@ -559,50 +549,117 @@
 }
 
 @media (max-width: 899px) {
-  /* Phone hero: the portrait fills the stage behind a compact bottom sheet
-     instead of sitting in a cropped band above it. */
+  /* Whole face in the upper part of the screen, card below it. */
   .hero-shot {
-    top: -7svh;
+    top: 2rem;
     bottom: auto;
-    height: 100svh;
+    height: 66svh;
+    margin-inline: auto;
   }
-  .hero-shot-0 {
-    mask-image: linear-gradient(to right, #000 56%, transparent 96%);
-    -webkit-mask-image: linear-gradient(to right, #000 56%, transparent 96%);
-  }
+  .hero-shot-0,
   .hero-shot-1 {
-    mask-image: linear-gradient(to left, #000 56%, transparent 96%);
-    -webkit-mask-image: linear-gradient(to left, #000 56%, transparent 96%);
+    left: 0;
+    right: 0;
+    mask-image: radial-gradient(ellipse 58% 62% at 50% 40%, #000 55%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 58% 62% at 50% 40%, #000 55%, transparent 100%);
   }
   .hero-vignette {
-    background:
-      radial-gradient(130% 90% at 50% 22%, transparent 42%, color-mix(in oklab, var(--background) 90%, transparent) 108%),
-      linear-gradient(to bottom, color-mix(in oklab, var(--background) 36%, transparent), transparent 22%, transparent 52%, var(--background) 88%);
+    background: linear-gradient(to bottom, transparent 45%, var(--background) 88%);
   }
   .hero-wordmark {
     justify-content: flex-start;
-    padding-top: 18svh;
-    font-size: clamp(4rem, 22vw, 22rem);
+    padding-top: 14svh;
+    font-size: 22vw;
   }
   .hero-portrait {
-    transform: translate3d(calc(var(--px, 0) * 0.4px), calc(var(--p, 0) * -26px), 0);
+    transform: translate3d(0, calc(var(--p, 0) * -26px), 0);
   }
   .face-panel {
-    bottom: calc(6rem + env(safe-area-inset-bottom));
+    bottom: calc(0.75rem + env(safe-area-inset-bottom));
     left: 0.75rem;
     right: 0.75rem;
-    padding: 1.15rem 1.1rem 1.05rem;
-    border-radius: 1.5rem;
+    width: auto;
+    max-width: 32rem;
+    margin-inline: auto;
+    padding: 1.15rem 1.1rem;
+    border-radius: 1.75rem;
   }
 }
 
 @media (max-width: 899px) and (max-height: 640px) {
   .face-panel {
-    padding: 1rem 1rem 0.9rem;
+    padding: 0.85rem;
   }
   .face-panel-note,
   .face-panel-socials {
     display: none;
+  }
+}
+
+/* Phones held sideways: photo on the left, card on the right. */
+@media (max-width: 999px) and (max-height: 500px) and (orientation: landscape) {
+  .hero-shot {
+    top: 0;
+    height: 100svh;
+  }
+  .hero-shot-0,
+  .hero-shot-1 {
+    left: 0;
+    right: auto;
+  }
+  .face-panel {
+    top: 4.25rem;
+    bottom: auto;
+    left: auto;
+    right: 0.75rem;
+    width: 56vw;
+    margin: 0;
+    translate: none;
+  }
+  .face-panel .display {
+    font-size: 2rem;
+    margin-top: 0.25rem;
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * Dynamic Island
+ * ------------------------------------------------------------------ */
+.island {
+  width: min(15.5rem, 100%);
+  overflow: hidden;
+  border-radius: 1.5rem;
+  background: #000;
+  color: #fff;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  box-shadow: 0 18px 40px -16px rgb(0 0 0 / 0.9);
+  transition: width 420ms cubic-bezier(0.32, 1.25, 0.5, 1), border-radius 300ms ease;
+}
+.island[data-open="true"] {
+  width: min(23rem, 100%);
+  border-radius: 2rem;
+}
+.island-ring {
+  width: 2.25rem;
+  height: 2.25rem;
+  flex: none;
+  padding: 2px;
+  border-radius: 999px;
+}
+.island-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 380ms cubic-bezier(0.22, 1, 0.36, 1), visibility 380ms;
+}
+.island[data-open="true"] .island-body {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+@media (prefers-reduced-motion: reduce) {
+  .island,
+  .island-body {
+    transition: none;
   }
 }
 

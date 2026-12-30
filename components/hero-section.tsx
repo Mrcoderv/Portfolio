@@ -180,7 +180,7 @@ export function HeroSection() {
 
         <div className="hero-vignette" aria-hidden="true" />
 
-        <div className="pointer-events-none absolute bottom-24 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2.5 md:flex">
+        <div className="pointer-events-none absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2.5 md:flex">
           <span className="eyebrow text-[12px]">Scroll</span>
           <span className="flex h-9 w-5 items-start justify-center rounded-full border border-foreground/30 pt-1.5">
             <span className="scroll-dot h-1.5 w-1.5 rounded-full bg-foreground" />
