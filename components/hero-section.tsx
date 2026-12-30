@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react"
 
 const panels = [
   { title: "Raghav Vian Panthi", sub: "Developer and BCA student at Pokhara University", text: "Scroll to see where I work now." },
-  { title: "Full Stack Intern", sub: "AsterGaze Technologies, since Sep 2026", text: "Hybrid internship in Kathmandu, working with Go." },
+  { title: "Full Stack Developer", sub: "AsterGaze Technologies, since Sep 2026", text: "Hybrid role in Kathmandu, working with Go." },
 ]
 
 export function HeroSection() {
