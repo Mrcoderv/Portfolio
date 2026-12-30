@@ -7,7 +7,7 @@ export function EducationSection() {
   const education = educationData as Education[]
 
   return (
-    <section id="education" className="relative overflow-hidden py-24 md:py-32">
+    <section id="education" className="relative overflow-hidden pb-16 pt-24 md:py-32">
       <GhostFace side="right" className="right-[-8rem] top-[8%] hidden h-[100%] w-auto lg:block" opacity={0.2} />
 
       <div className="relative mx-auto w-full max-w-6xl px-5 md:px-8 lg:pr-24 xl:pr-36">

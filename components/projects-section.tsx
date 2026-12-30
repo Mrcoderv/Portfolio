@@ -35,7 +35,7 @@ export function ProjectsSection({ initialProjects }: ProjectsSectionProps) {
       : initialProjects.filter((project) => project.category === selectedCategory)
 
   return (
-    <section id="projects" className="relative overflow-hidden py-24 md:py-32">
+    <section id="projects" className="relative overflow-hidden pb-16 pt-24 md:py-32">
       <GhostFace side="left" className="left-[-10rem] top-[10%] hidden h-[105%] w-auto lg:block" opacity={0.2} />
 
       <div className="relative mx-auto w-full max-w-6xl px-5 md:px-8 lg:pl-24 xl:pl-36">
@@ -51,14 +51,18 @@ export function ProjectsSection({ initialProjects }: ProjectsSectionProps) {
         />
 
         <Reveal variant="fade" delay={120}>
-          <div role="group" aria-label="Filter projects by category" className="mt-10 flex flex-wrap gap-2 md:mt-12">
+          <div
+            role="group"
+            aria-label="Filter projects by category"
+            className="no-scrollbar -mx-5 mt-7 flex snap-x gap-2 overflow-x-auto px-5 pb-1 sm:-mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0 md:mt-12"
+          >
             {categories.map((category) => (
               <button
                 key={category}
                 type="button"
                 aria-pressed={selectedCategory === category}
                 onClick={() => setSelectedCategory(category)}
-                className={`rounded-full border px-4 py-2 text-[11px] font-medium uppercase tracking-[0.16em] transition-all duration-300 ${
+                className={`min-h-10 shrink-0 snap-start rounded-full border px-4 text-[11px] font-medium uppercase tracking-[0.16em] transition-all duration-300 active:scale-[0.97] sm:min-h-0 sm:py-2 ${
                   selectedCategory === category
                     ? "border-foreground bg-foreground text-background"
                     : "border-border text-muted-foreground hover:border-foreground/40 hover:text-foreground"
@@ -70,7 +74,7 @@ export function ProjectsSection({ initialProjects }: ProjectsSectionProps) {
           </div>
         </Reveal>
 
-        <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-6 grid gap-4 sm:gap-5 md:mt-8 md:grid-cols-2 lg:grid-cols-3">
           {filteredProjects.map((project, index) => {
             const featured = selectedCategory === "all" && index === 0
             return (
@@ -79,7 +83,7 @@ export function ProjectsSection({ initialProjects }: ProjectsSectionProps) {
                 className={featured ? "md:col-span-2" : ""}
                 delay={index * 70}
               >
-                <article className="glass lift group relative flex h-full flex-col overflow-hidden rounded-[28px]">
+                <article className="glass lift group relative flex h-full flex-col overflow-hidden rounded-[22px] md:rounded-[28px]">
                   <div className={`relative overflow-hidden ${featured ? "aspect-[16/9]" : "aspect-[16/10]"}`}>
                     <img
                       src={project.imageUrl || "/placeholder.svg"}
@@ -103,7 +107,7 @@ export function ProjectsSection({ initialProjects }: ProjectsSectionProps) {
                     </span>
                   </div>
 
-                  <div className="flex flex-1 flex-col gap-4 p-5 md:p-6">
+                  <div className="flex flex-1 flex-col gap-3.5 p-4 md:gap-4 md:p-6">
                     <h3 className="display text-balance text-xl md:text-2xl">{project.title}</h3>
                     <p className="text-pretty text-sm leading-relaxed text-muted-foreground">{project.description}</p>
 
@@ -120,7 +124,12 @@ export function ProjectsSection({ initialProjects }: ProjectsSectionProps) {
 
                     <div className="mt-auto flex flex-wrap gap-2 pt-2">
                       {project.githubUrl ? (
-                        <Button size="sm" variant="outline" className="rounded-full bg-transparent" asChild>
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          className="h-10 rounded-full bg-transparent px-4 md:h-8 md:px-3"
+                          asChild
+                        >
                           <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
                             <Github aria-hidden="true" className="h-4 w-4" />
                             Code
@@ -128,7 +137,7 @@ export function ProjectsSection({ initialProjects }: ProjectsSectionProps) {
                         </Button>
                       ) : null}
                       {project.liveUrl && project.liveUrl !== "#" ? (
-                        <Button size="sm" className="rounded-full" asChild>
+                        <Button size="sm" className="h-10 rounded-full px-4 md:h-8 md:px-3" asChild>
                           <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
                             <ExternalLink aria-hidden="true" className="h-4 w-4" />
                             Live demo

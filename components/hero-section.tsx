@@ -154,7 +154,7 @@ export function HeroSection() {
   }, [])
 
   return (
-    <section id="home" ref={ref} className="dark relative h-[280vh] text-foreground">
+    <section id="home" ref={ref} className="dark relative h-[230vh] text-foreground md:h-[280vh]">
       <div className="face-stage" data-stage={stage}>
         <div className="hero-wordmark" aria-hidden="true">
           <span className="text-outline-faint px-4 text-center">Raghav</span>
@@ -189,21 +189,27 @@ export function HeroSection() {
 
         {panels.map((panel, index) => (
           <div key={panel.title} className={`face-panel face-panel-${index} glass`} data-on={stage === index}>
-            <p className="eyebrow">{panel.kicker}</p>
+            <p className="eyebrow text-[10px] md:text-[11px]">{panel.kicker}</p>
             {index === 0 ? (
-              <h1 className="display mt-4 text-balance text-[clamp(2.4rem,5.2vw,4.6rem)]">{panel.title}</h1>
+              <h1 className="display mt-2.5 text-balance text-[clamp(1.95rem,10.2vw,4.6rem)] md:mt-4 md:text-[clamp(2.4rem,5.2vw,4.6rem)]">
+                {panel.title}
+              </h1>
             ) : (
-              <h2 className="display mt-4 text-balance text-[clamp(2.4rem,5.2vw,4.6rem)]">{panel.title}</h2>
+              <h2 className="display mt-2.5 text-balance text-[clamp(1.95rem,10.2vw,4.6rem)] md:mt-4 md:text-[clamp(2.4rem,5.2vw,4.6rem)]">
+                {panel.title}
+              </h2>
             )}
-            <p className="mt-3 text-base text-foreground/85 md:text-lg">{panel.sub}</p>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{panel.note}</p>
+            <p className="mt-2 text-pretty text-sm text-foreground/85 md:mt-3 md:text-lg">{panel.sub}</p>
+            <p className="face-panel-note mt-1.5 text-pretty text-xs leading-relaxed text-muted-foreground md:mt-2 md:text-sm">
+              {panel.note}
+            </p>
 
             {index === 0 ? (
-              <div className="mt-6">
-                <div className="flex flex-wrap items-center justify-center gap-3">
+              <div className="mt-3.5 md:mt-6">
+                <div className="flex flex-wrap items-center justify-center gap-2.5 md:gap-3">
                   <Button
                     size="lg"
-                    className="rounded-full"
+                    className="h-11 rounded-full px-5 active:scale-[0.98] md:h-10 md:px-6"
                     onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}
                   >
                     <Mail aria-hidden="true" className="h-4 w-4" />
@@ -212,7 +218,7 @@ export function HeroSection() {
                   <Button
                     size="lg"
                     variant="outline"
-                    className="rounded-full border-foreground/25 bg-transparent"
+                    className="h-11 rounded-full border-foreground/25 bg-transparent px-5 active:scale-[0.98] md:h-10 md:px-6"
                     asChild
                   >
                     <a href={cvUrl || "/cv/raghav_panthi_cv.pdf"} download="Raghav_Vian_Panthi_CV.pdf">
@@ -223,19 +229,19 @@ export function HeroSection() {
                 </div>
               </div>
             ) : (
-              <div className="mt-6">
-                <div className="flex flex-wrap items-center justify-center gap-3">
+              <div className="mt-3.5 md:mt-6">
+                <div className="flex flex-wrap items-center justify-center gap-2.5 md:gap-3">
                   <Button
                     size="lg"
                     variant="outline"
-                    className="rounded-full border-foreground/25 bg-transparent"
+                    className="h-11 rounded-full border-foreground/25 bg-transparent px-5 active:scale-[0.98] md:h-10 md:px-6"
                     onClick={() => document.getElementById("experience")?.scrollIntoView({ behavior: "smooth" })}
                   >
                     View experience
                   </Button>
                   <Button
                     size="lg"
-                    className="rounded-full"
+                    className="h-11 rounded-full px-5 active:scale-[0.98] md:h-10 md:px-6"
                     onClick={() => document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" })}
                   >
                     See projects
@@ -246,15 +252,15 @@ export function HeroSection() {
             )}
 
             {index === 0 && links.length > 0 ? (
-              <div className="mt-5">
-                <ul className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
+              <div className="face-panel-socials mt-3 md:mt-5">
+                <ul className="flex flex-wrap items-center justify-center gap-x-4 gap-y-0 text-[10px] uppercase tracking-[0.16em] text-muted-foreground md:gap-x-5 md:gap-y-2 md:text-[11px] md:tracking-[0.2em]">
                   {links.map((link) => (
                     <li key={link.url}>
                       <a
                         href={link.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="link-underline transition-colors duration-200 hover:text-foreground"
+                        className="link-underline inline-block py-1.5 transition-colors duration-200 hover:text-foreground md:py-0"
                       >
                         {link.platform}
                       </a>
