@@ -1,7 +1,7 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
-import { Award, BookOpen, Briefcase, ChevronDown, Code, Download, FolderOpen, GraduationCap, Home, Mail, User } from "lucide-react"
+import { useEffect, useRef, useState, type CSSProperties } from "react"
+import { Award, BookOpen, Briefcase, Code, Download, FolderOpen, GraduationCap, Home, Mail, User, X } from "lucide-react"
 
 const ITEMS = [
   { id: "home", label: "Home", icon: Home },
@@ -79,51 +79,47 @@ export function DynamicIsland({ onNavigate }: { onNavigate: (id: string) => void
         <button
           ref={toggleRef}
           type="button"
-          className="flex h-12 w-full items-center gap-3 rounded-full pl-1.5 pr-4 text-left"
+          className="flex h-11 shrink-0 items-center gap-3 rounded-full pr-2 text-left"
           aria-expanded={open}
           aria-controls="island-menu"
           onClick={() => setOpen((v) => !v)}
         >
-          <span
-            className="island-ring"
-            style={{ background: `conic-gradient(var(--foreground) ${progress}%, var(--muted) 0)` }}
-          >
-            <span className="display flex h-full w-full items-center justify-center rounded-full text-[13px]">RP</span>
+          <span className="island-ring" style={{ background: `conic-gradient(#FFB547 ${progress}%, #213654 0)` }}>
+            <span className="display flex h-full w-full items-center justify-center rounded-full text-[13px]">
+              {open ? <X aria-hidden="true" className="h-4 w-4" /> : "RP"}
+            </span>
           </span>
-          <span className="display min-w-0 flex-1 truncate text-[15px] tracking-wide">{label}</span>
-          <span aria-hidden="true" className="pulse-dot h-2 w-2 shrink-0 rounded-full bg-foreground" />
-          <span className="sr-only">Open to work. {open ? "Close" : "Open"} menu</span>
-          <ChevronDown aria-hidden="true" className={`h-4 w-4 shrink-0 transition-transform ${open ? "rotate-180" : ""}`} />
+          <span className="island-name display w-32 truncate text-[15px] tracking-wide">{label}</span>
+          {!open && <span aria-hidden="true" className="pulse-dot mr-2 h-2 w-2 rounded-full bg-[#5EE0C8]" />}
+          <span className="sr-only">{open ? "Close" : "Open"} menu</span>
         </button>
 
         <div id="island-menu" className="island-body">
-          <div className="min-h-0 overflow-hidden">
-            <div className="max-h-[calc(100svh-6rem)] overflow-y-auto p-2.5 pt-1">
-              <ul className="grid grid-cols-3 gap-1.5">
-                {ITEMS.map(({ id, label, icon: Icon }) => (
-                  <li key={id}>
-                    <button
-                      type="button"
-                      onClick={() => go(id)}
-                      aria-current={active === id ? "location" : undefined}
-                      className={`flex min-h-16 w-full flex-col items-center justify-center gap-1.5 rounded-2xl text-xs font-medium transition-colors ${
-                        active === id ? "bg-primary text-primary-foreground" : "bg-white/[0.07] hover:bg-white/15"
-                      }`}
-                    >
-                      <Icon aria-hidden="true" className="h-5 w-5" />
-                      {label}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-              <a
-                href="/cv/raghav_panthi_cv.pdf"
-                download="Raghav_Vian_Panthi_CV.pdf"
-                className="mt-2 flex h-11 items-center justify-center gap-2 rounded-full border border-white/20 text-sm"
+          <div className="dock">
+            {ITEMS.map(({ id, label, icon: Icon }, i) => (
+              <button
+                key={id}
+                type="button"
+                onClick={() => go(id)}
+                aria-label={label}
+                aria-current={active === id ? "location" : undefined}
+                className="dock-item"
+                style={{ "--i": i } as CSSProperties}
               >
-                <Download aria-hidden="true" className="h-4 w-4" /> Download CV
-              </a>
-            </div>
+                <Icon aria-hidden="true" className="h-5 w-5 shrink-0" />
+                <span>{label}</span>
+              </button>
+            ))}
+            <a
+              href="/cv/raghav_panthi_cv.pdf"
+              download="Raghav_Vian_Panthi_CV.pdf"
+              aria-label="Download CV"
+              className="dock-item border border-white/20"
+              style={{ "--i": ITEMS.length } as CSSProperties}
+            >
+              <Download aria-hidden="true" className="h-5 w-5 shrink-0" />
+              <span>CV</span>
+            </a>
           </div>
         </div>
       </nav>
