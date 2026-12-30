@@ -9,25 +9,25 @@
 :root {
   color-scheme: light;
 
-  --background: oklch(0.97 0 0);
-  --foreground: oklch(0.14 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.14 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.14 0 0);
-  --primary: oklch(0.15 0 0);
-  --primary-foreground: oklch(0.98 0 0);
-  --secondary: oklch(0.88 0 0);
-  --secondary-foreground: oklch(0.14 0 0);
-  --muted: oklch(0.93 0 0);
-  --muted-foreground: oklch(0.45 0 0);
-  --accent: oklch(0.85 0 0);
-  --accent-foreground: oklch(0.14 0 0);
+  --background: #FAF9F6;
+  --foreground: #2B2B2B;
+  --card: #FFFFFF;
+  --card-foreground: #2B2B2B;
+  --popover: #FFFFFF;
+  --popover-foreground: #2B2B2B;
+  --primary: #1B7F5C;
+  --primary-foreground: #FFFFFF;
+  --secondary: #EFEDE6;
+  --secondary-foreground: #14213D;
+  --muted: #F1EFE9;
+  --muted-foreground: #55555A;
+  --accent: #E8F2EE;
+  --accent-foreground: #14213D;
   --destructive: oklch(0.52 0 0);
   --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(0.2 0 0 / 0.16);
-  --input: oklch(0.2 0 0 / 0.08);
-  --ring: oklch(0.2 0 0 / 0.55);
+  --border: rgb(20 33 61 / 0.16);
+  --input: rgb(20 33 61 / 0.16);
+  --ring: #1B7F5C;
   --chart-1: oklch(0.2 0 0);
   --chart-2: oklch(0.4 0 0);
   --chart-3: oklch(0.55 0 0);
@@ -846,20 +846,20 @@
 #home,
 #skills,
 #blog {
-  --line: #7cc4ff;
+  --line: #E9A23B;
 }
 #experience,
 #projects,
 #contact {
-  --line: #ffb43a;
+  --line: #E9A23B;
 }
 #about,
 #certificates {
-  --line: #7cc4ff;
+  --line: #E9A23B;
 }
 #education,
 footer {
-  --line: #ffb43a;
+  --line: #E9A23B;
 }
 
 #home,
@@ -904,37 +904,61 @@ footer {
 }
 
 /* ------------------------------------------------------------------ *
- * Colour and readability: ink blue, marigold for actions, sky for detail
+ * Palette: navy headings and header, off-white page, green actions,
+ * saffron highlights, dark grey body text
  * ------------------------------------------------------------------ */
-.dark body {
-  line-height: 1.6;
-}
-.display {
-  line-height: 0.96;
-  letter-spacing: 0.01em;
-}
+body { line-height: 1.6; }
+h1, h2, h3, h4, .display:not([class*="text-foreground/"]):not([class*="text-background"]) { color: #14213D; }
+.display { line-height: 0.96; letter-spacing: 0.01em; }
 .eyebrow {
   font-size: 0.875rem !important;
   letter-spacing: 0.01em !important;
   text-transform: none;
   font-weight: 600;
-  color: #7cc4ff;
+  color: #1B7F5C;
 }
-.accent-rule {
-  background: #ffb43a;
+.accent-rule { background: #E9A23B; }
+.text-outline { -webkit-text-stroke-color: #14213D; }
+main a:not([class*="bg-"]):hover { color: #1B7F5C; }
+
+/* The photos have black backdrops, so the hero stays navy. */
+.face-stage {
+  background: #14213D;
+  --background: #14213D;
+  --foreground: #FAF9F6;
 }
-.text-outline {
-  -webkit-text-stroke-color: #7cc4ff;
-}
-.island {
-  background: #060a13;
-  border-color: rgb(124 196 255 / 0.35);
-}
-.island [aria-current="location"] {
-  background: #ffb43a;
-  color: #17100a;
-}
+.hero-portrait { mix-blend-mode: screen; }
 .face-panel {
-  background: rgb(17 26 46 / 0.92);
-  border-color: rgb(255 180 58 / 0.45);
+  --background: #FAF9F6;
+  --foreground: #2B2B2B;
+  --card: #FFFFFF;
+  --card-foreground: #2B2B2B;
+  --popover: #FFFFFF;
+  --popover-foreground: #2B2B2B;
+  --primary: #1B7F5C;
+  --primary-foreground: #FFFFFF;
+  --secondary: #EFEDE6;
+  --secondary-foreground: #14213D;
+  --muted: #F1EFE9;
+  --muted-foreground: #55555A;
+  --accent: #E8F2EE;
+  --accent-foreground: #14213D;
+  --border: rgb(20 33 61 / 0.16);
+  --input: rgb(20 33 61 / 0.16);
+  --ring: #1B7F5C;
+  background: #FAF9F6;
+  color: #2B2B2B;
+  border-color: #E9A23B;
 }
+.ambient-rail, img.ghost-face, .noise-layer { display: none; }
+
+.island {
+  --foreground: #FAF9F6;
+  color: #FAF9F6;
+  background: #14213D;
+  border-color: rgb(250 249 246 / 0.2);
+}
+.island .display { color: #FAF9F6 !important; }
+.island-ring .display { background: #14213D; }
+.island [aria-current="location"] { background: #1B7F5C; color: #fff; }
+.glass { box-shadow: 0 10px 30px -18px rgb(20 33 61 / 0.35); }

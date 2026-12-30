@@ -22,8 +22,8 @@ export const viewport: Viewport = {
   userScalable: true,
   viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#050505" },
+    { media: "(prefers-color-scheme: light)", color: "#14213D" },
+    { media: "(prefers-color-scheme: dark)", color: "#14213D" },
   ],
 }
 
@@ -128,11 +128,11 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning className={`dark ${anton.variable}`}>
+    <html lang="en" suppressHydrationWarning className={anton.variable}>
       <body
         className={`${GeistSans.variable} ${GeistMono.variable} font-sans antialiased`}
       >
-        <ThemeProvider attribute="class" forcedTheme="dark">
+        <ThemeProvider attribute="class" forcedTheme="light">
           <Suspense fallback={null}>{children}</Suspense>
           <Analytics />
         </ThemeProvider>

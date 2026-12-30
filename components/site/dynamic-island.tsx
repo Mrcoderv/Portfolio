@@ -84,11 +84,11 @@ export function DynamicIsland({ onNavigate }: { onNavigate: (id: string) => void
           aria-controls="island-menu"
           onClick={() => setOpen((v) => !v)}
         >
-          <span className="island-ring" style={{ background: `conic-gradient(#ffb43a ${progress}%, #24355a 0)` }}>
-            <span className="display flex h-full w-full items-center justify-center rounded-full bg-black text-[13px]">RP</span>
+          <span className="island-ring" style={{ background: `conic-gradient(#E9A23B ${progress}%, #3a4766 0)` }}>
+            <span className="display flex h-full w-full items-center justify-center rounded-full text-[13px]">RP</span>
           </span>
           <span className="display min-w-0 flex-1 truncate text-[15px] tracking-wide">{label}</span>
-          <span aria-hidden="true" className="pulse-dot h-2 w-2 shrink-0 rounded-full bg-[#30d158]" />
+          <span aria-hidden="true" className="pulse-dot h-2 w-2 shrink-0 rounded-full bg-[#E9A23B]" />
           <span className="sr-only">Open to work. {open ? "Close" : "Open"} menu</span>
           <ChevronDown aria-hidden="true" className={`h-4 w-4 shrink-0 transition-transform ${open ? "rotate-180" : ""}`} />
         </button>

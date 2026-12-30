@@ -154,7 +154,7 @@ export function HeroSection() {
   }, [])
 
   return (
-    <section id="home" ref={ref} className="dark relative h-[230vh] text-foreground md:h-[280vh]">
+    <section id="home" ref={ref} className="relative h-[230vh] text-foreground md:h-[280vh]">
       <div className="face-stage" data-stage={stage}>
         <div className="hero-wordmark" aria-hidden="true">
           <span className="text-outline-faint px-4 text-center">Raghav</span>
