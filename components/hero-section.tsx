@@ -37,7 +37,7 @@ export function HeroSection() {
   }, [])
 
   return (
-    <section id="home" ref={ref} className="dark relative h-[260vh] bg-black text-foreground">
+    <section id="home" ref={ref} className="dark relative h-[260vh] text-foreground">
       <div className="face-stage" data-stage={stage}>
         <img src="/media/hero-face-left.png" alt="Raghav Vian Panthi" className="face face-l" />
         <img src="/media/hero-face-right.png" alt="" className="face face-r" />

@@ -254,10 +254,19 @@
   --chart-3: oklch(0.55 0 0);
 }
 body {
-  background-image:
-    radial-gradient(40rem 40rem at 10% 20%, oklch(0.55 0 0 / 0.22), transparent 70%),
-    radial-gradient(36rem 36rem at 90% 70%, oklch(0.45 0 0 / 0.2), transparent 70%);
-  background-attachment: fixed;
+  position: relative;
+  isolation: isolate;
+  background-color: #080808;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(oklch(0 0 0 / 0.55), oklch(0 0 0 / 0.72)),
+    url("/media/site-portrait.png") center / cover no-repeat;
 }
 main, main section:not(#home) { background: transparent !important; }
 .glass, main section:not(#home) .bg-card, nav.backdrop-blur-sm {
