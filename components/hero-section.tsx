@@ -1,71 +1,268 @@
 "use client"
 
-import { Button } from "@/components/ui/button"
 import { useEffect, useRef, useState } from "react"
+import { ArrowUpRight, Download, Mail } from "lucide-react"
+import { Button } from "@/components/ui/button"
 
 const panels = [
-  { title: "Raghav Vian Panthi", sub: "Developer and BCA student at Pokhara University", text: "Scroll to see where I work now." },
-  { title: "Full Stack Developer", sub: "AsterGaze Technologies, since Sep 2026", text: "Hybrid role in Kathmandu, working with Go." },
+  {
+    kicker: "01 / Hello, I'm",
+    title: "Raghav Vian Panthi",
+    sub: "Developer & BCA student at Pokhara University",
+    note: "Scroll to see where I work now.",
+  },
+  {
+    kicker: "02 / Currently",
+    title: "Full Stack Developer",
+    sub: "AsterGaze Technologies — since Sep 2026",
+    note: "Hybrid role in Kathmandu, working with Go.",
+  },
 ]
+
+const SHOTS = [
+  { src: "/media/hero-face-left.png", alt: "Black and white portrait of Raghav Vian Panthi" },
+  { src: "/media/hero-face-right.png", alt: "Black and white close-up portrait of Raghav Vian Panthi" },
+] as const
+
+const LEAVE_MS = 620
+
+type ShotPhase = "entering" | "holding" | "leaving"
+
+type SocialLink = { platform: string; url: string }
 
 export function HeroSection() {
   const ref = useRef<HTMLElement>(null)
+  const stageRef = useRef(0)
   const [stage, setStage] = useState(0)
-  const [links, setLinks] = useState<Array<{ platform: string; url: string }>>([])
+  const [shot, setShot] = useState(0)
+  const [shotPhase, setShotPhase] = useState<ShotPhase>("entering")
+  const [links, setLinks] = useState<SocialLink[]>([])
   const [cvUrl, setCvUrl] = useState("")
 
   useEffect(() => {
     fetch("/api/portfolio-data")
-      .then((r) => r.json())
-      .then((d) => {
-        setLinks(d.socialLinks || [])
-        setCvUrl(d.cvUrl || "")
+      .then((response) => response.json())
+      .then((data) => {
+        setLinks(data.socialLinks || [])
+        setCvUrl(data.cvUrl || "")
       })
       .catch(() => {})
+  }, [])
 
-    const onScroll = () => {
-      const el = ref.current
-      if (!el) return
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+
+    let raf = 0
+    const update = () => {
+      raf = 0
       const { top, height } = el.getBoundingClientRect()
-      const p = Math.min(1, Math.max(0, -top / (height - window.innerHeight)))
-      el.style.setProperty("--p", String(p))
-      setStage(p < 0.5 ? 0 : 1)
+      const range = height - window.innerHeight
+      const progress = range > 0 ? Math.min(1, Math.max(0, -top / range)) : 0
+      el.style.setProperty("--p", progress.toFixed(4))
+      const nextStage = progress < 0.5 ? 0 : 1
+      stageRef.current = nextStage
+      setStage(nextStage)
     }
-    onScroll()
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update)
+    }
+
+    update()
     window.addEventListener("scroll", onScroll, { passive: true })
-    return () => window.removeEventListener("scroll", onScroll)
+    window.addEventListener("resize", onScroll)
+    return () => {
+      window.removeEventListener("scroll", onScroll)
+      window.removeEventListener("resize", onScroll)
+      if (raf) cancelAnimationFrame(raf)
+    }
+  }, [])
+
+  // The mounted photo plays its enter transition, then settles into "holding".
+  useEffect(() => {
+    if (shotPhase !== "entering") return
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setShotPhase("holding")
+      return
+    }
+    let second = 0
+    const first = requestAnimationFrame(() => {
+      second = requestAnimationFrame(() => setShotPhase("holding"))
+    })
+    return () => {
+      cancelAnimationFrame(first)
+      cancelAnimationFrame(second)
+    }
+  }, [shotPhase])
+
+  // Scroll crossed into the other stage: finish the current photo's exit first.
+  useEffect(() => {
+    if (shotPhase !== "holding" || stage === shot) return
+    setShotPhase("leaving")
+  }, [stage, shot, shotPhase])
+
+  // Only once the outgoing photo is fully gone does the next one mount.
+  useEffect(() => {
+    if (shotPhase !== "leaving") return
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    const timer = window.setTimeout(() => {
+      const next = stageRef.current
+      if (next !== shot) setShot(next)
+      setShotPhase("entering")
+    }, reduced ? 0 : LEAVE_MS)
+    return () => window.clearTimeout(timer)
+  }, [shotPhase, shot])
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+
+    let raf = 0
+    let current = 0
+    let target = 0
+
+    const tick = () => {
+      current += (target - current) * 0.08
+      el.style.setProperty("--px", current.toFixed(2))
+      if (Math.abs(target - current) > 0.05) {
+        raf = requestAnimationFrame(tick)
+      } else {
+        raf = 0
+      }
+    }
+    const onMove = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse") return
+      const rect = el.getBoundingClientRect()
+      if (rect.bottom < -240 || rect.top > window.innerHeight) return
+      target = ((event.clientX - rect.left) / rect.width - 0.5) * 34
+      if (!raf) raf = requestAnimationFrame(tick)
+    }
+    const onLeave = () => {
+      target = 0
+      if (!raf) raf = requestAnimationFrame(tick)
+    }
+
+    window.addEventListener("pointermove", onMove, { passive: true })
+    document.addEventListener("pointerleave", onLeave)
+    return () => {
+      window.removeEventListener("pointermove", onMove)
+      document.removeEventListener("pointerleave", onLeave)
+      if (raf) cancelAnimationFrame(raf)
+    }
   }, [])
 
   return (
-    <section id="home" ref={ref} className="dark relative h-[260vh] text-foreground">
+    <section id="home" ref={ref} className="dark relative h-[280vh] text-foreground">
       <div className="face-stage" data-stage={stage}>
-        <img src="/media/hero-face-left.png" alt="Raghav Vian Panthi" className="face face-l" />
-        <img src="/media/hero-face-right.png" alt="" className="face face-r" />
+        <div className="hero-wordmark" aria-hidden="true">
+          <span className="text-outline-faint px-4 text-center">Raghav</span>
+          <span className="text-outline-faint px-4 text-center">Panthi</span>
+        </div>
 
-        {panels.map((p, i) => (
-          <div key={p.title} className={`face-panel face-panel-${i} glass`} data-on={stage === i}>
-            {i === 0 ? (
-              <h1 className="text-3xl md:text-5xl font-bold">{p.title}</h1>
+        <span className="hero-spotlight hero-spotlight-0" data-on={shot === 0} aria-hidden="true" />
+        <span className="hero-spotlight hero-spotlight-1" data-on={shot === 1} aria-hidden="true" />
+
+        <div className="hero-portrait">
+          <div className="hero-portrait-inner">
+            <img
+              key={shot}
+              src={SHOTS[shot].src}
+              alt={SHOTS[shot].alt}
+              className={`hero-shot hero-shot-${shot} wipe-shot`}
+              data-phase={shotPhase}
+              decoding="async"
+              fetchPriority={shot === 0 ? "high" : "low"}
+            />
+          </div>
+        </div>
+
+        <div className="hero-vignette" aria-hidden="true" />
+
+        <div className="pointer-events-none absolute bottom-24 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2.5 md:flex">
+          <span className="eyebrow text-[10px]">Scroll</span>
+          <span className="flex h-9 w-5 items-start justify-center rounded-full border border-foreground/30 pt-1.5">
+            <span className="scroll-dot h-1.5 w-1.5 rounded-full bg-foreground" />
+          </span>
+        </div>
+
+        {panels.map((panel, index) => (
+          <div key={panel.title} className={`face-panel face-panel-${index} glass`} data-on={stage === index}>
+            <p className="eyebrow">{panel.kicker}</p>
+            {index === 0 ? (
+              <h1 className="display mt-4 text-balance text-[clamp(2.4rem,5.2vw,4.6rem)]">{panel.title}</h1>
             ) : (
-              <h2 className="text-3xl md:text-5xl font-bold">{p.title}</h2>
+              <h2 className="display mt-4 text-balance text-[clamp(2.4rem,5.2vw,4.6rem)]">{panel.title}</h2>
             )}
-            <p className="text-lg mt-2">{p.sub}</p>
-            <p className="text-muted-foreground mt-2">{p.text}</p>
-            <div className="flex flex-wrap gap-3 mt-5 justify-center">
-              <Button onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}>
-                Contact me
-              </Button>
-              <Button variant="outline" asChild>
-                <a href={cvUrl || "/cv/raghav_panthi_cv.pdf"} download="Raghav_Vian_Panthi_CV.pdf">Download CV</a>
-              </Button>
-            </div>
-            <div className="flex flex-wrap gap-4 mt-4 justify-center text-sm">
-              {links.map((l) => (
-                <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
-                  {l.platform}
-                </a>
-              ))}
-            </div>
+            <p className="mt-3 text-base text-foreground/85 md:text-lg">{panel.sub}</p>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{panel.note}</p>
+
+            {index === 0 ? (
+              <div className="mt-6">
+                <div className="flex flex-wrap items-center justify-center gap-3">
+                  <Button
+                    size="lg"
+                    className="rounded-full"
+                    onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}
+                  >
+                    <Mail aria-hidden="true" className="h-4 w-4" />
+                    Contact me
+                  </Button>
+                  <Button
+                    size="lg"
+                    variant="outline"
+                    className="rounded-full border-foreground/25 bg-transparent"
+                    asChild
+                  >
+                    <a href={cvUrl || "/cv/raghav_panthi_cv.pdf"} download="Raghav_Vian_Panthi_CV.pdf">
+                      <Download aria-hidden="true" className="h-4 w-4" />
+                      Download CV
+                    </a>
+                  </Button>
+                </div>
+              </div>
+            ) : (
+              <div className="mt-6">
+                <div className="flex flex-wrap items-center justify-center gap-3">
+                  <Button
+                    size="lg"
+                    variant="outline"
+                    className="rounded-full border-foreground/25 bg-transparent"
+                    onClick={() => document.getElementById("experience")?.scrollIntoView({ behavior: "smooth" })}
+                  >
+                    View experience
+                  </Button>
+                  <Button
+                    size="lg"
+                    className="rounded-full"
+                    onClick={() => document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" })}
+                  >
+                    See projects
+                    <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+                  </Button>
+                </div>
+              </div>
+            )}
+
+            {index === 0 && links.length > 0 ? (
+              <div className="mt-5">
+                <ul className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
+                  {links.map((link) => (
+                    <li key={link.url}>
+                      <a
+                        href={link.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="link-underline transition-colors duration-200 hover:text-foreground"
+                      >
+                        {link.platform}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
           </div>
         ))}
       </div>

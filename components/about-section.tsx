@@ -1,8 +1,12 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useEffect, useState } from "react"
+import { Github, Globe, Linkedin, Mail, MapPin, Phone, User } from "lucide-react"
 import { Card, CardContent } from "@/components/ui/card"
-import { User, Mail, Phone, MapPin, Linkedin, Github, Globe } from "lucide-react"
+import { SectionHeading } from "@/components/site/section-heading"
+import { Reveal } from "@/components/site/reveal"
+import { GhostFace } from "@/components/site/ghost-face"
+import { PortraitCycle } from "@/components/site/portrait-cycle"
 
 interface Contact {
   id: string
@@ -22,213 +26,198 @@ interface Education {
   description?: string
 }
 
+const defaultContacts: Contact[] = [
+  { id: "default-1", type: "email", label: "Email", value: "Raghavap.339@gmail.com" },
+  { id: "default-2", type: "phone", label: "Phone", value: "+977 9866421276" },
+  { id: "default-3", type: "phone", label: "WhatsApp", value: "+977 9866412176" },
+  {
+    id: "default-4",
+    type: "website",
+    label: "LinkedIn",
+    value: "linkedin.com/in/raghav-vian-panthi",
+    url: "https://linkedin.com/in/raghav-vian-panthi",
+  },
+]
+
+const defaultEducation: Education[] = [
+  {
+    id: "edu-1",
+    institution: "Pokhara University",
+    degree: "Bachelor of Computer Applications (BCA)",
+    field: "Computer Science",
+    startYear: "2023",
+    endYear: "2027",
+    description: "Currently in 7th Semester",
+  },
+]
+
+function getContactIcon(type: string) {
+  switch (type) {
+    case "email":
+      return Mail
+    case "phone":
+      return Phone
+    case "linkedin":
+      return Linkedin
+    case "github":
+      return Github
+    case "website":
+      return Globe
+    default:
+      return User
+  }
+}
+
 export function AboutSection() {
-  const [contacts, setContacts] = useState<Contact[]>([])
-  const [education, setEducation] = useState<Education[]>([])
-
-  // Default contact info as fallback
-  const defaultContacts: Contact[] = [
-    {
-      id: "default-1",
-      type: "email",
-      label: "Email",
-      value: "Raghavap.339@gmail.com",
-    },
-    {
-      id: "default-2",
-      type: "phone",
-      label: "Phone",
-      value: "+977 9866421276",
-    },
-    {
-      id: "default-3",
-      type: "phone",
-      label: "WhatsApp",
-      value: "+977 9866412176",
-    },
-    {
-      id: "default-4",
-      type: "website",
-      label: "LinkedIn",
-      value: "linkedin.com/in/raghav-vian-panthi",
-      url: "https://linkedin.com/in/raghav-vian-panthi",
-    },
-  ]
-
-  // Default education as fallback
-  const defaultEducation: Education[] = [
-    {
-      id: "edu-1",
-      institution: "Pokhara University",
-      degree: "Bachelor of Computer Applications (BCA)",
-      field: "Computer Science",
-      startYear: "2023",
-      endYear: "2027",
-      description: "Currently in 7th Semester",
-    },
-  ]
+  const [contacts, setContacts] = useState<Contact[]>(defaultContacts)
+  const [education, setEducation] = useState<Education[]>(defaultEducation)
 
   useEffect(() => {
-    const savedContacts = localStorage.getItem("portfolio-contacts")
-    const savedEducation = localStorage.getItem("portfolio-education")
+    try {
+      const savedContacts = localStorage.getItem("portfolio-contacts")
+      const savedEducation = localStorage.getItem("portfolio-education")
+      const parsedContacts = savedContacts ? JSON.parse(savedContacts) : null
+      const parsedEducation = savedEducation ? JSON.parse(savedEducation) : null
 
-    if (savedContacts) {
-      const parsedContacts = JSON.parse(savedContacts)
-      if (parsedContacts.length > 0) {
-        setContacts(parsedContacts)
-      } else {
-        setContacts(defaultContacts)
-      }
-    } else {
-      setContacts(defaultContacts)
-    }
-
-    if (savedEducation) {
-      const parsedEducation = JSON.parse(savedEducation)
-      if (parsedEducation.length > 0) {
-        setEducation(parsedEducation)
-      } else {
-        setEducation(defaultEducation)
-      }
-    } else {
-      setEducation(defaultEducation)
+      if (Array.isArray(parsedContacts) && parsedContacts.length > 0) setContacts(parsedContacts)
+      if (Array.isArray(parsedEducation) && parsedEducation.length > 0) setEducation(parsedEducation)
+    } catch {
+      // Corrupt local overrides fall back to the defaults already in state.
     }
   }, [])
 
-  const getContactIcon = (type: string) => {
-    switch (type) {
-      case "email":
-        return Mail
-      case "phone":
-        return Phone
-      case "linkedin":
-        return Linkedin
-      case "github":
-        return Github
-      case "website":
-        return Globe
-      default:
-        return User
-    }
-  }
-
   return (
-    <section id="about" className="py-20 bg-muted/30">
-      <div className="container mx-auto px-4">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4 text-balance">
-            About <span className="text-primary">Me</span>
-          </h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
-            Get to know more about my journey, passion, and what drives me in the world of technology.
-          </p>
-        </div>
+    <section id="about" className="relative overflow-hidden py-24 md:py-32">
+      <GhostFace side="left" className="left-[-8rem] top-[12%] hidden h-[95%] w-auto lg:block" opacity={0.2} />
 
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* Profile Image */}
-          <div className="flex justify-center animate-slide-in-left">
-            <div className="relative">
-              <div className="w-64 h-64 rounded-full overflow-hidden border-4 border-primary/20 shadow-lg hover:shadow-xl transition-shadow">
-                <img
-                  src="/media/site-portrait.png"
-                  alt="Raghav Vian Panthi"
-                  className="w-full h-full object-cover grayscale hover:scale-105 transition-transform duration-300"
-                />
+      <div className="relative mx-auto w-full max-w-6xl px-5 md:px-8 lg:pl-24 xl:pl-36">
+        <SectionHeading
+          index="03"
+          label="Who I am"
+          title={
+            <>
+              About <span className="text-outline">me</span>
+            </>
+          }
+          description="Get to know more about my journey, passion, and what drives me in the world of technology."
+        />
+
+        <div className="mt-12 grid items-start gap-10 md:mt-16 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-14">
+          <Reveal variant="left">
+            <figure className="relative">
+              <div className="glass relative overflow-hidden rounded-[32px] p-2">
+                <div className="relative overflow-hidden rounded-[24px]">
+                  <img
+                    src="/media/site-portrait.png"
+                    alt="Raghav Vian Panthi"
+                    loading="lazy"
+                    decoding="async"
+                    className="aspect-[4/5] w-full object-cover object-center grayscale contrast-110 transition-transform duration-700 ease-out hover:scale-[1.04]"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background via-background/10 to-transparent"
+                  />
+                  <figcaption className="absolute inset-x-4 bottom-4 flex items-end justify-between gap-3">
+                    <span className="display text-2xl leading-none">Raghav Vian Panthi</span>
+                    <span className="eyebrow rounded-full border border-border bg-background/60 px-3 py-1.5 text-[10px] backdrop-blur">
+                      Nepal
+                    </span>
+                  </figcaption>
+                </div>
               </div>
-            </div>
-          </div>
 
-          {/* About Content */}
-          <div className="space-y-6 animate-slide-in-right">
-            <div>
-              <h3 className="text-2xl font-bold mb-4 flex items-center gap-2">
-                <User className="h-6 w-6 text-primary" />
-                Who am I?
-              </h3>
-              <p className="text-muted-foreground leading-relaxed mb-4">
-                I am a developer passionate about building intelligent machine learning solutions that tackle real world challenges. With a strong background in computer science, I specialize in creating impactful applications leveraging AI and data, and am actively collaborating with international teams on advanced projects.
-              </p>
-              
-            </div>
+              <PortraitCycle className="mt-3 h-28 w-full rounded-2xl border border-border md:h-36" />
+            </figure>
+          </Reveal>
 
-            {/* Education Section */}
-            <div>
-              <h3 className="text-xl font-bold mb-4">Education</h3>
-              <div className="space-y-3">
-                {education.map((edu) => (
-                  <Card key={edu.id} className="hover:shadow-md transition-shadow">
-                    <CardContent className="p-4">
-                      <h4 className="font-semibold">
-                        {edu.degree} in {edu.field}
-                      </h4>
-                      <p className="text-sm text-muted-foreground">{edu.institution}</p>
-                      <p className="text-sm text-muted-foreground">
-                        {edu.startYear} - {edu.endYear}
-                      </p>
-                      {edu.description && <p className="text-sm text-muted-foreground mt-2">{edu.description}</p>}
-                    </CardContent>
-                  </Card>
-                ))}
+          <div className="flex flex-col gap-8">
+            <Reveal variant="right">
+              <div>
+                <h3 className="display text-3xl md:text-4xl">Who am I?</h3>
+                <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground">
+                  I am a developer passionate about building intelligent machine learning solutions that tackle real
+                  world challenges. With a strong background in computer science, I specialize in creating impactful
+                  applications leveraging AI and data, and am actively collaborating with international teams on
+                  advanced projects.
+                </p>
               </div>
-            </div>
+            </Reveal>
 
-            {/* Contact Info Cards */}
-            <div>
-              <h3 className="text-xl font-bold mb-4">Contact Information</h3>
-              <div className="grid sm:grid-cols-2 gap-4">
-                <Card className="hover:shadow-md transition-shadow">
-                  <CardContent className="p-4 flex items-center gap-3">
-                    <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center">
-                      <User className="h-5 w-5 text-primary" />
-                    </div>
-                    <div>
-                      <p className="font-medium">Name</p>
-                      <p className="text-sm text-muted-foreground">Raghav Vian Panthi</p>
-                    </div>
-                  </CardContent>
-                </Card>
+            <Reveal variant="right" delay={90}>
+              <div>
+                <h3 className="display text-2xl md:text-3xl">Education</h3>
+                <div className="mt-4 grid gap-3">
+                  {education.map((edu) => (
+                    <Card key={edu.id} className="glass border-0 shadow-none">
+                      <CardContent className="p-4">
+                        <h4 className="text-base font-semibold">
+                          {edu.degree} in {edu.field}
+                        </h4>
+                        <p className="mt-1 text-sm text-muted-foreground">{edu.institution}</p>
+                        <p className="text-sm text-muted-foreground">
+                          {edu.startYear} – {edu.endYear}
+                        </p>
+                        {edu.description ? (
+                          <p className="mt-2 text-sm text-muted-foreground">{edu.description}</p>
+                        ) : null}
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              </div>
+            </Reveal>
 
-                {contacts.map((contact) => {
-                  const IconComponent = getContactIcon(contact.type)
-                  return (
-                    <Card key={contact.id} className="hover:shadow-md transition-shadow">
-                      <CardContent className="p-4 flex items-center gap-3">
-                        <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center">
-                          <IconComponent className="h-5 w-5 text-primary" />
-                        </div>
-                        <div>
-                          <p className="font-medium">{contact.label}</p>
+            <Reveal variant="right" delay={160}>
+              <div>
+                <h3 className="display text-2xl md:text-3xl">Reach me</h3>
+                <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+                  <li className="glass flex items-center gap-3 rounded-2xl px-4 py-3">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-foreground/10">
+                      <User aria-hidden="true" className="h-5 w-5 text-foreground" />
+                    </span>
+                    <span>
+                      <span className="block text-sm font-medium">Name</span>
+                      <span className="block text-sm text-muted-foreground">Raghav Vian Panthi</span>
+                    </span>
+                  </li>
+                  {contacts.map((contact) => {
+                    const IconComponent = getContactIcon(contact.type)
+                    return (
+                      <li key={contact.id} className="glass flex items-center gap-3 rounded-2xl px-4 py-3">
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-foreground/10">
+                          <IconComponent aria-hidden="true" className="h-5 w-5 text-foreground" />
+                        </span>
+                        <span className="min-w-0">
+                          <span className="block text-sm font-medium">{contact.label}</span>
                           {contact.url ? (
                             <a
                               href={contact.url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="text-sm text-primary hover:underline"
+                              className="link-underline block truncate text-sm text-muted-foreground transition-colors hover:text-foreground"
                             >
                               {contact.value}
                             </a>
                           ) : (
-                            <p className="text-sm text-muted-foreground">{contact.value}</p>
+                            <span className="block truncate text-sm text-muted-foreground">{contact.value}</span>
                           )}
-                        </div>
-                      </CardContent>
-                    </Card>
-                  )
-                })}
-
-                <Card className="hover:shadow-md transition-shadow">
-                  <CardContent className="p-4 flex items-center gap-3">
-                    <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center">
-                      <MapPin className="h-5 w-5 text-primary" />
-                    </div>
-                    <div>
-                      <p className="font-medium">Location</p>
-                      <p className="text-sm text-muted-foreground">Nepal</p>
-                    </div>
-                  </CardContent>
-                </Card>
+                        </span>
+                      </li>
+                    )
+                  })}
+                  <li className="glass flex items-center gap-3 rounded-2xl px-4 py-3">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-foreground/10">
+                      <MapPin aria-hidden="true" className="h-5 w-5 text-foreground" />
+                    </span>
+                    <span>
+                      <span className="block text-sm font-medium">Location</span>
+                      <span className="block text-sm text-muted-foreground">Nepal</span>
+                    </span>
+                  </li>
+                </ul>
               </div>
-            </div>
+            </Reveal>
           </div>
         </div>
       </div>
