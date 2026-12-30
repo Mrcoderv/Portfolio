@@ -128,7 +128,7 @@ function DockButton({ item, active, expanded, showLabel, mouseX, reduceMotion, o
             className="overflow-hidden pt-1.5"
           >
             <span
-              className={`block text-center text-[9px] font-medium uppercase tracking-[0.16em] ${
+              className={`block text-center text-[11px] font-medium uppercase tracking-[0.16em] ${
                 active ? "text-foreground" : "text-muted-foreground"
               }`}
             >
@@ -141,7 +141,7 @@ function DockButton({ item, active, expanded, showLabel, mouseX, reduceMotion, o
       {!expanded ? (
         <span
           role="tooltip"
-          className="pointer-events-none absolute -top-9 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-full border border-border bg-card px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.16em] text-foreground opacity-0 shadow-xl transition-all duration-200 group-hover:-translate-y-0.5 group-hover:opacity-100 group-focus-within:opacity-100"
+          className="pointer-events-none absolute -top-9 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-full border border-border bg-card px-2.5 py-1 text-[12px] font-medium uppercase tracking-[0.16em] text-foreground opacity-0 shadow-xl transition-all duration-200 group-hover:-translate-y-0.5 group-hover:opacity-100 group-focus-within:opacity-100"
         >
           {item.label}
         </span>
@@ -252,7 +252,7 @@ export function Dock({ onNavigate }: { onNavigate: (sectionId: string) => void }
                       }`}
                     >
                       <Icon aria-hidden="true" className="h-5 w-5" />
-                      <span className="text-[10px] font-medium uppercase tracking-[0.14em]">{label}</span>
+                      <span className="text-[12px] font-medium uppercase tracking-[0.14em]">{label}</span>
                     </button>
                   )
                 })}

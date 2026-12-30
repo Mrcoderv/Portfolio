@@ -164,7 +164,7 @@ export function ContactSection() {
 
   // 16px on phones keeps iOS Safari from zooming the page when a field takes focus.
   const inputClass =
-    "min-h-12 w-full rounded-xl border border-border bg-input px-4 py-3 text-base text-foreground transition-colors duration-200 placeholder:text-muted-foreground/70 focus:border-foreground/50 focus:outline-none focus:ring-2 focus:ring-foreground/20 sm:min-h-0 sm:text-sm"
+    "min-h-12 w-full rounded-xl border border-border bg-input px-4 py-3 text-base text-foreground transition-colors duration-200 placeholder:text-muted-foreground focus:border-foreground/50 focus:outline-none focus:ring-2 focus:ring-foreground/20 sm:min-h-0 sm:text-sm"
 
   return (
     <section id="contact" className="relative overflow-hidden pb-16 pt-24 md:py-32">
@@ -211,7 +211,7 @@ export function ContactSection() {
                         <Icon aria-hidden="true" className="h-5 w-5 text-foreground" />
                       </span>
                       <span className="min-w-0">
-                        <span className="eyebrow block text-[10px]">{info.label}</span>
+                        <span className="eyebrow block text-[12px]">{info.label}</span>
                         {href ? (
                           <a
                             href={href}
@@ -230,7 +230,7 @@ export function ContactSection() {
 
               {socialLinks.length > 0 ? (
                 <div className="border-t border-border pt-6">
-                  <h4 className="eyebrow text-[10px]">Follow me</h4>
+                  <h4 className="eyebrow text-[12px]">Follow me</h4>
                   <ul className="mt-4 flex flex-wrap gap-2">
                     {socialLinks.map((link) => {
                       const IconComponent = iconMap[link.icon] || Globe
@@ -261,7 +261,7 @@ export function ContactSection() {
               <form onSubmit={handleSubmit} className="mt-5 flex flex-col gap-4 md:mt-6 md:gap-5">
                 <div className="grid gap-4 md:grid-cols-2 md:gap-5">
                   <div className="flex flex-col gap-2">
-                    <label htmlFor="name" className="eyebrow text-[10px]">
+                    <label htmlFor="name" className="eyebrow text-[12px]">
                       Name
                     </label>
                     <input
@@ -277,7 +277,7 @@ export function ContactSection() {
                     />
                   </div>
                   <div className="flex flex-col gap-2">
-                    <label htmlFor="email" className="eyebrow text-[10px]">
+                    <label htmlFor="email" className="eyebrow text-[12px]">
                       Email
                     </label>
                     <input
@@ -295,7 +295,7 @@ export function ContactSection() {
                 </div>
 
                 <div className="flex flex-col gap-2">
-                  <label htmlFor="subject" className="eyebrow text-[10px]">
+                  <label htmlFor="subject" className="eyebrow text-[12px]">
                     Subject
                   </label>
                   <input
@@ -311,7 +311,7 @@ export function ContactSection() {
                 </div>
 
                 <div className="flex flex-col gap-2">
-                  <label htmlFor="message" className="eyebrow text-[10px]">
+                  <label htmlFor="message" className="eyebrow text-[12px]">
                     Message
                   </label>
                   <textarea
@@ -347,7 +347,7 @@ export function ContactSection() {
         </div>
 
         <div className="mt-10 flex flex-wrap items-center justify-center gap-3 border-t border-border pt-6 md:mt-12 md:gap-4 md:pt-8">
-          <p className="eyebrow w-full text-center text-[10px]">A quiet corner for verse &amp; stories</p>
+          <p className="eyebrow w-full text-center text-[12px]">A quiet corner for verse &amp; stories</p>
           <Link
             href="/hidden_aagh"
             className="inline-flex min-h-11 items-center rounded-full border border-border px-5 text-sm font-medium text-foreground transition-colors duration-300 hover:border-foreground/50 hover:bg-foreground hover:text-background"

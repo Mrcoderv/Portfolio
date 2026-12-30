@@ -34,7 +34,7 @@ export function Navigation() {
             </span>
             <span className="flex flex-col items-start leading-none">
               <span className="display text-sm tracking-wide sm:text-base">Raghav Panthi</span>
-              <span className="eyebrow mt-1 hidden text-[9px] sm:block">AI / ML Developer</span>
+              <span className="eyebrow mt-1 hidden text-[11px] sm:block">AI / ML Developer</span>
             </span>
           </button>
 
@@ -44,7 +44,7 @@ export function Navigation() {
               className="inline-flex items-center gap-1.5 rounded-full border border-border px-2.5 py-1.5 sm:gap-2 md:px-3"
             >
               <span aria-hidden="true" className="pulse-dot h-1.5 w-1.5 shrink-0 rounded-full bg-foreground" />
-              <span className="eyebrow text-[9px] tracking-[0.16em] md:text-[10px] md:tracking-[0.32em]">
+              <span className="eyebrow text-[11px] tracking-[0.16em] md:text-[12px] md:tracking-[0.32em]">
                 Open<span className="hidden min-[380px]:inline"> to work</span>
               </span>
             </span>

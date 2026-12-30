@@ -62,7 +62,7 @@ export function ProjectsSection({ initialProjects }: ProjectsSectionProps) {
                 type="button"
                 aria-pressed={selectedCategory === category}
                 onClick={() => setSelectedCategory(category)}
-                className={`min-h-10 shrink-0 snap-start rounded-full border px-4 text-[11px] font-medium uppercase tracking-[0.16em] transition-all duration-300 active:scale-[0.97] sm:min-h-0 sm:py-2 ${
+                className={`min-h-10 shrink-0 snap-start rounded-full border px-4 text-[12px] font-medium uppercase tracking-[0.16em] transition-all duration-300 active:scale-[0.97] sm:min-h-0 sm:py-2 ${
                   selectedCategory === category
                     ? "border-foreground bg-foreground text-background"
                     : "border-border text-muted-foreground hover:border-foreground/40 hover:text-foreground"
@@ -96,7 +96,7 @@ export function ProjectsSection({ initialProjects }: ProjectsSectionProps) {
                       aria-hidden="true"
                       className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/90 via-background/15 to-transparent"
                     />
-                    <span className="absolute left-4 top-4 rounded-full border border-border bg-background/60 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.18em] text-foreground backdrop-blur">
+                    <span className="absolute left-4 top-4 rounded-full border border-border bg-background/60 px-3 py-1 text-[12px] font-medium uppercase tracking-[0.18em] text-foreground backdrop-blur">
                       {project.category}
                     </span>
                     <span
@@ -115,7 +115,7 @@ export function ProjectsSection({ initialProjects }: ProjectsSectionProps) {
                       {project.technologies.map((tech) => (
                         <li
                           key={tech}
-                          className="rounded-full border border-border px-2.5 py-1 text-[10px] uppercase tracking-[0.14em] text-muted-foreground"
+                          className="rounded-full border border-border px-2.5 py-1 text-[12px] uppercase tracking-[0.14em] text-muted-foreground"
                         >
                           {tech}
                         </li>

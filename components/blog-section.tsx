@@ -107,7 +107,7 @@ export async function BlogSection() {
 
                     <div className="flex flex-col gap-3">
                       <h3 className="text-balance text-lg font-semibold leading-snug">{post.title}</h3>
-                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] uppercase tracking-[0.16em] text-muted-foreground">
                         {post.date ? <span>{post.date}</span> : null}
                         {post.tags.map((tag) => (
                           <span key={tag}>#{tag}</span>

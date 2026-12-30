@@ -37,7 +37,7 @@ export function ExperienceSection() {
 
                 <div className="relative flex flex-col gap-4 md:flex-row md:items-end md:justify-between md:gap-6">
                   <div className="max-w-2xl">
-                    <p className="eyebrow text-[10px] leading-relaxed md:text-[11px]">
+                    <p className="eyebrow text-[12px] leading-relaxed md:text-[12px]">
                       {job.period} · {job.type}
                     </p>
                     <h3 className="display mt-2.5 text-balance text-[clamp(1.75rem,7.6vw,3.4rem)] md:mt-3">
@@ -51,7 +51,7 @@ export function ExperienceSection() {
                     {job.skills.map((skill) => (
                       <li
                         key={skill}
-                        className="rounded-full border border-border px-3 py-1.5 text-[10px] uppercase tracking-[0.14em] text-muted-foreground transition-colors duration-300 group-hover:border-foreground/30 group-hover:text-foreground md:px-3.5 md:text-[11px] md:tracking-[0.16em]"
+                        className="rounded-full border border-border px-3 py-1.5 text-[12px] uppercase tracking-[0.14em] text-muted-foreground transition-colors duration-300 group-hover:border-foreground/30 group-hover:text-foreground md:px-3.5 md:text-[12px] md:tracking-[0.16em]"
                       >
                         {skill}
                       </li>

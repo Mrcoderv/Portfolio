@@ -24,7 +24,7 @@ export function SectionHeading({
     <div className={`relative ${centered ? "text-center" : ""} ${className}`}>
       <Reveal variant="fade">
         <p className={`flex items-center gap-3 ${centered ? "justify-center" : ""}`}>
-          <span className="font-mono text-[11px] tracking-[0.3em] text-muted-foreground">{index}</span>
+          <span className="font-mono text-[12px] tracking-[0.3em] text-muted-foreground">{index}</span>
           <span aria-hidden="true" className="h-px w-8 bg-foreground/25" />
           <span className="eyebrow">{label}</span>
         </p>

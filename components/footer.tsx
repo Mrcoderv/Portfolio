@@ -36,7 +36,7 @@ export function Footer() {
               Developer from Nepal building AI, data and web products. Open to create, build, collaborations and
               interesting problems.
             </p>
-            <p className="mt-5 flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
+            <p className="mt-5 flex items-center gap-2 text-[12px] uppercase tracking-[0.2em] text-muted-foreground">
               <span aria-hidden="true" className="pulse-dot h-1.5 w-1.5 rounded-full bg-foreground" />
               Kathmandu · <LocalTime /> NPT
             </p>
@@ -56,10 +56,10 @@ export function Footer() {
         </div>
 
         <div className="mt-8 flex flex-col gap-2 border-t border-border pt-5 sm:flex-row sm:items-center sm:justify-between md:mt-12 md:gap-4 md:pt-6">
-          <p className="eyebrow text-[10px] leading-relaxed">© {year} Raghav Vian Panthi — All rights reserved</p>
+          <p className="eyebrow text-[12px] leading-relaxed">© {year} Raghav Vian Panthi — All rights reserved</p>
           <a
             href="#home"
-            className="link-underline inline-flex min-h-10 w-fit items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-muted-foreground after:bottom-2 transition-colors duration-200 hover:text-foreground"
+            className="link-underline inline-flex min-h-10 w-fit items-center gap-2 text-[12px] uppercase tracking-[0.2em] text-muted-foreground after:bottom-2 transition-colors duration-200 hover:text-foreground"
           >
             Back to top
             <ArrowUp aria-hidden="true" className="h-3.5 w-3.5" />

@@ -31,7 +31,7 @@ export function Reveal({ children, className = "", variant = "up", delay = 0 }: 
           observer.disconnect()
         }
       },
-      { threshold: 0.12, rootMargin: "0px 0px -6% 0px" },
+      { threshold: 0, rootMargin: "0px 0px -6% 0px" },
     )
 
     observer.observe(el)

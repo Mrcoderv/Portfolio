@@ -43,11 +43,11 @@ export function EducationList({ education }: { education: Education[] }) {
 
                 <span className="min-w-0 flex-1">
                   <span className="flex flex-wrap items-center gap-2">
-                    <span className="eyebrow text-[10px]">
+                    <span className="eyebrow text-[12px]">
                       {edu.startYear} — {edu.endYear}
                     </span>
                     <span
-                      className={`rounded-full px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.14em] ${
+                      className={`rounded-full px-2.5 py-0.5 text-[12px] font-medium uppercase tracking-[0.14em] ${
                         edu.status === "pursuing"
                           ? "bg-foreground text-background"
                           : "border border-border text-muted-foreground"
@@ -82,18 +82,18 @@ export function EducationList({ education }: { education: Education[] }) {
                     <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">{edu.description}</p>
                     <dl className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3">
                       <div>
-                        <dt className="eyebrow text-[10px]">Field</dt>
+                        <dt className="eyebrow text-[12px]">Field</dt>
                         <dd className="mt-1 text-sm font-medium">{edu.field}</dd>
                       </div>
                       <div>
-                        <dt className="eyebrow text-[10px]">Duration</dt>
+                        <dt className="eyebrow text-[12px]">Duration</dt>
                         <dd className="mt-1 text-sm font-medium">
                           {edu.startYear} – {edu.endYear}
                         </dd>
                       </div>
                       {edu.gpa ? (
                         <div>
-                          <dt className="eyebrow text-[10px]">GPA</dt>
+                          <dt className="eyebrow text-[12px]">GPA</dt>
                           <dd className="mt-1 text-sm font-medium">{edu.gpa}</dd>
                         </div>
                       ) : null}

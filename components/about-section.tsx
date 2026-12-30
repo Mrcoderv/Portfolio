@@ -120,7 +120,7 @@ export function AboutSection() {
                   />
                   <figcaption className="absolute inset-x-4 bottom-4 flex items-end justify-between gap-3">
                     <span className="display text-xl leading-none md:text-2xl">Raghav Vian Panthi</span>
-                    <span className="eyebrow rounded-full border border-border bg-background/60 px-3 py-1.5 text-[10px] backdrop-blur">
+                    <span className="eyebrow rounded-full border border-border bg-background/60 px-3 py-1.5 text-[12px] backdrop-blur">
                       Nepal
                     </span>
                   </figcaption>

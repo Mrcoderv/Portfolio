@@ -49,7 +49,7 @@
 
   --background: oklch(0.07 0 0);
   --foreground: oklch(0.95 0 0);
-  --card: oklch(0.13 0 0);
+  --card: oklch(0.17 0 0);
   --card-foreground: oklch(0.95 0 0);
   --popover: oklch(0.11 0 0);
   --popover-foreground: oklch(0.95 0 0);
@@ -58,13 +58,13 @@
   --secondary: oklch(0.22 0 0);
   --secondary-foreground: oklch(0.95 0 0);
   --muted: oklch(0.17 0 0);
-  --muted-foreground: oklch(0.64 0 0);
+  --muted-foreground: oklch(0.78 0 0);
   --accent: oklch(0.3 0 0);
   --accent-foreground: oklch(0.97 0 0);
   --destructive: oklch(0.55 0 0);
   --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(1 0 0 / 0.14);
-  --input: oklch(1 0 0 / 0.07);
+  --border: oklch(1 0 0 / 0.24);
+  --input: oklch(1 0 0 / 0.12);
   --ring: oklch(1 0 0 / 0.55);
   --chart-1: oklch(0.95 0 0);
   --chart-2: oklch(0.75 0 0);
@@ -187,8 +187,8 @@
  * ------------------------------------------------------------------ */
 @layer components {
   .glass {
-    background: color-mix(in oklab, var(--card) 42%, transparent);
-    border: 1px solid color-mix(in oklab, var(--foreground) 13%, transparent);
+    background: color-mix(in oklab, var(--card) 84%, transparent);
+    border: 1px solid color-mix(in oklab, var(--foreground) 22%, transparent);
     backdrop-filter: blur(18px) saturate(140%);
     -webkit-backdrop-filter: blur(18px) saturate(140%);
     box-shadow:
@@ -197,14 +197,14 @@
   }
 
   .glass-soft {
-    background: color-mix(in oklab, var(--card) 26%, transparent);
+    background: color-mix(in oklab, var(--card) 76%, transparent);
     border: 1px solid color-mix(in oklab, var(--foreground) 10%, transparent);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
   }
 
   .dock-glass {
-    background: color-mix(in oklab, var(--card) 58%, transparent);
+    background: color-mix(in oklab, var(--card) 94%, transparent);
     border: 1px solid color-mix(in oklab, var(--foreground) 15%, transparent);
     backdrop-filter: blur(26px) saturate(150%);
     -webkit-backdrop-filter: blur(26px) saturate(150%);
@@ -234,7 +234,7 @@
 
   .text-outline {
     color: transparent;
-    -webkit-text-stroke: 1px color-mix(in oklab, var(--foreground) 45%, transparent);
+    -webkit-text-stroke: 1px color-mix(in oklab, var(--foreground) 80%, transparent);
   }
 
   .text-outline-strong {
@@ -255,8 +255,8 @@
   }
 
   .eyebrow {
-    font-size: 0.6875rem;
-    letter-spacing: 0.32em;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
     text-transform: uppercase;
     color: var(--muted-foreground);
   }
@@ -627,7 +627,7 @@
   filter: grayscale(1) contrast(1.08) brightness(1.22);
 }
 .ambient-shot[data-phase="holding"] {
-  opacity: 0.24;
+  opacity: 0.09;
 }
 
 .ambient-rail-left .ambient-shot {
@@ -646,7 +646,7 @@
 }
 @media (max-width: 767px) {
   .ambient-shot[data-phase="holding"] {
-    opacity: 0.16;
+    opacity: 0.05;
   }
 }
 

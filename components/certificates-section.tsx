@@ -45,7 +45,7 @@ export function CertificatesSection() {
                 </span>
 
                 <div className="relative">
-                  <p className="flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
+                  <p className="flex items-center gap-2 text-[12px] uppercase tracking-[0.2em] text-muted-foreground">
                     <Award aria-hidden="true" className="h-4 w-4 text-foreground" />
                     {cert.organization}
                     <span aria-hidden="true">·</span>
