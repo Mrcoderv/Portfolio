@@ -39,8 +39,8 @@ export function HeroSection() {
   return (
     <section id="home" ref={ref} className="dark relative h-[260vh] bg-black text-foreground">
       <div className="face-stage" data-stage={stage}>
-        <img src="/media/face-first.jpg" alt="Raghav Vian Panthi" className="face face-l" />
-        <img src="/media/face-second.jpg" alt="" className="face face-r" />
+        <img src="/media/hero-face-left.png" alt="Raghav Vian Panthi" className="face face-l" />
+        <img src="/media/hero-face-right.png" alt="" className="face face-r" />
 
         {panels.map((p, i) => (
           <div key={p.title} className={`face-panel face-panel-${i} glass`} data-on={stage === i}>
