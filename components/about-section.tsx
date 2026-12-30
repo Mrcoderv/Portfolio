@@ -87,7 +87,7 @@ export function AboutSection() {
   }, [])
 
   return (
-    <section id="about" className="relative overflow-hidden py-24 md:py-32">
+    <section id="about" className="relative overflow-hidden pb-16 pt-24 md:py-32">
       <GhostFace side="left" className="left-[-8rem] top-[12%] hidden h-[95%] w-auto lg:block" opacity={0.2} />
 
       <div className="relative mx-auto w-full max-w-6xl px-5 md:px-8 lg:pl-24 xl:pl-36">
@@ -102,11 +102,11 @@ export function AboutSection() {
           description="Get to know more about my journey, passion, and what drives me in the world of technology."
         />
 
-        <div className="mt-12 grid items-start gap-10 md:mt-16 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-14">
+        <div className="mt-8 grid items-start gap-8 md:mt-16 md:gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-14">
           <Reveal variant="left">
             <figure className="relative">
-              <div className="glass relative overflow-hidden rounded-[32px] p-2">
-                <div className="relative overflow-hidden rounded-[24px]">
+              <div className="glass relative overflow-hidden rounded-[26px] p-2 md:rounded-[32px]">
+                <div className="relative overflow-hidden rounded-[20px] md:rounded-[24px]">
                   <img
                     src="/media/site-portrait.png"
                     alt="Raghav Vian Panthi"
@@ -119,7 +119,7 @@ export function AboutSection() {
                     className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background via-background/10 to-transparent"
                   />
                   <figcaption className="absolute inset-x-4 bottom-4 flex items-end justify-between gap-3">
-                    <span className="display text-2xl leading-none">Raghav Vian Panthi</span>
+                    <span className="display text-xl leading-none md:text-2xl">Raghav Vian Panthi</span>
                     <span className="eyebrow rounded-full border border-border bg-background/60 px-3 py-1.5 text-[10px] backdrop-blur">
                       Nepal
                     </span>
@@ -131,7 +131,7 @@ export function AboutSection() {
             </figure>
           </Reveal>
 
-          <div className="flex flex-col gap-8">
+          <div className="flex flex-col gap-7 md:gap-8">
             <Reveal variant="right">
               <div>
                 <h3 className="display text-3xl md:text-4xl">Who am I?</h3>
@@ -171,7 +171,7 @@ export function AboutSection() {
             <Reveal variant="right" delay={160}>
               <div>
                 <h3 className="display text-2xl md:text-3xl">Reach me</h3>
-                <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+                <ul className="mt-4 grid gap-2.5 sm:grid-cols-2 sm:gap-3">
                   <li className="glass flex items-center gap-3 rounded-2xl px-4 py-3">
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-foreground/10">
                       <User aria-hidden="true" className="h-5 w-5 text-foreground" />
