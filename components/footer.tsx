@@ -33,7 +33,7 @@ export function Footer() {
           <div className="max-w-sm">
             <p className="display text-3xl leading-none">Raghav Vian Panthi</p>
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-              Developer from Nepal building AI, data and web products. Open to internships, collaborations and
+              Developer from Nepal building AI, data and web products. Open to create, build, collaborations and
               interesting problems.
             </p>
             <p className="mt-5 flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
