@@ -69,10 +69,10 @@ export default function Home() {
         </div>
 
         <SkillsSection />
-        <EducationSection />
         <ProjectsSection initialProjects={projectsData} />
         <BlogSection />
         <CertificatesSection />
+        <EducationSection />
         <ContactSection />
       </main>
 

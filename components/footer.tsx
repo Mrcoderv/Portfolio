@@ -6,10 +6,10 @@ const FOOTER_LINKS = [
   { label: "Experience", href: "#experience" },
   { label: "About", href: "#about" },
   { label: "Skills", href: "#skills" },
-  { label: "Education", href: "#education" },
   { label: "Projects", href: "#projects" },
   { label: "Blog", href: "#blog" },
   { label: "Certificates", href: "#certificates" },
+  { label: "Education", href: "#education" },
   { label: "Contact", href: "#contact" },
   { label: "Hidden Raghav", href: "/hidden_aagh" },
 ]

@@ -15,10 +15,10 @@ export function EducationSection() {
           label="Academics"
           title={
             <>
-              Education <span className="text-outline">path</span>
+              Education <span className="text-outline">tree</span>
             </>
           }
-          description="Academic background and achievements in computer science and applications — tap any entry to open the details."
+          description="School is the root, and each stage grows from the one below it."
         />
 
         <EducationList education={education} />

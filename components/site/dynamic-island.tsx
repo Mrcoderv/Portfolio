@@ -8,10 +8,10 @@ const ITEMS = [
   { id: "experience", label: "Experience", icon: Briefcase },
   { id: "about", label: "About", icon: User },
   { id: "skills", label: "Skills", icon: Code },
-  { id: "education", label: "Education", icon: GraduationCap },
   { id: "projects", label: "Projects", icon: FolderOpen },
   { id: "blog", label: "Blog", icon: BookOpen },
   { id: "certificates", label: "Certificates", icon: Award },
+  { id: "education", label: "Education", icon: GraduationCap },
   { id: "contact", label: "Contact", icon: Mail },
 ]
 
