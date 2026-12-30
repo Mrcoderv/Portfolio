@@ -844,22 +844,22 @@
  * Colour accents: lines only (borders, underlines, dividers)
  * ------------------------------------------------------------------ */
 #home,
-#skills,
-#blog {
-  --line: #F4F7FD;
+#education,
+#contact {
+  --line: #38bdf8;
 }
 #experience,
 #projects,
-#contact {
-  --line: #F4F7FD;
+footer {
+  --line: #f87171;
 }
 #about,
-#certificates {
-  --line: #F4F7FD;
+#blog {
+  --line: #4ade80;
 }
-#education,
-footer {
-  --line: #F4F7FD;
+#skills,
+#certificates {
+  --line: #facc15;
 }
 
 #home,
@@ -916,7 +916,7 @@ h1, h2, h3, h4, .display:not([class*="text-foreground/"]):not([class*="text-back
   font-weight: 600;
   color: var(--muted-foreground);
 }
-.accent-rule { background: var(--foreground); }
+.accent-rule { background: var(--line, var(--foreground)); }
 .text-outline { -webkit-text-stroke-color: var(--foreground); }
 main a:not([class*="bg-"]):hover { color: var(--foreground); }
 
