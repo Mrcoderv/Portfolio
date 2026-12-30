@@ -1,24 +1,67 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState } from "react"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 import { Button } from "@/components/ui/button"
-import { Menu, X, Settings } from "lucide-react"
+import {
+  Award,
+  BookOpen,
+  Briefcase,
+  Code,
+  FolderOpen,
+  GraduationCap,
+  Home,
+  Mail,
+  Menu,
+  Settings,
+  User,
+  X,
+  type LucideIcon,
+} from "lucide-react"
+
+const dockItems: Array<{ label: string; sectionId: string; icon: LucideIcon }> = [
+  { label: "Home", sectionId: "home", icon: Home },
+  { label: "Experience", sectionId: "experience", icon: Briefcase },
+  { label: "About", sectionId: "about", icon: User },
+  { label: "Skills", sectionId: "skills", icon: Code },
+  { label: "Education", sectionId: "education", icon: GraduationCap },
+  { label: "Projects", sectionId: "projects", icon: FolderOpen },
+  { label: "Blog", sectionId: "blog", icon: BookOpen },
+  { label: "Certificates", sectionId: "certificates", icon: Award },
+  { label: "Contact", sectionId: "contact", icon: Mail },
+]
+
+export function DockView({ onNavigate }: { onNavigate: (sectionId: string) => void }) {
+  return (
+    <div
+      role="group"
+      aria-label="Section navigation"
+      className="hidden items-center gap-1 rounded-2xl border border-white/10 bg-black/20 p-1.5 shadow-inner shadow-white/5 md:flex"
+    >
+      {dockItems.map(({ label, sectionId, icon: Icon }) => (
+        <button
+          key={sectionId}
+          type="button"
+          onClick={() => onNavigate(sectionId)}
+          aria-label={label}
+          title={label}
+          className="group relative flex h-10 w-10 items-center justify-center rounded-xl text-muted-foreground transition-all duration-200 hover:-translate-y-1 hover:scale-110 hover:bg-white/10 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          <Icon aria-hidden="true" className="h-5 w-5" />
+          <span className="pointer-events-none absolute -top-10 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md border border-white/10 bg-black/80 px-2 py-1 text-xs text-foreground opacity-0 shadow-lg transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+            {label}
+          </span>
+        </button>
+      ))}
+    </div>
+  )
+}
 
 export function Navigation() {
-  const [isScrolled, setIsScrolled] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const pathname = usePathname()
   const router = useRouter()
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50)
-    }
-    window.addEventListener("scroll", handleScroll)
-    return () => window.removeEventListener("scroll", handleScroll)
-  }, [])
 
   const scrollToSection = (sectionId: string) => {
     const element = pathname === "/" ? document.getElementById(sectionId) : null
@@ -32,141 +75,60 @@ export function Navigation() {
 
   return (
     <nav
-      className={`fixed top-0 w-full z-50 transition-all duration-300 ${
-        isScrolled ? "bg-background/95 backdrop-blur-sm border-b border-border" : "bg-transparent"
-      }`}
+      aria-label="Main navigation"
+      className="glass fixed left-1/2 top-3 z-50 w-[calc(100%-1.5rem)] max-w-7xl -translate-x-1/2 rounded-2xl"
     >
-      <div className="container mx-auto px-4 py-4">
-        <div className="flex items-center justify-between">
-          <div className="text-xl font-bold text-primary">Raghav Panthi</div>
+      <div className="px-3 sm:px-4">
+        <div className="flex min-h-14 items-center justify-between gap-3">
+          <button
+            type="button"
+            onClick={() => scrollToSection("home")}
+            className="shrink-0 text-lg font-bold text-primary sm:text-xl"
+          >
+            Raghav Panthi
+          </button>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
-            <button
-              onClick={() => scrollToSection("home")}
-              className="text-foreground hover:text-primary transition-colors"
-            >
-              Home
-            </button>
-            <button
-              onClick={() => scrollToSection("experience")}
-              className="text-foreground hover:text-primary transition-colors"
-            >
-              Experience
-            </button>
-            <button
-              onClick={() => scrollToSection("about")}
-              className="text-foreground hover:text-primary transition-colors"
-            >
-              About
-            </button>
-            <button
-              onClick={() => scrollToSection("skills")}
-              className="text-foreground hover:text-primary transition-colors"
-            >
-              Skills
-            </button>
-            <button
-              onClick={() => scrollToSection("education")}
-              className="text-foreground hover:text-primary transition-colors"
-            >
-              Education
-            </button>
-            <button
-              onClick={() => scrollToSection("projects")}
-              className="text-foreground hover:text-primary transition-colors"
-            >
-              Projects
-            </button>
-            <button
-              onClick={() => scrollToSection("blog")}
-              className="text-foreground hover:text-primary transition-colors"
-            >
-              Blog
-            </button>
-            <button
-              onClick={() => scrollToSection("certificates")}
-              className="text-foreground hover:text-primary transition-colors"
-            >
-              Certificates
-            </button>
-            <Button onClick={() => scrollToSection("contact")} className="bg-primary hover:bg-primary/90">
-              Contact
-            </Button>
-          </div>
+          <DockView onNavigate={scrollToSection} />
 
-          {/* Mobile Menu Button */}
-          <div className="flex md:hidden items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1">
+            <Link
+              href="/admin"
+              className="hidden h-10 w-10 items-center justify-center rounded-xl text-muted-foreground transition-colors hover:bg-white/10 hover:text-foreground md:inline-flex"
+              aria-label="Admin"
+              title="Admin"
+            >
+              <Settings aria-hidden="true" className="h-5 w-5" />
+            </Link>
             <Button
               variant="ghost"
               size="icon"
+              className="md:hidden"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              aria-label={isMobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+              aria-expanded={isMobileMenuOpen}
             >
               {isMobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </Button>
           </div>
         </div>
 
-        {/* Mobile Navigation */}
         {isMobileMenuOpen && (
-          <div className="md:hidden mt-4 pb-4 border-t border-border">
-            <div className="flex flex-col space-y-4 pt-4">
-              <button
-                onClick={() => scrollToSection("home")}
-                className="text-left text-foreground hover:text-primary transition-colors"
-              >
-                Home
-              </button>
-              <button
-                onClick={() => scrollToSection("experience")}
-                className="text-left text-foreground hover:text-primary transition-colors"
-              >
-                Experience
-              </button>
-              <button
-                onClick={() => scrollToSection("about")}
-                className="text-left text-foreground hover:text-primary transition-colors"
-              >
-                About
-              </button>
-              <button
-                onClick={() => scrollToSection("skills")}
-                className="text-left text-foreground hover:text-primary transition-colors"
-              >
-                Skills
-              </button>
-              <button
-                onClick={() => scrollToSection("education")}
-                className="text-left text-foreground hover:text-primary transition-colors"
-              >
-                Education
-              </button>
-              <button
-                onClick={() => scrollToSection("projects")}
-                className="text-left text-foreground hover:text-primary transition-colors"
-              >
-                Projects
-              </button>
-              <button
-                onClick={() => scrollToSection("blog")}
-                className="text-left text-foreground hover:text-primary transition-colors"
-              >
-                Blog
-              </button>
-              <button
-                onClick={() => scrollToSection("certificates")}
-                className="text-left text-foreground hover:text-primary transition-colors"
-              >
-                Certificates
-              </button>
-              <Button onClick={() => scrollToSection("contact")} className="bg-primary hover:bg-primary/90 w-fit">
-                Contact
-              </Button>
-              <Link href="/admin" className="w-fit">
-                <Button variant="outline" size="sm" className="flex items-center gap-2 bg-transparent">
-                  <Settings className="h-4 w-4" />
-                  Admin
-                </Button>
+          <div className="border-t border-border/70 pb-3 pt-3 md:hidden">
+            <div className="grid grid-cols-2 gap-2">
+              {dockItems.map(({ label, sectionId, icon: Icon }) => (
+                <button
+                  key={sectionId}
+                  type="button"
+                  onClick={() => scrollToSection(sectionId)}
+                  className="flex items-center gap-2 rounded-xl px-3 py-2 text-left text-sm text-foreground transition-colors hover:bg-white/10"
+                >
+                  <Icon aria-hidden="true" className="h-4 w-4 text-muted-foreground" />
+                  {label}
+                </button>
+              ))}
+              <Link href="/admin" className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm text-foreground transition-colors hover:bg-white/10">
+                <Settings aria-hidden="true" className="h-4 w-4 text-muted-foreground" />
+                Admin
               </Link>
             </div>
           </div>
