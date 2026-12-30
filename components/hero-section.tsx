@@ -8,8 +8,7 @@ const panels = [
   {
     kicker: "Hello, I'm",
     title: "Raghav Vian Panthi",
-    sub: "Developer & BCA student at Pokhara University",
-    note: "Scroll to see where I work now.",
+    sub: "Problem Identifier -> Solution Creator -> Developer & Implementer",
   },
   {
     kicker: "Currently",
@@ -200,9 +199,11 @@ export function HeroSection() {
               </h2>
             )}
             <p className="mt-2 text-pretty text-base text-foreground md:mt-3 md:text-lg">{panel.sub}</p>
-            <p className="face-panel-note mt-1.5 text-pretty text-sm leading-relaxed text-muted-foreground md:mt-2 md:text-sm">
-              {panel.note}
-            </p>
+            {panel.note ? (
+              <p className="face-panel-note mt-1.5 text-pretty text-sm leading-relaxed text-muted-foreground md:mt-2 md:text-sm">
+                {panel.note}
+              </p>
+            ) : null}
 
             {index === 0 ? (
               <div className="mt-3.5 md:mt-6">

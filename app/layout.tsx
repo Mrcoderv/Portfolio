@@ -128,11 +128,11 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning className={anton.variable}>
+    <html lang="en" suppressHydrationWarning className={`dark ${anton.variable}`}>
       <body
         className={`${GeistSans.variable} ${GeistMono.variable} font-sans antialiased`}
       >
-        <ThemeProvider attribute="class" forcedTheme="light">
+        <ThemeProvider attribute="class" forcedTheme="dark">
           <Suspense fallback={null}>{children}</Suspense>
           <Analytics />
         </ThemeProvider>

@@ -83,7 +83,7 @@ export function Chrome() {
       <div
         ref={barRef}
         aria-hidden="true"
-        className="pointer-events-none fixed inset-x-0 top-0 z-[70] h-[3px] origin-left bg-[#E9A23B]"
+        className="pointer-events-none fixed inset-x-0 top-0 z-[70] h-[3px] origin-left bg-foreground"
         style={{ transform: "scaleX(0)" }}
       />
       <div ref={ringRef} aria-hidden="true" className="cursor-ring" />

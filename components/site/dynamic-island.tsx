@@ -84,11 +84,14 @@ export function DynamicIsland({ onNavigate }: { onNavigate: (id: string) => void
           aria-controls="island-menu"
           onClick={() => setOpen((v) => !v)}
         >
-          <span className="island-ring" style={{ background: `conic-gradient(#E9A23B ${progress}%, #3a4766 0)` }}>
+          <span
+            className="island-ring"
+            style={{ background: `conic-gradient(var(--foreground) ${progress}%, var(--muted) 0)` }}
+          >
             <span className="display flex h-full w-full items-center justify-center rounded-full text-[13px]">RP</span>
           </span>
           <span className="display min-w-0 flex-1 truncate text-[15px] tracking-wide">{label}</span>
-          <span aria-hidden="true" className="pulse-dot h-2 w-2 shrink-0 rounded-full bg-[#E9A23B]" />
+          <span aria-hidden="true" className="pulse-dot h-2 w-2 shrink-0 rounded-full bg-foreground" />
           <span className="sr-only">Open to work. {open ? "Close" : "Open"} menu</span>
           <ChevronDown aria-hidden="true" className={`h-4 w-4 shrink-0 transition-transform ${open ? "rotate-180" : ""}`} />
         </button>
@@ -104,7 +107,7 @@ export function DynamicIsland({ onNavigate }: { onNavigate: (id: string) => void
                       onClick={() => go(id)}
                       aria-current={active === id ? "location" : undefined}
                       className={`flex min-h-16 w-full flex-col items-center justify-center gap-1.5 rounded-2xl text-xs font-medium transition-colors ${
-                        active === id ? "bg-white text-black" : "bg-white/[0.07] hover:bg-white/15"
+                        active === id ? "bg-primary text-primary-foreground" : "bg-white/[0.07] hover:bg-white/15"
                       }`}
                     >
                       <Icon aria-hidden="true" className="h-5 w-5" />
