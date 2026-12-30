@@ -7,7 +7,7 @@ export default function StructuredData() {
     description:
       "Computer Applications student and full-stack developer from Nepal specializing in Java, Python, JavaScript, React, and modern web development.",
     url: "https://raghavpanthi.com.np",
-    image: "https://raghavpanthi.com.np/professional-headshot-of-a-young-developer-with-gl.jpg",
+    image: "https://raghavpanthi.com.np/media/og-thumbnail.png",
     sameAs: ["https://github.com/raghavpanthi", "https://linkedin.com/in/raghavpanthi"],
     jobTitle: "Full Stack Developer",
     worksFor: {
