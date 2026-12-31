@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
+import { createPortal } from "react-dom"
 import { ProcessObject, type ObjectKind } from "@/components/process-objects"
 
 const STAGES = [
@@ -15,6 +16,9 @@ export function ProcessTimeline({ compact = false }: { compact?: boolean }) {
   // 0–3: the bar is heading out from that point. 3: all lit. 4: final sparkle. -1: reset.
   const [step, setStep] = useState(-1)
   const [inView, setInView] = useState(false)
+  const [portalReady, setPortalReady] = useState(false)
+
+  useEffect(() => setPortalReady(true), [])
 
   useEffect(() => {
     const el = ref.current
@@ -61,11 +65,28 @@ export function ProcessTimeline({ compact = false }: { compact?: boolean }) {
       >
         What I do
       </h2>
+      {portalReady && step === 4
+        ? createPortal(
+            <div className="meteor-shower" aria-hidden="true">
+              {[
+                ["14%", "4%"],
+                ["38%", "16%"],
+                ["72%", "8%"],
+                ["92%", "28%"],
+                ["54%", "42%"],
+                ["84%", "61%"],
+              ].map(([left, top], index) => (
+                <span key={index} style={{ left, top, animationDelay: `${index * 110}ms` }} />
+              ))}
+            </div>,
+            document.body,
+          )
+        : null}
       <ol ref={ref} className="stages mx-auto grid w-full max-w-6xl px-5 md:grid-cols-4 md:px-8" data-step={step}>
         {STAGES.map(({ title, text, kind }, i) => (
           <li key={title} className="stage" data-on={step >= i} data-active={step === i}>
             <ProcessObject kind={kind} />
-            <span aria-hidden="true" className="stage-point">✦</span>
+            <span aria-hidden="true" className="stage-point">{i === STAGES.length - 1 ? "☄" : "✦"}</span>
             {i < STAGES.length - 1 ? <span aria-hidden="true" className="stage-bar" /> : null}
             <p className="eyebrow text-[13px]">{String(i + 1).padStart(2, "0")}</p>
             <h3 className="display mt-3 text-balance text-2xl lg:text-3xl">{title}</h3>
