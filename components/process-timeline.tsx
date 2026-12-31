@@ -24,7 +24,7 @@ export function ProcessTimeline({ compact = false }: { compact?: boolean }) {
     return () => observer.disconnect()
   }, [])
 
-  // One loop: the bar fills in 4s, a short sparkle follows, then it repeats.
+  // One loop: the bar fills in 2.25s, a short sparkle follows, then it repeats.
   useEffect(() => {
     if (!inView) {
       setStep(-1)
@@ -34,12 +34,12 @@ export function ProcessTimeline({ compact = false }: { compact?: boolean }) {
       setStep(3)
       return
     }
-    const times = [50, 1383, 2716, 4050, 4850] // start of steps 0, 1, 2, 3, 4
+    const times = [50, 800, 1550, 2300, 2750] // start of steps 0, 1, 2, 3, 4
     let timers: number[] = []
     const run = () => {
       setStep(-1)
       timers = times.map((time, n) => window.setTimeout(() => setStep(n), time))
-      timers.push(window.setTimeout(run, 5550))
+      timers.push(window.setTimeout(run, 3500))
     }
     run()
     return () => timers.forEach(window.clearTimeout)

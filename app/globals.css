@@ -970,15 +970,15 @@ body { background-image: radial-gradient(60rem 40rem at 90% -10%, rgb(94 224 200
 /* Four-stage process timeline: watermark icons behind the text */
 .stages { position: relative; }
 .stage { position: relative; isolation: isolate; min-height: 12rem; padding: 0.25rem 0 2.5rem 2.75rem; }
-.stage-point { position: absolute; left: 0; top: 0; display: flex; align-items: center; justify-content: center; width: 1.5rem; height: 1.5rem; border-radius: 999px; border: 1px solid var(--border); background: var(--background); color: transparent; font-size: 0.75rem; transition: box-shadow 300ms, border-color 300ms, color 300ms; }
+.stage-point { position: absolute; left: 0; top: 0; display: flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; border-radius: 999px; border: 1px solid var(--border); background: var(--background); color: transparent; font-size: 0.9rem; transition: box-shadow 300ms, border-color 300ms, color 300ms; }
 .stage[data-on="true"] .stage-point { border-color: #5EE0C8; color: #5EE0C8; box-shadow: 0 0 14px 2px rgb(94 224 200 / 0.55); animation: stage-pop 500ms ease-out; }
 /* Vertical on phones, horizontal from 768px */
-.stage-bar { position: absolute; left: calc(0.75rem - 2px); top: 1.5rem; bottom: 0; width: 4px; border-radius: 4px; background: var(--border); }
+.stage-bar { position: absolute; left: calc(1rem - 3px); top: 2rem; bottom: 0; width: 6px; border-radius: 6px; background: var(--border); }
 .stage-bar::after { content: ""; position: absolute; left: 0; top: 0; width: 100%; height: 0; border-radius: inherit; background: #5EE0C8; }
-.stage[data-on="true"] .stage-bar::after { height: 100%; box-shadow: 0 0 10px rgb(94 224 200 / 0.6); transition: height 1333ms linear, width 1333ms linear; }
+.stage[data-on="true"] .stage-bar::after { height: 100%; box-shadow: 0 0 10px rgb(94 224 200 / 0.6); transition: height 750ms linear, width 750ms linear; }
 @media (min-width: 768px) {
   .stage { padding: 2.75rem 1.25rem 1rem 0; }
-  .stage-bar { left: 1.5rem; right: 0; top: calc(0.75rem - 2px); bottom: auto; width: auto; height: 4px; }
+  .stage-bar { left: 2rem; right: 0; top: calc(1rem - 3px); bottom: auto; width: auto; height: 6px; }
   .stage-bar::after { width: 0; height: 100%; }
   .stage[data-on="true"] .stage-bar::after { width: 100%; }
 }
