@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react"
 import { Noto_Sans_Devanagari } from "next/font/google"
 import { Navigation } from "@/components/navigation"
+import { SocialHub } from "@/components/site/social-hub"
 
 // The poems are written in Nepali; this fallback keeps Devanagari legible on devices without system support.
 const devanagari = Noto_Sans_Devanagari({
@@ -67,6 +68,8 @@ export default function HiddenAaghPage() {
             A quiet corner for thoughts, stories, and verse.
           </p>
         </header>
+
+        <SocialHub />
 
         {loading && (
           <div className="flex justify-center py-16">
