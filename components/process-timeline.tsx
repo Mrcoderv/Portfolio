@@ -4,16 +4,17 @@ import { useEffect, useRef, useState } from "react"
 import { createPortal } from "react-dom"
 import { ProcessObject, type ObjectKind } from "@/components/process-objects"
 
-const STAGES = [
+const STAGES: { title: string; text: string; kind?: ObjectKind }[] = [
   { title: "Identify the problem", text: "Understanding the problem before writing code.", kind: "lens" as ObjectKind },
   { title: "Create the solution", text: "Designing the right solution.", kind: "bulb" as ObjectKind },
   { title: "Build", text: "Developing it with the right tools and architecture.", kind: "gear" as ObjectKind },
   { title: "Implement it", text: "Delivering with simplicity, reliability and purpose.", kind: "star" as ObjectKind },
+  { title: "The happiness I get", text: "Seeing the work make a meaningful difference is the most rewarding part." },
 ]
 
 export function ProcessTimeline({ compact = false }: { compact?: boolean }) {
   const ref = useRef<HTMLOListElement>(null)
-  // 0–3: the bar is heading out from that point. 3: all lit. 4: final sparkle. -1: reset.
+  // 0–4: the bar is heading out from that point. 5: final sparkle. -1: reset.
   const [step, setStep] = useState(-1)
   const [inView, setInView] = useState(false)
   const [portalReady, setPortalReady] = useState(false)
@@ -28,17 +29,17 @@ export function ProcessTimeline({ compact = false }: { compact?: boolean }) {
     return () => observer.disconnect()
   }, [])
 
-  // The progress line moves through all four stages, then holds the completed state briefly.
+  // The progress line moves through all five stages, then holds the completed state briefly.
   useEffect(() => {
     if (!inView) {
       setStep(-1)
       return
     }
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setStep(3)
+      setStep(STAGES.length - 1)
       return
     }
-    const times = [50, 1200, 2350, 3500, 4650] // start of stages 0, 1, 2, 3, then the completed state
+    const times = [50, 1000, 1950, 2900, 3850, 4800] // start of stages 0–4, then the completed state
     let timers: number[] = []
     const run = () => {
       setStep(-1)
@@ -65,7 +66,7 @@ export function ProcessTimeline({ compact = false }: { compact?: boolean }) {
       >
         What I do
       </h2>
-      {portalReady && step === 4
+      {portalReady && step === STAGES.length
         ? createPortal(
             <div className="meteor-shower" aria-hidden="true">
               {[
@@ -82,10 +83,10 @@ export function ProcessTimeline({ compact = false }: { compact?: boolean }) {
             document.body,
           )
         : null}
-      <ol ref={ref} className="stages mx-auto grid w-full max-w-6xl px-5 md:grid-cols-4 md:px-8" data-step={step}>
+      <ol ref={ref} className="stages mx-auto grid w-full max-w-6xl px-5 lg:grid-cols-5 md:px-8" data-step={step}>
         {STAGES.map(({ title, text, kind }, i) => (
           <li key={title} className="stage" data-on={step >= i} data-active={step === i}>
-            <ProcessObject kind={kind} />
+            {kind ? <ProcessObject kind={kind} /> : null}
             <span aria-hidden="true" className="stage-point">{i === STAGES.length - 1 ? "☄" : "✦"}</span>
             {i < STAGES.length - 1 ? <span aria-hidden="true" className="stage-bar" /> : null}
             <p className="eyebrow text-[13px]">{String(i + 1).padStart(2, "0")}</p>
@@ -93,7 +94,7 @@ export function ProcessTimeline({ compact = false }: { compact?: boolean }) {
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{text}</p>
           </li>
         ))}
-        {step === 4 ? (
+        {step === STAGES.length ? (
           <li aria-hidden="true" className="stages-spark">
             {Array.from({ length: 12 }, (_, n) => (
               <span key={n} style={{ left: `${(n * 37) % 97}%`, top: `${(n * 53) % 89}%` }}>✦</span>
