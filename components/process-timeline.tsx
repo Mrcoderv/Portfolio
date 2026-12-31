@@ -1,13 +1,13 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import { Lightbulb, Search, Settings, Sparkles } from "lucide-react"
+import { ProcessObject, type ObjectKind } from "@/components/process-objects"
 
 const STAGES = [
-  { title: "Identify the problem", text: "Understanding the problem before writing code.", icon: Search, motion: "scan" },
-  { title: "Create the solution", text: "Designing the right solution.", icon: Lightbulb, motion: "glow" },
-  { title: "Build", text: "Developing it with the right tools and architecture.", icon: Settings, motion: "turn" },
-  { title: "Implement it", text: "Delivering with simplicity, reliability and purpose.", icon: Sparkles, motion: "shine" },
+  { title: "Identify the problem", text: "Understanding the problem before writing code.", kind: "lens" as ObjectKind },
+  { title: "Create the solution", text: "Designing the right solution.", kind: "bulb" as ObjectKind },
+  { title: "Build", text: "Developing it with the right tools and architecture.", kind: "gear" as ObjectKind },
+  { title: "Implement it", text: "Delivering with simplicity, reliability and purpose.", kind: "star" as ObjectKind },
 ]
 
 export function ProcessTimeline({ compact = false }: { compact?: boolean }) {
@@ -24,7 +24,7 @@ export function ProcessTimeline({ compact = false }: { compact?: boolean }) {
     return () => observer.disconnect()
   }, [])
 
-  // One loop: the bar fills in 2.25s, a short sparkle follows, then it repeats.
+  // The progress line moves through all four stages, then holds the completed state briefly.
   useEffect(() => {
     if (!inView) {
       setStep(-1)
@@ -34,12 +34,12 @@ export function ProcessTimeline({ compact = false }: { compact?: boolean }) {
       setStep(3)
       return
     }
-    const times = [50, 800, 1550, 2300, 2750] // start of steps 0, 1, 2, 3, 4
+    const times = [50, 1200, 2350, 3500, 4650] // start of stages 0, 1, 2, 3, then the completed state
     let timers: number[] = []
     const run = () => {
       setStep(-1)
       timers = times.map((time, n) => window.setTimeout(() => setStep(n), time))
-      timers.push(window.setTimeout(run, 3500))
+      timers.push(window.setTimeout(run, 6400))
     }
     run()
     return () => timers.forEach(window.clearTimeout)
@@ -47,6 +47,12 @@ export function ProcessTimeline({ compact = false }: { compact?: boolean }) {
 
   return (
     <section
+      onPointerMove={(event) => {
+        if (event.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+        const bounds = event.currentTarget.getBoundingClientRect()
+        event.currentTarget.style.setProperty("--mx", ((event.clientX - bounds.left) / bounds.width - 0.5).toFixed(2))
+        event.currentTarget.style.setProperty("--my", ((event.clientY - bounds.top) / bounds.height - 0.5).toFixed(2))
+      }}
       aria-label="How I work"
       className={compact ? "hero-process" : "process-section relative py-16 md:py-24"}
     >
@@ -56,11 +62,11 @@ export function ProcessTimeline({ compact = false }: { compact?: boolean }) {
         What I do
       </h2>
       <ol ref={ref} className="stages mx-auto grid w-full max-w-6xl px-5 md:grid-cols-4 md:px-8" data-step={step}>
-        {STAGES.map(({ title, text, icon: Icon, motion }, i) => (
-          <li key={title} className="stage" data-on={step >= i}>
+        {STAGES.map(({ title, text, kind }, i) => (
+          <li key={title} className="stage" data-on={step >= i} data-active={step === i}>
+            <ProcessObject kind={kind} />
             <span aria-hidden="true" className="stage-point">✦</span>
             {i < STAGES.length - 1 ? <span aria-hidden="true" className="stage-bar" /> : null}
-            <Icon aria-hidden="true" strokeWidth={0.8} className={`stage-icon stage-${motion}`} />
             <p className="eyebrow text-[13px]">{String(i + 1).padStart(2, "0")}</p>
             <h3 className="display mt-3 text-balance text-2xl lg:text-3xl">{title}</h3>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{text}</p>
