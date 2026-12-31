@@ -968,9 +968,24 @@ main a:not([class*="bg-"]):hover { color: var(--foreground); }
 body { background-image: radial-gradient(60rem 40rem at 90% -10%, rgb(94 224 200 / 0.10), transparent 70%), radial-gradient(50rem 40rem at -10% 40%, rgb(255 181 71 / 0.07), transparent 70%); }
 
 /* Four-stage process timeline: watermark icons behind the text */
-.stage { position: relative; isolation: isolate; overflow: hidden; min-height: 12rem; padding: 1.75rem 1.25rem 2rem; border-top: 1px solid var(--border); }
-.stage::before { content: ""; position: absolute; inset: -1px auto auto 0; height: 1px; width: 100%; background: #5EE0C8; opacity: 0.55; transform: scaleX(0); transform-origin: left; transition: transform 700ms ease; }
-.stage[data-on="true"]::before { transform: scaleX(1); }
+.stages { position: relative; }
+.stage { position: relative; isolation: isolate; min-height: 12rem; padding: 0.25rem 0 2.5rem 2.75rem; }
+.stage-point { position: absolute; left: 0; top: 0; display: flex; align-items: center; justify-content: center; width: 1.5rem; height: 1.5rem; border-radius: 999px; border: 1px solid var(--border); background: var(--background); color: transparent; font-size: 0.75rem; transition: box-shadow 300ms, border-color 300ms, color 300ms; }
+.stage[data-on="true"] .stage-point { border-color: #5EE0C8; color: #5EE0C8; box-shadow: 0 0 14px 2px rgb(94 224 200 / 0.55); animation: stage-pop 500ms ease-out; }
+/* Vertical on phones, horizontal from 768px */
+.stage-bar { position: absolute; left: calc(0.75rem - 2px); top: 1.5rem; bottom: 0; width: 4px; border-radius: 4px; background: var(--border); }
+.stage-bar::after { content: ""; position: absolute; left: 0; top: 0; width: 100%; height: 0; border-radius: inherit; background: #5EE0C8; }
+.stage[data-on="true"] .stage-bar::after { height: 100%; box-shadow: 0 0 10px rgb(94 224 200 / 0.6); transition: height 1333ms linear, width 1333ms linear; }
+@media (min-width: 768px) {
+  .stage { padding: 2.75rem 1.25rem 1rem 0; }
+  .stage-bar { left: 1.5rem; right: 0; top: calc(0.75rem - 2px); bottom: auto; width: auto; height: 4px; }
+  .stage-bar::after { width: 0; height: 100%; }
+  .stage[data-on="true"] .stage-bar::after { width: 100%; }
+}
+.stages-spark { position: absolute; inset: 0; pointer-events: none; color: #5EE0C8; }
+.stages-spark span { position: absolute; text-shadow: 0 0 12px #5EE0C8; animation: stage-spark 700ms ease-in-out both; }
+@keyframes stage-pop { 50% { transform: scale(1.45); } }
+@keyframes stage-spark { 0%, 100% { opacity: 0; transform: scale(0.3); } 50% { opacity: 0.9; transform: scale(1.3) rotate(45deg); } }
 .stage-icon { position: absolute; z-index: -1; right: -0.5rem; top: 1rem; width: 9rem; height: 9rem; color: var(--muted-foreground); fill: rgb(94 224 200 / 0.03); opacity: 0.09; transition: opacity 700ms, color 700ms, filter 700ms; }
 .stage[data-on="true"] .stage-icon { color: #5EE0C8; opacity: 0.2; filter: drop-shadow(0 0 14px rgb(94 224 200 / 0.25)); }
 .stage[data-on="true"] .stage-scan { animation: stage-scan 3.2s ease-in-out infinite; }
@@ -982,6 +997,24 @@ body { background-image: radial-gradient(60rem 40rem at 90% -10%, rgb(94 224 200
 @keyframes stage-turn { to { transform: rotate(360deg); } }
 @keyframes stage-shine { 50% { opacity: 0.28; transform: translateY(-6px) scale(1.05); } }
 @media (prefers-reduced-motion: reduce) {
-  .stage::before, .stage-icon { transition: none; }
+  .stage-point, .stage-bar::after, .stage-icon { transition: none !important; animation: none !important; }
   .stage[data-on="true"] .stage-icon { animation: none; }
+}
+
+/* Phones: keep the portrait whole above the hero card */
+@media (max-width: 899px) and (orientation: portrait) {
+  .hero-shot { top: 3.25rem; height: clamp(14rem, 100svh - 22rem, 62svh); margin-inline: 0; }
+  .hero-shot-0 { left: 0; right: auto; mask-image: linear-gradient(to right, #000 62%, transparent 96%); -webkit-mask-image: linear-gradient(to right, #000 62%, transparent 96%); }
+  .hero-shot-1 { left: auto; right: 0; mask-image: linear-gradient(to left, #000 62%, transparent 96%); -webkit-mask-image: linear-gradient(to left, #000 62%, transparent 96%); }
+  .hero-wordmark { padding-top: 11svh; }
+  .face-panel .face-panel-note { display: none; }
+  .face-panel .display { font-size: clamp(1.75rem, 8.4vw, 2.75rem); margin-top: 0.25rem; }
+  .face-panel .eyebrow + .display + .eyebrow { font-size: 0.7rem; line-height: 1.5; }
+  .face-panel .display ~ p { font-size: 0.875rem; }
+}
+@media (max-width: 899px) and (orientation: portrait) {
+  .face-panel .face-panel-socials { display: none; }
+  .face-panel { padding-block: 0.9rem; }
+  .face-panel button, .face-panel a[download] { height: 2.5rem; }
+  .face-panel .mt-3\.5 { margin-top: 0.7rem; }
 }

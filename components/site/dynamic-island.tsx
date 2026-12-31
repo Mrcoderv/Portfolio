@@ -67,26 +67,29 @@ export function DynamicIsland({ onNavigate }: { onNavigate: (id: string) => void
     }
   }, [open])
 
-  // Auto-collapse the dock to the pill after 4 idle seconds.
-  // The countdown waits while a mouse or keyboard user is on it, and restarts on each tap or swipe.
-  const [hovered, setHovered] = useState(false)
+  // Show the full dock once when the site opens.
+  useEffect(() => {
+    const timer = window.setTimeout(() => setOpen(true), 300)
+    return () => window.clearTimeout(timer)
+  }, [])
+
+  // Close back to the island 3 seconds after the last interaction, even if the pointer is resting on it.
+  // Only keyboard focus holds it open, so keyboard users are not cut off.
   const [focused, setFocused] = useState(false)
   const [activity, setActivity] = useState(0)
   const poke = () => setActivity((n) => n + 1)
 
   useEffect(() => {
-    if (!open || hovered || focused) return
+    if (!open || focused) return
     const timer = window.setTimeout(() => {
       if (ref.current?.contains(document.activeElement)) toggleRef.current?.focus({ preventScroll: true })
       setOpen(false)
-    }, 4000)
+    }, 3000)
     return () => window.clearTimeout(timer)
-  }, [open, hovered, focused, activity])
+  }, [open, focused, activity])
 
   useEffect(() => {
-    if (open) return
-    setHovered(false)
-    setFocused(false)
+    if (!open) setFocused(false)
   }, [open])
 
   const go = (id: string) => {
@@ -101,8 +104,7 @@ export function DynamicIsland({ onNavigate }: { onNavigate: (id: string) => void
         aria-label="Main navigation"
         className="island pointer-events-auto"
         data-open={open}
-        onPointerEnter={(e) => e.pointerType === "mouse" && setHovered(true)}
-        onPointerLeave={() => setHovered(false)}
+        onPointerMove={poke}
         onPointerDown={poke}
         onFocus={(e) => setFocused(e.target.matches(":focus-visible"))}
         onBlur={() => setFocused(false)}

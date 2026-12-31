@@ -12,9 +12,9 @@ const STAGES = [
 
 export function ProcessTimeline() {
   const ref = useRef<HTMLOListElement>(null)
-  const [active, setActive] = useState(0)
+  // 0–3: the bar is heading out from that point. 3: all lit. 4: final sparkle. -1: reset.
+  const [step, setStep] = useState(-1)
   const [inView, setInView] = useState(false)
-  const [held, setHeld] = useState(false)
 
   useEffect(() => {
     const el = ref.current
@@ -24,35 +24,50 @@ export function ProcessTimeline() {
     return () => observer.disconnect()
   }, [])
 
-  // Step through the stages while on screen; a hovering mouse holds its stage.
+  // One loop: the bar fills in 4s, a short sparkle follows, then it repeats.
   useEffect(() => {
-    if (!inView || held || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
-    const timer = window.setInterval(() => setActive((n) => (n + 1) % STAGES.length), 3200)
-    return () => window.clearInterval(timer)
-  }, [inView, held])
+    if (!inView) {
+      setStep(-1)
+      return
+    }
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setStep(3)
+      return
+    }
+    const times = [50, 1383, 2716, 4050, 4850] // start of steps 0, 1, 2, 3, 4
+    let timers: number[] = []
+    const run = () => {
+      setStep(-1)
+      timers = times.map((time, n) => window.setTimeout(() => setStep(n), time))
+      timers.push(window.setTimeout(run, 5550))
+    }
+    run()
+    return () => timers.forEach(window.clearTimeout)
+  }, [inView])
 
   return (
     <section aria-label="How I work" className="relative py-16 md:py-24">
       <h2 className="display mx-auto mb-8 max-w-6xl px-5 text-balance text-4xl md:mb-12 md:px-8 md:text-6xl">
         What I do
       </h2>
-      <ol ref={ref} className="mx-auto grid w-full max-w-6xl px-5 md:grid-cols-4 md:px-8" onMouseLeave={() => setHeld(false)}>
+      <ol ref={ref} className="stages mx-auto grid w-full max-w-6xl px-5 md:grid-cols-4 md:px-8" data-step={step}>
         {STAGES.map(({ title, text, icon: Icon, motion }, i) => (
-          <li
-            key={title}
-            className="stage"
-            data-on={inView && active === i}
-            onMouseEnter={() => {
-              setActive(i)
-              setHeld(true)
-            }}
-          >
+          <li key={title} className="stage" data-on={step >= i}>
+            <span aria-hidden="true" className="stage-point">✦</span>
+            {i < STAGES.length - 1 ? <span aria-hidden="true" className="stage-bar" /> : null}
             <Icon aria-hidden="true" strokeWidth={0.8} className={`stage-icon stage-${motion}`} />
             <p className="eyebrow text-[13px]">{String(i + 1).padStart(2, "0")}</p>
             <h3 className="display mt-3 text-balance text-2xl lg:text-3xl">{title}</h3>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{text}</p>
           </li>
         ))}
+        {step === 4 ? (
+          <li aria-hidden="true" className="stages-spark">
+            {Array.from({ length: 12 }, (_, n) => (
+              <span key={n} style={{ left: `${(n * 37) % 97}%`, top: `${(n * 53) % 89}%` }}>✦</span>
+            ))}
+          </li>
+        ) : null}
       </ol>
     </section>
   )
