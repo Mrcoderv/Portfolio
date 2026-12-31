@@ -10,7 +10,7 @@ export function Navigation() {
   const lenis = useLenis()
 
   const scrollToSection = (sectionId: string) => {
-    const element = pathname === "/" ? document.getElementById(sectionId) : null
+    const element = document.getElementById(sectionId)
     if (element) {
       if (lenis) lenis.scrollTo(element)
       else element.scrollIntoView({ behavior: "smooth" })

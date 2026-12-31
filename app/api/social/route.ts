@@ -18,20 +18,24 @@ async function youtube(card: Card): Promise<Card> {
   const channel = (await (await get(`${api}/channels?part=statistics,contentDetails&forHandle=RaghavVian&key=${key}`)).json()).items?.[0]
   if (!channel) return card
   const uploads = channel.contentDetails.relatedPlaylists.uploads
-  const video = (await (await get(`${api}/playlistItems?part=snippet&maxResults=1&playlistId=${uploads}&key=${key}`)).json()).items?.[0]?.snippet
+  const videos = (await (await get(`${api}/playlistItems?part=snippet&maxResults=3&playlistId=${uploads}&key=${key}`)).json()).items ?? []
   return {
     ...card,
     followers: channel.statistics.hiddenSubscriberCount ? "" : Number(channel.statistics.subscriberCount).toLocaleString("en-US"),
-    latest: video ? { title: video.title, url: `https://www.youtube.com/watch?v=${video.resourceId.videoId}` } : card.latest,
+    posts: videos.map(({ snippet }: any) => ({
+      title: snippet.title,
+      url: `https://www.youtube.com/watch?v=${snippet.resourceId.videoId}`,
+    })),
   }
 }
 
 async function medium(card: Card): Promise<Card> {
   const xml = await (await get("https://medium.com/feed/@raghavp791")).text()
-  const item = xml.match(/<item>[\s\S]*?<\/item>/)?.[0]
-  const title = item?.match(/<title>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/title>/)?.[1]
-  const url = item?.match(/<link>([^<]+)<\/link>/)?.[1]
-  return title && url ? { ...card, latest: { title, url } } : card
+  const posts = (xml.match(/<item>[\s\S]*?<\/item>/g) ?? []).slice(0, 3).map((item) => ({
+    title: item.match(/<title>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/title>/)?.[1] ?? "",
+    url: item.match(/<link>([^<]+)<\/link>/)?.[1] ?? "",
+  }))
+  return posts.length ? { ...card, posts } : card
 }
 
 export async function GET() {

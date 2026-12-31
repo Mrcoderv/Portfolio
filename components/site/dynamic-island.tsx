@@ -1,7 +1,9 @@
 "use client"
 
+import Link from "next/link"
+import { usePathname } from "next/navigation"
 import { useEffect, useRef, useState, type CSSProperties } from "react"
-import { Award, BookOpen, Briefcase, Code, Download, FolderOpen, GraduationCap, Home, Mail, User, X } from "lucide-react"
+import { Award, BookOpen, Briefcase, Code, Download, Facebook, FolderOpen, GraduationCap, Home, Images, Instagram, Linkedin, Mail, User, X, Youtube } from "lucide-react"
 
 const ITEMS = [
   { id: "home", label: "Home", icon: Home },
@@ -15,7 +17,19 @@ const ITEMS = [
   { id: "contact", label: "Contact", icon: Mail },
 ]
 
+const HIDDEN_ITEMS = [
+  { id: "writing", label: "Writing", icon: BookOpen },
+  { id: "youtube", label: "YouTube", icon: Youtube },
+  { id: "medium", label: "Medium", icon: BookOpen },
+  { id: "instagram", label: "Instagram", icon: Instagram },
+  { id: "linkedin", label: "LinkedIn", icon: Linkedin },
+  { id: "facebook", label: "Facebook", icon: Facebook },
+  { id: "gallery", label: "Gallery", icon: Images },
+]
+
 export function DynamicIsland({ onNavigate }: { onNavigate: (id: string) => void }) {
+  const hidden = usePathname() === "/hidden_aagh"
+  const items = hidden ? HIDDEN_ITEMS : ITEMS
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState("home")
   const [progress, setProgress] = useState(0)
@@ -29,8 +43,8 @@ export function DynamicIsland({ onNavigate }: { onNavigate: (id: string) => void
       const max = document.documentElement.scrollHeight - window.innerHeight
       setProgress(max > 0 ? Math.min(100, Math.round((window.scrollY / max) * 100)) : 0)
       // The active section is the last one whose top has passed 40% of the screen.
-      let current = "home"
-      for (const { id } of ITEMS) {
+      let current = items[0].id
+      for (const { id } of items) {
         const el = document.getElementById(id)
         if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.4) current = id
       }
@@ -47,7 +61,7 @@ export function DynamicIsland({ onNavigate }: { onNavigate: (id: string) => void
       window.removeEventListener("resize", schedule)
       cancelAnimationFrame(raf)
     }
-  }, [])
+  }, [items])
 
   useEffect(() => {
     if (!open) return
@@ -95,7 +109,7 @@ export function DynamicIsland({ onNavigate }: { onNavigate: (id: string) => void
   const go = (id: string) => {
     onNavigate(id)
   }
-  const label = active === "home" ? "Raghav Panthi" : ITEMS.find((i) => i.id === active)?.label
+  const label = hidden || active === "home" ? "Raghav Panthi" : items.find((i) => i.id === active)?.label
 
   return (
     <header className="pointer-events-none fixed inset-x-0 top-0 z-[60] flex justify-center px-3 pt-[max(0.6rem,env(safe-area-inset-top))]">
@@ -109,6 +123,7 @@ export function DynamicIsland({ onNavigate }: { onNavigate: (id: string) => void
         onFocus={(e) => setFocused(e.target.matches(":focus-visible"))}
         onBlur={() => setFocused(false)}
       >
+        <div className="flex items-center">
         <button
           ref={toggleRef}
           type="button"
@@ -126,10 +141,21 @@ export function DynamicIsland({ onNavigate }: { onNavigate: (id: string) => void
           {!open && <span aria-hidden="true" className="pulse-dot mr-2 h-2 w-2 rounded-full bg-[#5EE0C8]" />}
           <span className="sr-only">{open ? "Close" : "Open"} menu</span>
         </button>
+        {hidden || active === "home" ? (
+          <Link
+            href={hidden ? "/" : "/hidden_aagh"}
+            className="island-name display flex h-11 w-32 items-center truncate text-[15px] tracking-wide hover:underline"
+          >
+            {label}
+          </Link>
+        ) : (
+          <span className="island-name display w-32 truncate text-[15px] tracking-wide">{label}</span>
+        )}
+        </div>
 
         <div id="island-menu" className="island-body">
           <div className="dock" data-lenis-prevent onScroll={poke}>
-            {ITEMS.map(({ id, label, icon: Icon }, i) => (
+            {items.map(({ id, label, icon: Icon }, i) => (
               <button
                 key={id}
                 type="button"
@@ -148,7 +174,7 @@ export function DynamicIsland({ onNavigate }: { onNavigate: (id: string) => void
               download="Raghav_Vian_Panthi_CV.pdf"
               aria-label="Download CV"
               className="dock-item border border-white/20"
-              style={{ "--i": ITEMS.length } as CSSProperties}
+              style={{ "--i": items.length } as CSSProperties}
             >
               <Download aria-hidden="true" className="h-5 w-5 shrink-0" />
               <span>CV</span>

@@ -1,0 +1,1 @@
+Put photos here (.jpg, .jpeg, .png, .webp, .gif), then commit and push.
