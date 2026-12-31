@@ -40,7 +40,6 @@ export function HeroSection() {
   const [shot, setShot] = useState(0)
   const [shotPhase, setShotPhase] = useState<ShotPhase>("entering")
   const [links, setLinks] = useState<SocialLink[]>([])
-  const [cvUrl, setCvUrl] = useState("")
 
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId)
@@ -54,7 +53,6 @@ export function HeroSection() {
       .then((response) => response.json())
       .then((data) => {
         setLinks(data.socialLinks || [])
-        setCvUrl(data.cvUrl || "")
       })
       .catch(() => {})
   }, [])
@@ -246,7 +244,7 @@ export function HeroSection() {
                     className="h-11 rounded-full border-foreground/25 bg-transparent px-5 active:scale-[0.98] md:h-10 md:px-6"
                     asChild
                   >
-                    <a href={cvUrl || "/cv/raghav_panthi_cv.pdf"} download="Raghav_Vian_Panthi_CV.pdf">
+                    <a href="/cv" download="Raghav_Vian_Panthi_CV.pdf">
                       <Download aria-hidden="true" className="h-4 w-4" />
                       Download CV
                     </a>

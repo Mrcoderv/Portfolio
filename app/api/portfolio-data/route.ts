@@ -58,13 +58,14 @@ export async function GET() {
         }
       ],
       contactInfo: {
-        email: "Raghavap.339@gmail.com",
+        email: "mail@raghavpanthi.com.np",
         phone: "+977 9866421276",
+        whatsapp: "aagh2030",
         location: "Nepal",
         website: "raghavpanthi.com.np",
       },
       projects: [],
-      cvUrl: "/cv/raghav_panthi_cv.pdf",
+      cvUrl: "/cv",
       cvFilename: "raghav_panthi_cv.pdf",
     }
 

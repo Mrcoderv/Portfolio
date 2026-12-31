@@ -23,15 +23,9 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ## CV / Resume
 
-The CV PDF is located at **`public/cv/raghav_panthi_cv.pdf`** and is served statically at `/cv/raghav_panthi_cv.pdf`.
+The "Download CV" buttons link to `/cv` (`app/cv/route.ts`), which downloads the latest PDF export of the CV in Google Docs. If that fails, it serves `public/cv/raghav_panthi_cv.pdf`.
 
-The "Download CV" button in the hero section links directly to this file using an `<a href="/cv/raghav_panthi_cv.pdf" download>` element, so it works reliably in all modern browsers and on static hosting providers (GitHub Pages, Netlify, Vercel, etc.).
-
-### How to update the CV
-
-1. Replace `public/cv/raghav_panthi_cv.pdf` with the new PDF (keep the same filename, or update the path in `components/hero-section.tsx` and `app/api/portfolio-data/route.ts`).
-2. Optionally update the source copy at `cv/raghav_panthi_cv.pdf` to keep both in sync.
-3. Commit and push — the new file will be served automatically.
+To update the CV, edit the Google Doc. No commit or upload is needed. Keep sharing set to "Anyone with the link: Viewer".
 
 ## Build
 

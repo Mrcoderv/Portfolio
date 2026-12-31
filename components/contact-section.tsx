@@ -10,6 +10,7 @@ import {
   Linkedin,
   Mail,
   MapPin,
+  MessageCircle,
   Phone,
   Send,
   Twitter,
@@ -30,7 +31,7 @@ interface SocialLink {
 
 interface ContactInfo {
   id: string
-  type: "email" | "phone" | "location" | "website"
+  type: "email" | "phone" | "location" | "website" | "whatsapp"
   label: string
   value: string
   icon: string
@@ -40,6 +41,7 @@ const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   Mail,
   Phone,
   MapPin,
+  MessageCircle,
   Globe,
   Github,
   Linkedin,
@@ -50,10 +52,19 @@ const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
 }
 
 const FALLBACK_CONTACT: ContactInfo[] = [
-  { id: "email", type: "email", label: "Email", value: "Raghavap.339@gmail.com", icon: "Mail" },
+  { id: "email", type: "email", label: "Email", value: "mail@raghavpanthi.com.np", icon: "Mail" },
   { id: "phone", type: "phone", label: "Phone", value: "+977 9866421276", icon: "Phone" },
+  { id: "whatsapp", type: "whatsapp", label: "WhatsApp", value: "aagh2030", icon: "MessageCircle" },
   { id: "location", type: "location", label: "Location", value: "Nepal", icon: "MapPin" },
 ]
+
+const WHATSAPP_CONTACT: ContactInfo = {
+  id: "whatsapp",
+  type: "whatsapp",
+  label: "WhatsApp",
+  value: "aagh2030",
+  icon: "MessageCircle",
+}
 
 function normalizeContactInfo(raw: unknown): ContactInfo[] {
   if (!raw) return []
@@ -78,6 +89,8 @@ function normalizeContactInfo(raw: unknown): ContactInfo[] {
     const entries: ContactInfo[] = []
     if (record.email) entries.push({ id: "email", type: "email", label: "Email", value: record.email, icon: "Mail" })
     if (record.phone) entries.push({ id: "phone", type: "phone", label: "Phone", value: record.phone, icon: "Phone" })
+    if (record.whatsapp)
+      entries.push({ id: "whatsapp", type: "whatsapp", label: "WhatsApp", value: record.whatsapp, icon: "MessageCircle" })
     if (record.location)
       entries.push({ id: "location", type: "location", label: "Location", value: record.location, icon: "MapPin" })
     if (record.website)
@@ -91,6 +104,7 @@ function normalizeContactInfo(raw: unknown): ContactInfo[] {
 function contactHref(info: ContactInfo) {
   if (info.type === "email") return `mailto:${info.value}`
   if (info.type === "phone") return `tel:${info.value.replace(/[^\d+]/g, "")}`
+  if (info.type === "whatsapp") return `https://wa.me/${encodeURIComponent(info.value.replace(/^@/, ""))}`
   return null
 }
 
@@ -98,7 +112,6 @@ export function ContactSection() {
   const [formData, setFormData] = useState({ name: "", email: "", subject: "", message: "" })
   const [socialLinks, setSocialLinks] = useState<SocialLink[]>([])
   const [contactInfo, setContactInfo] = useState<ContactInfo[]>([])
-  const [cvUrl, setCvUrl] = useState<string>("")
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitSuccess, setSubmitSuccess] = useState<boolean | null>(null)
 
@@ -110,7 +123,6 @@ export function ContactSection() {
           const data = await response.json()
           setSocialLinks(data.socialLinks || [])
           setContactInfo(normalizeContactInfo(data.contactInfo))
-          setCvUrl(data.cvUrl || "")
           return
         }
       } catch {
@@ -161,6 +173,10 @@ export function ContactSection() {
   }
 
   const displayContactInfo = contactInfo.length > 0 ? contactInfo : FALLBACK_CONTACT
+  const visibleContactInfo = [
+    ...displayContactInfo.filter((info) => info.label.toLowerCase() !== "whatsapp"),
+    WHATSAPP_CONTACT,
+  ]
 
   // 16px on phones keeps iOS Safari from zooming the page when a field takes focus.
   const inputClass =
@@ -201,7 +217,7 @@ export function ContactSection() {
               </div>
 
               <ul className="flex flex-col gap-3.5 md:gap-4">
-                {displayContactInfo.map((info) => {
+                {visibleContactInfo.map((info) => {
                   const Icon = iconMap[info.icon] || Mail
                   const href = contactHref(info)
                   return (
@@ -214,6 +230,8 @@ export function ContactSection() {
                         {href ? (
                           <a
                             href={href}
+                            target={info.type === "whatsapp" ? "_blank" : undefined}
+                            rel={info.type === "whatsapp" ? "noopener noreferrer" : undefined}
                             className="link-underline block truncate text-sm font-medium text-foreground"
                           >
                             {info.value}
@@ -353,15 +371,13 @@ export function ContactSection() {
           >
             Hidden Raghav
           </Link>
-          {cvUrl ? (
-            <a
-              href={cvUrl}
-              download="Raghav_Vian_Panthi_CV.pdf"
-              className="inline-flex min-h-11 items-center rounded-full border border-border px-5 text-sm font-medium text-foreground transition-colors duration-300 hover:border-foreground/50 hover:bg-foreground hover:text-background"
-            >
-              Download CV
-            </a>
-          ) : null}
+          <a
+            href="/cv"
+            download="Raghav_Vian_Panthi_CV.pdf"
+            className="inline-flex min-h-11 items-center rounded-full border border-border px-5 text-sm font-medium text-foreground transition-colors duration-300 hover:border-foreground/50 hover:bg-foreground hover:text-background"
+          >
+            Download CV
+          </a>
         </div>
       </div>
     </section>

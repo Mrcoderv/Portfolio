@@ -144,7 +144,7 @@ export function DynamicIsland({ onNavigate }: { onNavigate: (id: string) => void
               </button>
             ))}
             <a
-              href="/cv/raghav_panthi_cv.pdf"
+              href="/cv"
               download="Raghav_Vian_Panthi_CV.pdf"
               aria-label="Download CV"
               className="dock-item border border-white/20"

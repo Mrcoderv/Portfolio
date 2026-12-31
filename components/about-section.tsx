@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { Github, Globe, Linkedin, Mail, MapPin, Phone, User } from "lucide-react"
+import { Github, Globe, Linkedin, Mail, MapPin, MessageCircle, Phone, User } from "lucide-react"
 import { Card, CardContent } from "@/components/ui/card"
 import { SectionHeading } from "@/components/site/section-heading"
 import { Reveal } from "@/components/site/reveal"
@@ -9,7 +9,7 @@ import { GhostFace } from "@/components/site/ghost-face"
 
 interface Contact {
   id: string
-  type: "email" | "phone" | "linkedin" | "github" | "website"
+  type: "email" | "phone" | "linkedin" | "github" | "website" | "whatsapp"
   label: string
   value: string
   url?: string
@@ -25,10 +25,18 @@ interface Education {
   description?: string
 }
 
+const whatsappContact: Contact = {
+  id: "whatsapp",
+  type: "whatsapp",
+  label: "WhatsApp",
+  value: "aagh2030",
+  url: "https://wa.me/aagh2030",
+}
+
 const defaultContacts: Contact[] = [
-  { id: "default-1", type: "email", label: "Email", value: "Raghavap.339@gmail.com" },
+  { id: "default-1", type: "email", label: "Email", value: "mail@raghavpanthi.com.np" },
   { id: "default-2", type: "phone", label: "Phone", value: "+977 9866421276" },
-  { id: "default-3", type: "phone", label: "WhatsApp", value: "+977 9866412176" },
+  whatsappContact,
   {
     id: "default-4",
     type: "website",
@@ -56,6 +64,8 @@ function getContactIcon(type: string) {
       return Mail
     case "phone":
       return Phone
+    case "whatsapp":
+      return MessageCircle
     case "linkedin":
       return Linkedin
     case "github":
@@ -70,6 +80,7 @@ function getContactIcon(type: string) {
 export function AboutSection() {
   const [contacts, setContacts] = useState<Contact[]>(defaultContacts)
   const [education, setEducation] = useState<Education[]>(defaultEducation)
+  const displayContacts = [...contacts.filter((contact) => contact.label.toLowerCase() !== "whatsapp"), whatsappContact]
 
   useEffect(() => {
     try {
@@ -184,7 +195,7 @@ export function AboutSection() {
                       <span className="block text-sm text-muted-foreground">Raghav Vian Panthi</span>
                     </span>
                   </li>
-                  {contacts.map((contact) => {
+                  {displayContacts.map((contact) => {
                     const IconComponent = getContactIcon(contact.type)
                     return (
                       <li key={contact.id} className="glass flex items-center gap-3 rounded-2xl px-4 py-3">
