@@ -13,6 +13,7 @@ import StructuredData from "@/components/structured-data"
 import { Chrome } from "@/components/site/chrome"
 import { FaceBackdrop } from "@/components/site/face-backdrop"
 import { Marquee } from "@/components/site/marquee"
+import { GithubContributions } from "@/components/site/github-contributions"
 import { ProcessTimeline } from "@/components/process-timeline"
 import projectsData from "@/public/content/projects.json"
 
@@ -59,7 +60,7 @@ export default function Home() {
         </div>
 
         <ExperienceSection />
-        <AboutSection />
+        <AboutSection stats={<GithubContributions />} />
 
         <div className="relative z-10 border-y border-border bg-background/70 py-3 backdrop-blur-sm md:py-4">
           <Marquee

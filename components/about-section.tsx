@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useState, type ReactNode } from "react"
 import { Github, Globe, Linkedin, Mail, MapPin, MessageCircle, Phone, User } from "lucide-react"
 import { Card, CardContent } from "@/components/ui/card"
 import { SectionHeading } from "@/components/site/section-heading"
@@ -78,7 +78,7 @@ function getContactIcon(type: string) {
   }
 }
 
-export function AboutSection() {
+export function AboutSection({ stats }: { stats?: ReactNode }) {
   const [contacts, setContacts] = useState<Contact[]>(defaultContacts)
   const [education, setEducation] = useState<Education[]>(defaultEducation)
   const displayContacts = [...contacts.filter((contact) => contact.label.toLowerCase() !== "whatsapp"), whatsappContact]
@@ -158,6 +158,8 @@ export function AboutSection() {
                 </p>
               </div>
             </Reveal>
+
+            {stats}
 
             <Reveal variant="right" delay={90}>
               <div>
