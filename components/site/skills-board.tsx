@@ -101,6 +101,7 @@ export function SkillsBoard({ categories }: { categories: SkillCategory[] }) {
         <div
           role="group"
           aria-label="Skill categories"
+          data-lenis-prevent
           className="no-scrollbar -mx-5 flex snap-x gap-2 overflow-x-auto px-5 pb-1.5"
         >
           {sorted.map((category, index) => {

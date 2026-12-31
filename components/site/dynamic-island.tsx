@@ -128,7 +128,7 @@ export function DynamicIsland({ onNavigate }: { onNavigate: (id: string) => void
         </button>
 
         <div id="island-menu" className="island-body">
-          <div className="dock" onScroll={poke}>
+          <div className="dock" data-lenis-prevent onScroll={poke}>
             {ITEMS.map(({ id, label, icon: Icon }, i) => (
               <button
                 key={id}

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react"
 import { ArrowUpRight, Download, Mail } from "lucide-react"
+import { useLenis } from "lenis/react"
 import { ProcessTimeline } from "@/components/process-timeline"
 import { Button } from "@/components/ui/button"
 
@@ -32,6 +33,7 @@ type ShotPhase = "entering" | "holding" | "leaving"
 type SocialLink = { platform: string; url: string }
 
 export function HeroSection() {
+  const lenis = useLenis()
   const ref = useRef<HTMLElement>(null)
   const stageRef = useRef(0)
   const [stage, setStage] = useState(0)
@@ -39,6 +41,13 @@ export function HeroSection() {
   const [shotPhase, setShotPhase] = useState<ShotPhase>("entering")
   const [links, setLinks] = useState<SocialLink[]>([])
   const [cvUrl, setCvUrl] = useState("")
+
+  const scrollToSection = (sectionId: string) => {
+    const element = document.getElementById(sectionId)
+    if (!element) return
+    if (lenis) lenis.scrollTo(element)
+    else element.scrollIntoView({ behavior: "smooth" })
+  }
 
   useEffect(() => {
     fetch("/api/portfolio-data")
@@ -218,7 +227,7 @@ export function HeroSection() {
                   <Button
                     size="lg"
                     className="h-11 rounded-full px-5 active:scale-[0.98] md:h-10 md:px-6"
-                    onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}
+                    onClick={() => scrollToSection("contact")}
                   >
                     <Mail aria-hidden="true" className="h-4 w-4" />
                     Contact Me
@@ -227,7 +236,7 @@ export function HeroSection() {
                     size="lg"
                     variant="outline"
                     className="h-11 rounded-full border-foreground/25 bg-transparent px-5 md:h-10 md:px-6"
-                    onClick={() => document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" })}
+                    onClick={() => scrollToSection("projects")}
                   >
                     Explore Projects
                   </Button>
@@ -251,14 +260,14 @@ export function HeroSection() {
                     size="lg"
                     variant="outline"
                     className="h-11 rounded-full border-foreground/25 bg-transparent px-5 active:scale-[0.98] md:h-10 md:px-6"
-                    onClick={() => document.getElementById("experience")?.scrollIntoView({ behavior: "smooth" })}
+                    onClick={() => scrollToSection("experience")}
                   >
                     View experience
                   </Button>
                   <Button
                     size="lg"
                     className="h-11 rounded-full px-5 active:scale-[0.98] md:h-10 md:px-6"
-                    onClick={() => document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" })}
+                    onClick={() => scrollToSection("projects")}
                   >
                     See projects
                     <ArrowUpRight aria-hidden="true" className="h-4 w-4" />

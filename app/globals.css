@@ -138,7 +138,7 @@
     background-color: var(--background);
     -webkit-text-size-adjust: 100%;
     -webkit-tap-highlight-color: transparent;
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
     scrollbar-color: color-mix(in oklab, var(--foreground) 35%, var(--muted)) var(--background);
   }
 
@@ -829,9 +829,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
   .marquee-track,
   .animate-float,
   .scroll-dot,

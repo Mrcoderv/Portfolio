@@ -4,8 +4,10 @@ import { Anton } from "next/font/google"
 import { GeistSans } from "geist/font/sans"
 import { GeistMono } from "geist/font/mono"
 import { Analytics } from "@vercel/analytics/next"
+import { ReactLenis } from "lenis/react"
 import { Suspense } from "react"
 import { ThemeProvider } from "@/components/theme-provider"
+import "lenis/dist/lenis.css"
 import "./globals.css"
 
 const anton = Anton({
@@ -135,10 +137,12 @@ export default function RootLayout({
       <body
         className={`${GeistSans.variable} ${GeistMono.variable} font-sans antialiased`}
       >
-        <ThemeProvider attribute="class" forcedTheme="dark">
-          <Suspense fallback={null}>{children}</Suspense>
-          <Analytics />
-        </ThemeProvider>
+        <ReactLenis root options={{ autoRaf: true, lerp: 0.1, smoothWheel: true, syncTouch: false, anchors: true }}>
+          <ThemeProvider attribute="class" forcedTheme="dark">
+            <Suspense fallback={null}>{children}</Suspense>
+            <Analytics />
+          </ThemeProvider>
+        </ReactLenis>
       </body>
     </html>
   )

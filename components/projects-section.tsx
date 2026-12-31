@@ -53,6 +53,7 @@ export function ProjectsSection({ initialProjects }: ProjectsSectionProps) {
           <div
             role="group"
             aria-label="Filter projects by category"
+            data-lenis-prevent
             className="no-scrollbar -mx-5 mt-7 flex snap-x gap-2 overflow-x-auto px-5 pb-1 sm:-mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0 md:mt-12"
           >
             {categories.map((category) => (
