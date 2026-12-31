@@ -17,15 +17,15 @@ export function ExperienceSection() {
           label="Where I work"
           title={
             <>
-              Experience <span className="text-outline">so far</span>
+              Professional <span className="text-outline">Experience</span>
             </>
           }
-          description="A short timeline of teams and tools — where I build, what I ship, and the stack I reach for."
+          description="Professional experience, collaborative projects, and practical engineering contributions — highlighting the teams I've worked with, problems I've tackled, and technologies I've used."
         />
 
         <div className="mt-8 grid gap-4 md:mt-16 md:gap-5">
           {experience.map((job, index) => (
-            <Reveal key={job.company} delay={index * 110}>
+            <Reveal key={`${job.company}-${job.role}`} delay={index * 110}>
               <article className="glass lift group relative overflow-hidden rounded-[24px] p-5 md:rounded-[30px] md:p-10">
                 <span
                   aria-hidden="true"
@@ -37,25 +37,31 @@ export function ExperienceSection() {
                 <div className="relative flex flex-col gap-4 md:flex-row md:items-end md:justify-between md:gap-6">
                   <div className="max-w-2xl">
                     <p className="eyebrow text-[13px] leading-relaxed md:text-[13px]">
-                      {job.period} · {job.type}
+                      {[job.period, job.type].filter(Boolean).join(" · ")}
                     </p>
                     <h3 className="display mt-2.5 text-balance text-[clamp(1.75rem,7.6vw,3.4rem)] md:mt-3">
                       {job.role}
                     </h3>
                     <p className="mt-2.5 text-base text-foreground/85 md:mt-3 md:text-lg">{job.company}</p>
-                    <p className="mt-1 text-[13px] text-muted-foreground md:text-sm">{job.location}</p>
+                    {job.location ? <p className="mt-1 text-[13px] text-muted-foreground md:text-sm">{job.location}</p> : null}
+                    <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{job.description}</p>
                   </div>
 
-                  <ul className="flex flex-wrap gap-1.5 md:max-w-[15rem] md:justify-end md:gap-2" aria-label="Skills used">
-                    {job.skills.map((skill) => (
-                      <li
-                        key={skill}
-                        className="rounded-full border border-border px-3 py-1.5 text-[13px] uppercase tracking-[0.14em] text-muted-foreground transition-colors duration-300 group-hover:border-foreground/30 group-hover:text-foreground md:px-3.5 md:text-[13px] md:tracking-[0.16em]"
-                      >
-                        {skill}
-                      </li>
-                    ))}
-                  </ul>
+                  {job.skills.length > 0 ? (
+                    <ul
+                      className="flex flex-wrap gap-1.5 md:max-w-[15rem] md:justify-end md:gap-2"
+                      aria-label="Skills used"
+                    >
+                      {job.skills.map((skill) => (
+                        <li
+                          key={skill}
+                          className="rounded-full border border-border px-3 py-1.5 text-[13px] uppercase tracking-[0.14em] text-muted-foreground transition-colors duration-300 group-hover:border-foreground/30 group-hover:text-foreground md:px-3.5 md:text-[13px] md:tracking-[0.16em]"
+                        >
+                          {skill}
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
                 </div>
               </article>
             </Reveal>

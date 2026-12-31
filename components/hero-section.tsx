@@ -9,12 +9,14 @@ const panels = [
     kicker: "Hello, I'm",
     title: "Raghav Vian Panthi",
     sub: "Problem Identifier -> Solution Creator -> Developer & Implementer",
+    role: "Full Stack Developer | Backend Engineering | Go | Python | AI/ML",
+    note: "I build software that turns real-world problems into practical, reliable solutions. My work spans backend engineering, full-stack application development, and AI/ML, with a growing focus on Go and scalable backend systems.",
   },
   {
     kicker: "Currently",
-    title: "Full Stack Developer",
-    sub: "AsterGaze Technologies — since Sep 2026",
-    note: "Hybrid role in Kathmandu, working with Go.",
+    title: "Full Stack Intern",
+    sub: "@ AsterGaze Technologies",
+    note: "Contributing to software development and backend engineering. I also collaborate on international projects, exploring data science, machine learning, and technology-driven solutions. Based in: Kathmandu, Nepal",
   },
 ]
 
@@ -198,6 +200,7 @@ export function HeroSection() {
                 {panel.title}
               </h2>
             )}
+            {panel.role ? <p className="eyebrow mt-2 text-pretty text-[13px]">{panel.role}</p> : null}
             <p className="mt-2 text-pretty text-base text-foreground md:mt-3 md:text-lg">{panel.sub}</p>
             {panel.note ? (
               <p className="face-panel-note mt-1.5 text-pretty text-sm leading-relaxed text-muted-foreground md:mt-2 md:text-sm">
@@ -214,7 +217,15 @@ export function HeroSection() {
                     onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}
                   >
                     <Mail aria-hidden="true" className="h-4 w-4" />
-                    Contact me
+                    Contact Me
+                  </Button>
+                  <Button
+                    size="lg"
+                    variant="outline"
+                    className="h-11 rounded-full border-foreground/25 bg-transparent px-5 md:h-10 md:px-6"
+                    onClick={() => document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" })}
+                  >
+                    Explore Projects
                   </Button>
                   <Button
                     size="lg"

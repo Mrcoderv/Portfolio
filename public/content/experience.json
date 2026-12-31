@@ -5,6 +5,41 @@
     "type": "Internship",
     "period": "Sep 2026 – Present",
     "location": "Kathmandu, Bāgmatī, Nepal (Hybrid)",
-    "skills": ["Go", "Communication"]
+    "skills": [
+      "Go",
+      "Communication"
+    ],
+    "description": "Contributing to software development and backend engineering using Go, collaborating with the engineering team on development tasks and technical discussions."
+  },
+  {
+    "role": "Freelance Full-Stack Developer",
+    "company": "Upwork",
+    "type": "Freelance",
+    "period": "",
+    "location": "",
+    "skills": [],
+    "description": "Developing an online school administration platform for an international client, implementing application features based on project requirements."
+  },
+  {
+    "role": "Machine Learning Contributor",
+    "company": "Omdena – ULog",
+    "type": "",
+    "period": "Sep 2025 – Dec 2025",
+    "location": "",
+    "skills": [
+      "Machine Learning"
+    ],
+    "description": "Contributed to log normalization, data preprocessing, feature extraction, and classification workflows."
+  },
+  {
+    "role": "Junior Machine Learning Contributor",
+    "company": "Omdena – ClimateSense",
+    "type": "",
+    "period": "Jun 2025 – Oct 2025",
+    "location": "",
+    "skills": [
+      "Data Analytics"
+    ],
+    "description": "Contributed to climate data analytics, feature engineering, and machine learning workflows."
   }
 ]

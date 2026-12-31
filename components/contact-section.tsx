@@ -184,10 +184,10 @@ export function ContactSection() {
           align="center"
           title={
             <>
-              Let&apos;s talk <span className="text-outline">work</span>
+              Let&apos;s Build <span className="text-outline">Something</span>
             </>
           }
-          description="I'd love to hear from you. Let's connect and discuss opportunities, ideas, or just have a chat."
+          description="Have an interesting idea, a challenging problem, or an opportunity to collaborate? I'm always open to connecting with developers, teams, and people building meaningful technology."
         />
 
         <div className="mt-8 grid gap-4 md:mt-16 md:gap-5 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">

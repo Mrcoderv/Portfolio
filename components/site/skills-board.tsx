@@ -1,11 +1,10 @@
 "use client"
 
-import { useEffect, useRef, useState, type CSSProperties } from "react"
+import { useEffect, useRef, useState } from "react"
 import { BarChart3, Code, Database, Globe } from "lucide-react"
 
 export interface Skill {
   name: string
-  level: number
   description?: string
 }
 
@@ -25,7 +24,6 @@ const ICONS: Record<string, typeof Code> = {
 type BoardVariant = "desktop" | "mobile"
 
 export function SkillsBoard({ categories }: { categories: SkillCategory[] }) {
-  const [sortBy, setSortBy] = useState<"name" | "level">("name")
   const [visible, setVisible] = useState<Record<string, boolean>>({})
   const [activeTitle, setActiveTitle] = useState(categories[0]?.title ?? "")
   const cardRefs = useRef(new Map<string, HTMLDivElement>())
@@ -56,12 +54,7 @@ export function SkillsBoard({ categories }: { categories: SkillCategory[] }) {
     return () => observer.disconnect()
   }, [])
 
-  const sorted = categories.map((category) => ({
-    ...category,
-    skills: [...category.skills].sort((a, b) =>
-      sortBy === "level" ? b.level - a.level : a.name.localeCompare(b.name),
-    ),
-  }))
+  const sorted = categories
 
   const renderCard = (category: SkillCategory, cardIndex: number, variant: BoardVariant) => {
     const Icon = ICONS[category.icon] ?? Code
@@ -91,34 +84,10 @@ export function SkillsBoard({ categories }: { categories: SkillCategory[] }) {
           </span>
         </div>
 
-        <ul className="mt-4 flex flex-col gap-4 md:mt-6 md:gap-5">
-          {category.skills.map((skill, skillIndex) => (
-            <li key={skill.name}>
-              <div className="flex items-baseline justify-between gap-3">
-                <span className="text-sm font-medium">{skill.name}</span>
-                <span className="font-mono text-[13px] text-muted-foreground">{skill.level}%</span>
-              </div>
-              <div
-                role="progressbar"
-                aria-label={`${skill.name} proficiency`}
-                aria-valuenow={skill.level}
-                aria-valuemin={0}
-                aria-valuemax={100}
-                className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-foreground/10 md:mt-2"
-              >
-                <span
-                  className="skill-bar block h-full rounded-full bg-foreground"
-                  style={
-                    {
-                      "--bar-level": `${skill.level}%`,
-                      transitionDelay: `${120 + skillIndex * 70}ms`,
-                    } as CSSProperties
-                  }
-                />
-              </div>
-              {skill.description ? (
-                <p className="mt-1.5 text-[13px] leading-relaxed text-muted-foreground">{skill.description}</p>
-              ) : null}
+        <ul className="mt-4 flex flex-wrap gap-2 md:mt-6">
+          {category.skills.map((skill) => (
+            <li key={skill.name} className="rounded-full border border-border bg-foreground/5 px-3.5 py-1.5 text-sm font-medium">
+              {skill.name}
             </li>
           ))}
         </ul>
@@ -128,33 +97,6 @@ export function SkillsBoard({ categories }: { categories: SkillCategory[] }) {
 
   return (
     <div className="mt-8 md:mt-14">
-      <div className="flex flex-col gap-3 md:flex-row md:flex-wrap md:items-center md:justify-between md:gap-4">
-        <p className="eyebrow text-[13px] md:text-[13px]">
-          {categories.reduce((total, category) => total + category.skills.length, 0)} tracked skills
-        </p>
-        <div
-          role="group"
-          aria-label="Sort skills"
-          className="glass-soft grid grid-cols-2 items-center gap-1 rounded-full p-1 md:inline-flex"
-        >
-          {(["name", "level"] as const).map((option) => (
-            <button
-              key={option}
-              type="button"
-              aria-pressed={sortBy === option}
-              onClick={() => setSortBy(option)}
-              className={`min-h-10 rounded-full px-3 py-2 text-center text-[13px] font-medium uppercase tracking-[0.12em] transition-colors duration-300 md:px-4 md:tracking-[0.16em] ${
-                sortBy === option
-                  ? "bg-foreground text-background"
-                  : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              Sort by {option}
-            </button>
-          ))}
-        </div>
-      </div>
-
       <div className="mt-5 lg:hidden">
         <div
           role="group"

@@ -2,10 +2,10 @@ import type { MetadataRoute } from "next"
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Raghav Vian Panthi - AI & Machine Learning Developer Portfolio",
+    name: "Raghav Vian Panthi - Full Stack Developer Portfolio",
     short_name: "Raghav Panthi",
     description:
-      "Developer from Nepal focused on AI, machine learning, and data-driven applications. Explore projects, fintech solutions, and modern web development work.",
+      "Full Stack Developer from Nepal working in backend engineering with Go and Python, full-stack development, and AI/ML.",
 
     start_url: "/",
     display: "standalone",

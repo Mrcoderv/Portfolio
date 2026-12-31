@@ -18,8 +18,9 @@ import projectsData from "@/public/content/projects.json"
 export const revalidate = 3600
 
 const TICKER_TOP = [
-  "AI & Machine Learning",
   "Full Stack Development",
+  "Backend Engineering",
+  "AI/ML",
   "Fintech · NEPSE",
   "Data Visualisation",
   "Nepal",

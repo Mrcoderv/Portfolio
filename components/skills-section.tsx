@@ -15,10 +15,10 @@ export function SkillsSection() {
           label="Toolkit"
           title={
             <>
-              Skills <span className="text-outline">&amp; stack</span>
+              Technical <span className="text-outline">Skills</span>
             </>
           }
-          description="A living snapshot of the languages, tools and platforms I use to design, build and ship — and how confident I am with each today."
+          description="Technologies, languages, and tools I work with to design, develop, and deliver software — from backend systems and full-stack applications to data-driven and machine learning solutions."
         />
 
         <SkillsBoard categories={categories} />

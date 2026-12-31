@@ -21,7 +21,7 @@ export function Footer() {
     <footer className="relative z-10 overflow-hidden border-t border-border">
       <div className="border-b border-border py-3.5 md:py-5">
         <Marquee
-          items={["Let's build something", "AI / Machine Learning", "Full stack", "Nepal"]}
+          items={["Let's build something", "Backend engineering", "Full stack", "Nepal"]}
           duration={48}
           gap={2.75}
           itemClassName="display text-[clamp(1.6rem,6vw,4.5rem)] text-outline-faint"
@@ -33,8 +33,7 @@ export function Footer() {
           <div className="max-w-sm">
             <p className="display text-3xl leading-none">Raghav Vian Panthi</p>
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-              Developer from Nepal building AI, data and web products. Open to create, build, collaborations and
-              interesting problems.
+              Software developer from Nepal building practical applications, backend systems, and data-driven solutions. Interested in engineering, problem-solving, and meaningful collaboration.
             </p>
             <p className="mt-5 flex items-center gap-2 text-[13px] uppercase tracking-[0.2em] text-muted-foreground">
               <span aria-hidden="true" className="pulse-dot h-1.5 w-1.5 rounded-full bg-foreground" />

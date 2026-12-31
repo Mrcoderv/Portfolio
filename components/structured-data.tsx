@@ -5,7 +5,7 @@ export default function StructuredData() {
     name: "Raghav Vian Panthi",
     alternateName: "Raghav Panthi",
     description:
-      "Computer Applications student and full-stack developer from Nepal specializing in Java, Python, JavaScript, React, and modern web development.",
+      "Full Stack Developer from Nepal working in backend engineering with Go and Python, full-stack development, and AI/ML.",
     url: "https://raghavpanthi.com.np",
     image: "https://raghavpanthi.com.np/media/og-thumbnail.png",
     sameAs: ["https://github.com/raghavpanthi", "https://linkedin.com/in/raghavpanthi"],
@@ -19,6 +19,11 @@ export default function StructuredData() {
       name: "Computer Applications Program",
     },
     knowsAbout: [
+      "Full Stack Development",
+      "Backend Engineering",
+      "Go",
+      "Python",
+      "Machine Learning",
       "Java Programming",
       "Python Development",
       "JavaScript",

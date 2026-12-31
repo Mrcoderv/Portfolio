@@ -43,10 +43,10 @@ export function ProjectsSection({ initialProjects }: ProjectsSectionProps) {
           label="Selected work"
           title={
             <>
-              Projects <span className="text-outline">&amp; builds</span>
+              Projects <span className="text-outline">&amp; Engineering</span>
             </>
           }
-          description="A showcase of recent work — from AI and fintech tooling to web apps and experiments."
+          description="A collection of projects, experiments, and engineering solutions I've built — spanning backend systems, full-stack applications, financial technology, and machine learning."
         />
 
         <Reveal variant="fade" delay={120}>
@@ -84,13 +84,19 @@ export function ProjectsSection({ initialProjects }: ProjectsSectionProps) {
               >
                 <article className="glass lift group relative flex h-full flex-col overflow-hidden rounded-[22px] md:rounded-[28px]">
                   <div className={`relative overflow-hidden ${featured ? "aspect-[16/9]" : "aspect-[16/10]"}`}>
-                    <img
-                      src={project.imageUrl || "/placeholder.svg"}
-                      alt={project.title}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-full object-cover grayscale contrast-110 transition-transform duration-700 ease-out group-hover:scale-[1.06]"
-                    />
+                    {project.imageUrl ? (
+                      <img
+                        src={project.imageUrl}
+                        alt={project.title}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-cover grayscale contrast-110 transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+                      />
+                    ) : (
+                      <div aria-hidden="true" className="display flex h-full w-full items-center justify-center bg-gradient-to-br from-primary/25 to-card px-6 text-center text-3xl">
+                        {project.title.split(" – ")[0]}
+                      </div>
+                    )}
                     <div
                       aria-hidden="true"
                       className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/90 via-background/15 to-transparent"

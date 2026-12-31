@@ -67,15 +67,46 @@ export function DynamicIsland({ onNavigate }: { onNavigate: (id: string) => void
     }
   }, [open])
 
+  // Auto-collapse the dock to the pill after 4 idle seconds.
+  // The countdown waits while a mouse or keyboard user is on it, and restarts on each tap or swipe.
+  const [hovered, setHovered] = useState(false)
+  const [focused, setFocused] = useState(false)
+  const [activity, setActivity] = useState(0)
+  const poke = () => setActivity((n) => n + 1)
+
+  useEffect(() => {
+    if (!open || hovered || focused) return
+    const timer = window.setTimeout(() => {
+      if (ref.current?.contains(document.activeElement)) toggleRef.current?.focus({ preventScroll: true })
+      setOpen(false)
+    }, 4000)
+    return () => window.clearTimeout(timer)
+  }, [open, hovered, focused, activity])
+
+  useEffect(() => {
+    if (open) return
+    setHovered(false)
+    setFocused(false)
+  }, [open])
+
   const go = (id: string) => {
-    setOpen(false)
     onNavigate(id)
   }
   const label = active === "home" ? "Raghav Panthi" : ITEMS.find((i) => i.id === active)?.label
 
   return (
     <header className="pointer-events-none fixed inset-x-0 top-0 z-[60] flex justify-center px-3 pt-[max(0.6rem,env(safe-area-inset-top))]">
-      <nav ref={ref} aria-label="Main navigation" className="island pointer-events-auto" data-open={open}>
+      <nav
+        ref={ref}
+        aria-label="Main navigation"
+        className="island pointer-events-auto"
+        data-open={open}
+        onPointerEnter={(e) => e.pointerType === "mouse" && setHovered(true)}
+        onPointerLeave={() => setHovered(false)}
+        onPointerDown={poke}
+        onFocus={(e) => setFocused(e.target.matches(":focus-visible"))}
+        onBlur={() => setFocused(false)}
+      >
         <button
           ref={toggleRef}
           type="button"
@@ -95,7 +126,7 @@ export function DynamicIsland({ onNavigate }: { onNavigate: (id: string) => void
         </button>
 
         <div id="island-menu" className="island-body">
-          <div className="dock">
+          <div className="dock" onScroll={poke}>
             {ITEMS.map(({ id, label, icon: Icon }, i) => (
               <button
                 key={id}

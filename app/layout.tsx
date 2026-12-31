@@ -28,9 +28,9 @@ export const viewport: Viewport = {
 }
 
 export const metadata: Metadata = {
-  title: "Raghav Vian Panthi | AI & Machine Learning Developer Nepal",
+  title: "Raghav Vian Panthi | Full Stack Developer Nepal",
   description:
-    "Raghav Vian Panthi is a developer from Nepal working in AI, machine learning, and data-driven applications. Explore projects including fintech, NEPSE analysis, and modern web development.",
+    "Full Stack Developer from Nepal working in backend engineering with Go and Python, full-stack development, and AI/ML.",
 
   generator: "Next.js",
   applicationName: "Raghav Panthi Portfolio",
@@ -39,8 +39,11 @@ export const metadata: Metadata = {
   keywords: [
     "Raghav Panthi",
     "Raghav Vian Panthi",
+    "Full Stack Developer Nepal",
+    "Backend Engineering",
+    "Go Developer Nepal",
     "AI Developer Nepal",
-    "Machine Learning Developer",
+    "Full Stack Developer",
     "Data Analytics Developer",
     "Python Developer Nepal",
     "Java Developer Nepal",
@@ -77,9 +80,9 @@ export const metadata: Metadata = {
   },
 
   openGraph: {
-    title: "Raghav Vian Panthi | AI & Machine Learning Developer",
+    title: "Raghav Vian Panthi | Full Stack Developer",
     description:
-      "Explore AI, machine learning, and fintech projects by Raghav Vian Panthi, including NEPSE analysis and data-driven applications.",
+      "Full Stack Developer from Nepal working in backend engineering with Go and Python, full-stack development, and AI/ML.",
     type: "website",
     url: "https://raghavpanthi.com.np",
     siteName: "Raghav Panthi Portfolio",
@@ -88,16 +91,16 @@ export const metadata: Metadata = {
         url: "/media/og-thumbnail.png",
         width: 1200,
         height: 630,
-        alt: "Raghav Vian Panthi - AI & Machine Learning Developer from Nepal",
+        alt: "Raghav Vian Panthi - Full Stack Developer from Nepal",
       },
     ],
   },
 
   twitter: {
     card: "summary_large_image",
-    title: "Raghav Vian Panthi | AI Developer",
+    title: "Raghav Vian Panthi | Full Stack Developer",
     description:
-      "AI, machine learning, and fintech projects from Nepal. Explore portfolio and technical work.",
+      "Full Stack Developer from Nepal working in backend engineering with Go and Python, full-stack development, and AI/ML.",
     images: ["/media/og-thumbnail.png"],
   },
 

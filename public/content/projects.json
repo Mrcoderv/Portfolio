@@ -1,44 +1,79 @@
 [
-  
   {
-  "id": "project-1",
-  "title": "Nepali Nibedan Generator",
-  "description": "Developed a web-based Nepali application generator platform where users can select official Nepali nibedan templates, enter required details, and instantly generate professional PDF documents online.",
-  "category": "Web Application",
-  "imageUrl": "/media/Nepalinibedan.png",
-  "technologies": [
-    "Django",
-    "Python",
-    "HTML",
-    "CSS",
-    "Bootstrap",
-    "PDF Generation"
-  ],
-
-  "liveUrl": "https://nepali-nibedan-generator.onrender.com/",
-  "startDate": "2026-05",
-  "endDate": "Present",
-  "highlights": [
-    "Dynamic Nepali nibedan template selection system",
-    "Automatic PDF generation from user input",
-    "Responsive and user-friendly interface",
-    "Supports official Nepali document formatting",
-    "Deployed online with Render for public access"
-  ]
-},{
+    "id": "project-2",
+    "title": "NEPSE Analytics – Stock Market Analysis Platform",
+    "description": "A full-stack web application for tracking and analyzing Nepal Stock Exchange (NEPSE) data, with real-time charts, portfolio management and market insights.",
+    "category": "Fintech",
+    "imageUrl": "/media/Nepseai.png",
+    "technologies": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "Lightweight Charts",
+      "Node.js",
+      "Express",
+      "SQLite",
+      "Prisma",
+      "JWT"
+    ],
+    "githubUrl": "https://github.com/Mrcoderv/nepse-pro",
+    "liveUrl": "https://nepse-pro.vercel.app",
+    "startDate": "2025-03",
+    "endDate": "Present",
+    "highlights": [
+      "Interactive candlestick charts",
+      "Portfolio tracking with buy and sell records",
+      "Personal stock watchlist",
+      "Login and signup with JWT"
+    ]
+  },
+  {
+    "id": "go-commerce",
+    "title": "Go Commerce – E-commerce Backend",
+    "description": "A marketplace backend in Go covering sellers, products, buyers and orders, with a hexagonal architecture and PostgreSQL.",
+    "category": "Backend",
+    "imageUrl": "",
+    "technologies": ["Go", "PostgreSQL", "pgx", "Uber Fx", "Huma"],
+    "highlights": [],
+    "githubUrl": "https://github.com/Mrcoderv/Go_Commerce"
+  },
+  {
+    "id": "centralize-directory",
+    "title": "Centralize Directory – Directory Management Platform",
+    "description": "A directory management platform. My engineering work on it covers backend development in Go, API development, PostgreSQL and software architecture.",
+    "category": "Backend",
+    "imageUrl": "",
+    "technologies": ["Go", "PostgreSQL", "REST APIs"],
+    "highlights": []
+  },
+  {
+    "id": "project-1",
+    "title": "Nepali Nibedan Generator",
+    "description": "Developed a web-based Nepali application generator platform where users can select official Nepali nibedan templates, enter required details, and instantly generate professional PDF documents online.",
+    "category": "Web Application",
+    "imageUrl": "/media/Nepalinibedan.png",
+    "technologies": ["Django", "Python", "HTML", "CSS", "Bootstrap", "PDF Generation"],
+    "liveUrl": "https://nepali-nibedan-generator.onrender.com/",
+    "startDate": "2026-05",
+    "endDate": "Present",
+    "highlights": [
+      "Dynamic Nepali nibedan template selection system",
+      "Automatic PDF generation from user input",
+      "Responsive and user-friendly interface",
+      "Supports official Nepali document formatting",
+      "Deployed online with Render for public access"
+    ]
+  },
+  {
     "id": "project-3",
     "title": "Climate Analytics Platform (Omdena)",
     "description": "Built an end-to-end climate analytics platform to predict and visualize climate impacts across Nepal with interactive dashboards and actionable insights.",
     "category": "Data Science",
     "imageUrl": "/media/climate-data-visualization-dashboard-with-charts-a.jpg",
-    "technologies": [
-      "Python",
-      "Streamlit",
-      "Pandas",
-      "Visualization"
-    ],
+    "technologies": ["Python", "Streamlit", "Pandas", "Visualization"],
     "githubUrl": "https://github.com/Mrcoderv",
-    "liveUrl": "#",
+    "liveUrl": "https://omdena-nic-nepal-capstone-project-mrcoderv-srcdashboard-ysvi5p.streamlit.app/",
     "startDate": "2025-09",
     "endDate": "2025-11",
     "highlights": [
@@ -47,68 +82,58 @@
       "Data preprocessing and analysis pipeline"
     ]
   },
-  
   {
-  "id": "project-2",
-  "title": "NEPSE Analysis App",
-  "description": "A professional AI-powered fintech platform for analyzing the Nepal Stock Exchange (NEPSE), featuring live market data, advanced technical signals, portfolio tracking, and structural trend analysis using Gemini 1.5 Flash.",
-  "category": "Fintech / AI",
-  "imageUrl": "/media/Nepseai.png",
-  "technologies": [
-    "React",
-    "Vite",
-    "Node.js",
-    "Express",
-    "Gemini 1.5 Flash API",
-    "Tailwind CSS"
-  ],
-  "githubUrl": "https://github.com/Mrcoderv/nepse_analysis_app",
-  "liveUrl": "https://nepse-pro.vercel.app",
-  "startDate": "2025-03",
-  "endDate": "Present",
-  "highlights": [
-    "Live NEPSE market data integration",
-    "AI-powered technical analysis using Gemini",
-    "Persistent portfolio tracking system",
-    "Advanced trend and signal detection",
-    "Clean and interactive dashboard UI"
-  ]
-},{
-  "id": "project-4",
-  "title": "Faah & Jai Hoo — Code Sound Effects (VS Code Extension)",
-  "description": "Developed a VS Code extension that enhances developer experience by adding real-time audio feedback for terminal commands, debug sessions, and task execution, making coding more interactive and engaging.",
-  "category": "Developer Tools",
-  "imageUrl": "/media/vscodesoundeffects.png",
-  "technologies": [
-    "TypeScript",
-    "VS Code API",
-    "Node.js",
-    "Audio Integration"
-  ],
-  "liveUrl": "https://marketplace.visualstudio.com/items?itemName=Raghavvian.terminal-jaihoo-and-faah",
-  "startDate": "2026-03",
-  "endDate": "2026-04",
-  "highlights": [
-    "Real-time audio feedback for success and error events (Jai Hoo & Faah sounds)",
-    "Integrated with terminal commands, debug sessions, and task execution",
-    "Custom sound support with volume control and multiple audio formats",
-    "Cross-platform compatibility (Windows, Linux, macOS)"
-  ]
-},
+    "id": "project-7",
+    "title": "Hamro Yatra - Tourist Management System",
+    "description": "Developed a comprehensive tourism and travel management system for Nepal with booking, authentication, and package management features.",
+    "category": "Web Development",
+    "imageUrl": "/media/tourist-management-system-dashboard-with-booking-i.jpg",
+    "technologies": ["Spring Boot", "Next.js", "React", "MySQL"],
+    "githubUrl": "https://github.com/Mrcoderv/HamroYatra",
+    "startDate": "2024-02",
+    "endDate": "2024-05",
+    "highlights": [
+      "User authentication and authorization",
+      "Package booking system",
+      "Admin dashboard for management",
+      "Payment integration"
+    ]
+  },
+  {
+    "id": "ekantipur-scraper",
+    "title": "Ekantipur News Scraper",
+    "description": "A Playwright scraper that extracts entertainment headlines and the cartoon of the day from ekantipur.com.",
+    "category": "Automation",
+    "imageUrl": "",
+    "technologies": ["Python", "Playwright"],
+    "highlights": [],
+    "githubUrl": "https://github.com/Mrcoderv/Ekantipur_scaper"
+  },
+  {
+    "id": "project-4",
+    "title": "Faah & Jai Hoo — Code Sound Effects (VS Code Extension)",
+    "description": "Developed a VS Code extension that enhances developer experience by adding real-time audio feedback for terminal commands, debug sessions, and task execution, making coding more interactive and engaging.",
+    "category": "Developer Tools",
+    "imageUrl": "/media/vscodesoundeffects.png",
+    "technologies": ["TypeScript", "VS Code API", "Node.js", "Audio Integration"],
+    "liveUrl": "https://marketplace.visualstudio.com/items?itemName=Raghavvian.terminal-jaihoo-and-faah",
+    "startDate": "2026-03",
+    "endDate": "2026-04",
+    "highlights": [
+      "Real-time audio feedback for success and error events (Jai Hoo & Faah sounds)",
+      "Integrated with terminal commands, debug sessions, and task execution",
+      "Custom sound support with volume control and multiple audio formats",
+      "Cross-platform compatibility (Windows, Linux, macOS)"
+    ]
+  },
   {
     "id": "project-5",
     "title": "ULOG: Log Normalization Pipeline (Omdena)",
     "description": "Contributing to development of a robust log normalization and classification system with data preprocessing and feature extraction.",
     "category": "ML/AI",
     "imageUrl": "/media/github-language-statistics-chart-showing-java--pyt.jpg",
-    "technologies": [
-      "Python",
-      "Data Processing",
-      "ML",
-      "Git"
-    ],
+    "technologies": ["Python", "Data Processing", "ML", "Git"],
     "githubUrl": "https://github.com/Mrcoderv",
-    "liveUrl": "#",
     "startDate": "2025-12",
     "endDate": "Present",
     "highlights": [
@@ -123,13 +148,8 @@
     "description": "Designed and developed a 2D Ball Shooting Game using JavaFX with physics-based mechanics and intuitive user interaction.",
     "category": "Game Development",
     "imageUrl": "/media/java-gui-guessing-game-with-buttons-and-text-field.jpg",
-    "technologies": [
-      "Java",
-      "JavaFX",
-      "Physics Engine"
-    ],
-    "githubUrl": "https://github.com/Mrcoderv/JavaFXExample",
-    "liveUrl": "#",
+    "technologies": ["Java", "JavaFX", "Physics Engine"],
+    "githubUrl": "https://github.com/Mrcoderv/JavaFXprojects/tree/main/JAVAFXExample",
     "startDate": "2024-06",
     "endDate": "2024-08",
     "highlights": [
@@ -139,40 +159,12 @@
     ]
   },
   {
-    "id": "project-7",
-    "title": "Hamro Yatra - Tourist Management System",
-    "description": "Developed a comprehensive tourism and travel management system for Nepal with booking, authentication, and package management features.",
-    "category": "Web Development",
-    "imageUrl": "/media/tourist-management-system-dashboard-with-booking-i.jpg",
-    "technologies": [
-      "Spring Boot",
-      "Next.js",
-      "React",
-      "MySQL"
-    ],
-    "githubUrl": "https://github.com/Mrcoderv/HamroYatra",
-    "liveUrl": "#",
-    "startDate": "2024-02",
-    "endDate": "2024-05",
-    "highlights": [
-      "User authentication and authorization",
-      "Package booking system",
-      "Admin dashboard for management",
-      "Payment integration"
-    ]
-  },
-  {
     "id": "project-8",
     "title": "Portfolio Website",
     "description": "A responsive personal portfolio website showcasing projects, skills, and professional experience with modern design and smooth animations.",
     "category": "Web Development",
     "imageUrl": "/media/modern-portfolio-website-with-clean-design-and-pro.jpg",
-    "technologies": [
-      "React",
-      "Next.js",
-      "Tailwind CSS",
-      "TypeScript"
-    ],
+    "technologies": ["React", "Next.js", "Tailwind CSS", "TypeScript"],
     "githubUrl": "https://github.com/Mrcoderv",
     "liveUrl": "https://raghavpanthi.com.np",
     "startDate": "2024-08",

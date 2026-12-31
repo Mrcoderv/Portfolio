@@ -78,10 +78,10 @@ export async function BlogSection() {
           label="Writing"
           title={
             <>
-              Notes on <span className="text-outline">Medium</span>
+              Technical <span className="text-outline">Writing</span>
             </>
           }
-          description="Articles and insights on Go, architecture, data science and web development — pulled straight from my Medium feed."
+          description="Sharing what I learn while exploring software engineering, Go, backend architecture, data science, and practical development — one concept and one experiment at a time."
         />
 
         {posts.length > 0 ? (

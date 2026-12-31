@@ -135,10 +135,16 @@ export function AboutSection() {
               <div>
                 <h3 className="display text-3xl md:text-4xl">Who am I?</h3>
                 <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground">
-                  I am a developer passionate about building intelligent machine learning solutions that tackle real
-                  world challenges. With a strong background in computer science, I specialize in creating impactful
-                  applications leveraging AI and data, and am actively collaborating with international teams on
-                  advanced projects.
+                  {"I'm a software developer and BCA student at Pokhara University, interested in building practical software solutions and solving real-world problems through technology."}
+                </p>
+                <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground">
+                  {"My experience spans backend engineering, full-stack development, and machine learning. I enjoy working with Go and Python, designing APIs, building application backends, working with databases, and exploring software architecture."}
+                </p>
+                <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground">
+                  {"Beyond individual projects, I've collaborated with international teams through Omdena and currently contribute to software development at AsterGaze Technologies."}
+                </p>
+                <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground">
+                  {"I believe good software starts with understanding the problem, designing the right solution, and implementing it with simplicity, reliability, and purpose."}
                 </p>
               </div>
             </Reveal>
