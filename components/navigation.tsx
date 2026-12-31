@@ -1,11 +1,10 @@
 "use client"
 
-import { usePathname, useRouter } from "next/navigation"
+import { useRouter } from "next/navigation"
 import { useLenis } from "lenis/react"
 import { DynamicIsland } from "@/components/site/dynamic-island"
 
 export function Navigation() {
-  const pathname = usePathname()
   const router = useRouter()
   const lenis = useLenis()
 
