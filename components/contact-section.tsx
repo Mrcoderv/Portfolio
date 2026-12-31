@@ -20,6 +20,7 @@ import { Button } from "@/components/ui/button"
 import { SectionHeading } from "@/components/site/section-heading"
 import { Reveal } from "@/components/site/reveal"
 import { GhostFace } from "@/components/site/ghost-face"
+import { CopyButton } from "@/components/site/copy-button"
 
 interface SocialLink {
   id: string
@@ -220,12 +221,15 @@ export function ContactSection() {
                 {visibleContactInfo.map((info) => {
                   const Icon = iconMap[info.icon] || Mail
                   const href = contactHref(info)
+                  const copyable = ["email", "whatsapp", "linkedin", "github"].includes(info.type) ||
+                    ["email", "whatsapp", "linkedin", "github"].includes(info.label.toLowerCase())
+                  const copyValue = info.type === "email" ? info.value : href || info.value
                   return (
-                    <li key={info.id} className="flex items-center gap-3.5 md:gap-4">
+                    <li key={info.id} className="group flex min-w-0 items-center gap-3.5 md:gap-4">
                       <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-foreground/10 md:h-11 md:w-11">
                         <Icon aria-hidden="true" className="h-5 w-5 text-foreground" />
                       </span>
-                      <span className="min-w-0">
+                      <span className="min-w-0 flex-1">
                         <span className="eyebrow block text-[13px]">{info.label}</span>
                         {href ? (
                           <a
@@ -240,6 +244,7 @@ export function ContactSection() {
                           <span className="block truncate text-sm font-medium text-foreground">{info.value}</span>
                         )}
                       </span>
+                      {copyable ? <CopyButton value={copyValue} label={`${info.label} ${info.type === "email" ? "address" : "link"}`} /> : null}
                     </li>
                   )
                 })}
@@ -251,17 +256,21 @@ export function ContactSection() {
                   <ul className="mt-4 flex flex-wrap gap-2">
                     {socialLinks.map((link) => {
                       const IconComponent = iconMap[link.icon] || Globe
+                      const copyable = ["github", "linkedin"].some((platform) =>
+                        link.platform.toLowerCase().includes(platform),
+                      )
                       return (
-                        <li key={link.id}>
+                        <li key={link.id} className="group flex items-center rounded-full border border-border transition-colors hover:border-foreground/40 hover:text-foreground">
                           <a
                             href={link.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="flex min-h-10 items-center gap-2 rounded-full border border-border px-3.5 py-2 text-xs font-medium text-muted-foreground transition-colors duration-300 hover:border-foreground/40 hover:text-foreground active:bg-foreground/10"
+                            className="flex min-h-10 items-center gap-2 rounded-full px-3.5 py-2 text-xs font-medium text-muted-foreground transition-colors duration-300 hover:text-foreground active:bg-foreground/10"
                           >
                             <IconComponent aria-hidden="true" className="h-4 w-4" />
                             {link.platform}
                           </a>
+                          {copyable ? <span className="mr-1"><CopyButton value={link.url} label={`${link.platform} link`} /></span> : null}
                         </li>
                       )
                     })}

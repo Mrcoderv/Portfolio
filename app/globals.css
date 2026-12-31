@@ -1079,3 +1079,11 @@ body { background-image: radial-gradient(60rem 40rem at 90% -10%, rgb(94 224 200
 /* Section border accents: rich purple for Projects, marigold for the hero */
 #projects { --line: #9333ea; }
 #home { --line: #ffb547; }
+
+/* Copy controls stay available on touch screens and reveal on hover/focus elsewhere. */
+.copy-control { opacity: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .copy-control { opacity: 0; }
+  .group:hover .copy-control,
+  .group:focus-within .copy-control { opacity: 1; }
+}

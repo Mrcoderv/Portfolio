@@ -6,6 +6,7 @@ import { Card, CardContent } from "@/components/ui/card"
 import { SectionHeading } from "@/components/site/section-heading"
 import { Reveal } from "@/components/site/reveal"
 import { GhostFace } from "@/components/site/ghost-face"
+import { CopyButton } from "@/components/site/copy-button"
 
 interface Contact {
   id: string
@@ -197,12 +198,15 @@ export function AboutSection() {
                   </li>
                   {displayContacts.map((contact) => {
                     const IconComponent = getContactIcon(contact.type)
+                    const copyable = ["email", "whatsapp", "linkedin", "github"].includes(contact.type) ||
+                      ["email", "whatsapp", "linkedin", "github"].includes(contact.label.toLowerCase())
+                    const copyValue = contact.type === "email" ? contact.value : contact.url || contact.value
                     return (
-                      <li key={contact.id} className="glass flex items-center gap-3 rounded-2xl px-4 py-3">
+                      <li key={contact.id} className="group glass flex min-w-0 items-center gap-3 rounded-2xl px-4 py-3">
                         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-foreground/10">
                           <IconComponent aria-hidden="true" className="h-5 w-5 text-foreground" />
                         </span>
-                        <span className="min-w-0">
+                        <span className="min-w-0 flex-1">
                           <span className="block text-sm font-medium">{contact.label}</span>
                           {contact.url ? (
                             <a
@@ -217,6 +221,7 @@ export function AboutSection() {
                             <span className="block truncate text-sm text-muted-foreground">{contact.value}</span>
                           )}
                         </span>
+                        {copyable ? <CopyButton value={copyValue} label={`${contact.label} ${contact.type === "email" ? "address" : "link"}`} /> : null}
                       </li>
                     )
                   })}
