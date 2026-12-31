@@ -33,6 +33,9 @@ export function ProcessTimeline() {
 
   return (
     <section aria-label="How I work" className="relative py-16 md:py-24">
+      <h2 className="display mx-auto mb-8 max-w-6xl px-5 text-balance text-4xl md:mb-12 md:px-8 md:text-6xl">
+        What I do
+      </h2>
       <ol ref={ref} className="mx-auto grid w-full max-w-6xl px-5 md:grid-cols-4 md:px-8" onMouseLeave={() => setHeld(false)}>
         {STAGES.map(({ title, text, icon: Icon, motion }, i) => (
           <li

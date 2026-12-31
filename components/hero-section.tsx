@@ -8,7 +8,6 @@ const panels = [
   {
     kicker: "Hello, I'm",
     title: "Raghav Vian Panthi",
-    sub: "Problem Identifier -> Solution Creator -> Developer & Implementer",
     role: "Full Stack Developer | Backend Engineering | Go | Python | AI/ML",
     note: "I build software that turns real-world problems into practical, reliable solutions. My work spans backend engineering, full-stack application development, and AI/ML, with a growing focus on Go and scalable backend systems.",
   },
@@ -201,7 +200,9 @@ export function HeroSection() {
               </h2>
             )}
             {panel.role ? <p className="eyebrow mt-2 text-pretty text-[13px]">{panel.role}</p> : null}
-            <p className="mt-2 text-pretty text-base text-foreground md:mt-3 md:text-lg">{panel.sub}</p>
+            {panel.sub ? (
+              <p className="mt-2 text-pretty text-base text-foreground md:mt-3 md:text-lg">{panel.sub}</p>
+            ) : null}
             {panel.note ? (
               <p className="face-panel-note mt-1.5 text-pretty text-sm leading-relaxed text-muted-foreground md:mt-2 md:text-sm">
                 {panel.note}
