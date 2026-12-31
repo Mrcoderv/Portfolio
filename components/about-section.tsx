@@ -6,7 +6,6 @@ import { Card, CardContent } from "@/components/ui/card"
 import { SectionHeading } from "@/components/site/section-heading"
 import { Reveal } from "@/components/site/reveal"
 import { GhostFace } from "@/components/site/ghost-face"
-import { PortraitCycle } from "@/components/site/portrait-cycle"
 
 interface Contact {
   id: string
@@ -126,7 +125,6 @@ export function AboutSection() {
                 </div>
               </div>
 
-              <PortraitCycle className="mt-3 h-28 w-full rounded-2xl border border-border md:h-36" />
             </figure>
           </Reveal>
 
