@@ -1018,3 +1018,16 @@ body { background-image: radial-gradient(60rem 40rem at 90% -10%, rgb(94 224 200
   .face-panel button, .face-panel a[download] { height: 2.5rem; }
   .face-panel .mt-3\.5 { margin-top: 0.7rem; }
 }
+
+/* Roomy desktop screens: "What I do" sits inside the first hero view */
+.hero-process { display: none; }
+@media (min-width: 900px) and (min-height: 760px) {
+  .hero-process { display: block; position: absolute; inset: auto 0 1rem; z-index: 2; opacity: calc(1 - var(--t) * 2.4); }
+  .face-stage[data-stage="1"] .hero-process { visibility: hidden; }
+  .hero-process .stage { min-height: 0; padding-block: 2.25rem 0; }
+  .hero-process .stage h3 { margin-top: 0.25rem; font-size: 1.35rem; }
+  .hero-process .stage p { margin-top: 0.25rem; }
+  .hero-process .stage-icon { width: 5.5rem; height: 5.5rem; top: 2rem; right: 1rem; }
+  .face-panel-0 { top: calc(50% - 3.25rem); }
+  .hero-scroll, .process-section { display: none; }
+}

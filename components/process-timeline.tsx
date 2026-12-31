@@ -10,7 +10,7 @@ const STAGES = [
   { title: "Implement it", text: "Delivering with simplicity, reliability and purpose.", icon: Sparkles, motion: "shine" },
 ]
 
-export function ProcessTimeline() {
+export function ProcessTimeline({ compact = false }: { compact?: boolean }) {
   const ref = useRef<HTMLOListElement>(null)
   // 0–3: the bar is heading out from that point. 3: all lit. 4: final sparkle. -1: reset.
   const [step, setStep] = useState(-1)
@@ -46,8 +46,13 @@ export function ProcessTimeline() {
   }, [inView])
 
   return (
-    <section aria-label="How I work" className="relative py-16 md:py-24">
-      <h2 className="display mx-auto mb-8 max-w-6xl px-5 text-balance text-4xl md:mb-12 md:px-8 md:text-6xl">
+    <section
+      aria-label="How I work"
+      className={compact ? "hero-process" : "process-section relative py-16 md:py-24"}
+    >
+      <h2
+        className={`display mx-auto max-w-6xl px-5 md:px-8 ${compact ? "mb-3 text-2xl" : "mb-8 text-balance text-4xl md:mb-12 md:text-6xl"}`}
+      >
         What I do
       </h2>
       <ol ref={ref} className="stages mx-auto grid w-full max-w-6xl px-5 md:grid-cols-4 md:px-8" data-step={step}>
