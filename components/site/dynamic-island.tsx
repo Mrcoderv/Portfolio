@@ -137,7 +137,6 @@ export function DynamicIsland({ onNavigate }: { onNavigate: (id: string) => void
               {open ? <X aria-hidden="true" className="h-4 w-4" /> : "RP"}
             </span>
           </span>
-          <span className="island-name display w-32 truncate text-[15px] tracking-wide">{label}</span>
           {!open && <span aria-hidden="true" className="pulse-dot mr-2 h-2 w-2 rounded-full bg-[#5EE0C8]" />}
           <span className="sr-only">{open ? "Close" : "Open"} menu</span>
         </button>
