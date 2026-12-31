@@ -13,6 +13,7 @@ import StructuredData from "@/components/structured-data"
 import { Chrome } from "@/components/site/chrome"
 import { FaceBackdrop } from "@/components/site/face-backdrop"
 import { Marquee } from "@/components/site/marquee"
+import { ProcessTimeline } from "@/components/process-timeline"
 import projectsData from "@/public/content/projects.json"
 
 export const revalidate = 3600
@@ -47,6 +48,7 @@ export default function Home() {
 
       <main className="relative z-10">
         <HeroSection />
+        <ProcessTimeline />
 
         <div className="relative z-10 border-y border-border bg-background/70 py-3 backdrop-blur-sm md:py-4">
           <Marquee

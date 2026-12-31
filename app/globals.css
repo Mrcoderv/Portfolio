@@ -966,3 +966,22 @@ main a:not([class*="bg-"]):hover { color: var(--foreground); }
 .accent-rule { background: linear-gradient(90deg, #FFB547, #5EE0C8); }
 ::selection { background: #FFB547; color: #1C1303; }
 body { background-image: radial-gradient(60rem 40rem at 90% -10%, rgb(94 224 200 / 0.10), transparent 70%), radial-gradient(50rem 40rem at -10% 40%, rgb(255 181 71 / 0.07), transparent 70%); }
+
+/* Four-stage process timeline: watermark icons behind the text */
+.stage { position: relative; isolation: isolate; overflow: hidden; min-height: 12rem; padding: 1.75rem 1.25rem 2rem; border-top: 1px solid var(--border); }
+.stage::before { content: ""; position: absolute; inset: -1px auto auto 0; height: 1px; width: 100%; background: #5EE0C8; opacity: 0.55; transform: scaleX(0); transform-origin: left; transition: transform 700ms ease; }
+.stage[data-on="true"]::before { transform: scaleX(1); }
+.stage-icon { position: absolute; z-index: -1; right: -0.5rem; top: 1rem; width: 9rem; height: 9rem; color: var(--muted-foreground); fill: rgb(94 224 200 / 0.03); opacity: 0.09; transition: opacity 700ms, color 700ms, filter 700ms; }
+.stage[data-on="true"] .stage-icon { color: #5EE0C8; opacity: 0.2; filter: drop-shadow(0 0 14px rgb(94 224 200 / 0.25)); }
+.stage[data-on="true"] .stage-scan { animation: stage-scan 3.2s ease-in-out infinite; }
+.stage[data-on="true"] .stage-glow { animation: stage-glow 3.2s ease-in-out infinite; }
+.stage[data-on="true"] .stage-turn { animation: stage-turn 18s linear infinite; }
+.stage[data-on="true"] .stage-shine { animation: stage-shine 3.2s ease-in-out infinite; }
+@keyframes stage-scan { 0%, 100% { transform: translate(0, 0); } 35% { transform: translate(-14px, 8px); } 70% { transform: translate(-4px, -6px); } }
+@keyframes stage-glow { 50% { opacity: 0.3; filter: drop-shadow(0 0 22px rgb(94 224 200 / 0.4)); } }
+@keyframes stage-turn { to { transform: rotate(360deg); } }
+@keyframes stage-shine { 50% { opacity: 0.28; transform: translateY(-6px) scale(1.05); } }
+@media (prefers-reduced-motion: reduce) {
+  .stage::before, .stage-icon { transition: none; }
+  .stage[data-on="true"] .stage-icon { animation: none; }
+}
